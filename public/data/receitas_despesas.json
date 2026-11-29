@@ -1,0 +1,37 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Transcrito das fontes listadas em data/manual/FONTES.md",
+   "url": "data/manual/FONTES.md"
+  }
+ ],
+ "notas": "Crescimento real médio anual (% a.a.) das receitas e despesas primárias do Governo Central, por período. STN ajustada (Chernavsky, Dweck e Teixeira).",
+ "dados": [
+  {
+   "periodo": "1999-2002",
+   "receita": 7.5,
+   "despesa": 5.0
+  },
+  {
+   "periodo": "2003-2006",
+   "receita": 5.7,
+   "despesa": 5.9
+  },
+  {
+   "periodo": "2007-2010",
+   "receita": 6.6,
+   "despesa": 8.2
+  },
+  {
+   "periodo": "2011-2014",
+   "receita": 2.7,
+   "despesa": 5.1
+  },
+  {
+   "periodo": "2015-2016",
+   "receita": -5.1,
+   "despesa": -0.1
+  }
+ ]
+}

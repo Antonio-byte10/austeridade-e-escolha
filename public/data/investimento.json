@@ -1,0 +1,116 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Banco Mundial — NE.GDI.TOTL.ZS: formação bruta de capital (% do PIB)",
+   "url": "https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=BR"
+  }
+ ],
+ "notas": "Investimento total da economia (público + privado), % do PIB.",
+ "dados": [
+  {
+   "ano": 2000,
+   "investimento": 18.9
+  },
+  {
+   "ano": 2001,
+   "investimento": 18.7
+  },
+  {
+   "ano": 2002,
+   "investimento": 17.4
+  },
+  {
+   "ano": 2003,
+   "investimento": 16.9
+  },
+  {
+   "ano": 2004,
+   "investimento": 17.9
+  },
+  {
+   "ano": 2005,
+   "investimento": 17.2
+  },
+  {
+   "ano": 2006,
+   "investimento": 17.8
+  },
+  {
+   "ano": 2007,
+   "investimento": 19.8
+  },
+  {
+   "ano": 2008,
+   "investimento": 21.6
+  },
+  {
+   "ano": 2009,
+   "investimento": 18.8
+  },
+  {
+   "ano": 2010,
+   "investimento": 21.8
+  },
+  {
+   "ano": 2011,
+   "investimento": 21.8
+  },
+  {
+   "ano": 2012,
+   "investimento": 21.4
+  },
+  {
+   "ano": 2013,
+   "investimento": 21.7
+  },
+  {
+   "ano": 2014,
+   "investimento": 20.5
+  },
+  {
+   "ano": 2015,
+   "investimento": 17.4
+  },
+  {
+   "ano": 2016,
+   "investimento": 15.0
+  },
+  {
+   "ano": 2017,
+   "investimento": 14.6
+  },
+  {
+   "ano": 2018,
+   "investimento": 15.1
+  },
+  {
+   "ano": 2019,
+   "investimento": 15.5
+  },
+  {
+   "ano": 2020,
+   "investimento": 16.1
+  },
+  {
+   "ano": 2021,
+   "investimento": 19.5
+  },
+  {
+   "ano": 2022,
+   "investimento": 18.1
+  },
+  {
+   "ano": 2023,
+   "investimento": 15.8
+  },
+  {
+   "ano": 2024,
+   "investimento": 17.0
+  },
+  {
+   "ano": 2025,
+   "investimento": 17.1
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Banco Central do Brasil — SGS 5727: NFSP nominal, setor público consolidado, 12 meses (% PIB)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5727/dados?formato=json"
+  },
+  {
+   "nome": "Banco Central do Brasil — SGS 5793: NFSP primário, setor público consolidado, 12 meses (% PIB)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados?formato=json"
+  },
+  {
+   "nome": "Banco Central do Brasil — SGS 13762: Dívida bruta do governo geral (% PIB)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados?formato=json"
+  }
+ ],
+ "notas": "Aproximação didática: a variação anual da dívida bruta (pontos do PIB) é separada em juros nominais, déficit primário e 'outros' (resíduo: efeito do crescimento do PIB nominal, câmbio, operações do Banco Central, ajustes patrimoniais). Os juros incidem sobre a dívida líquida, por isso é uma aproximação.",
+ "dados": [
+  {
+   "periodo": "2008",
+   "ano": 2008,
+   "variacao_divida": -0.74,
+   "juros": 5.32,
+   "deficit_primario": -3.33,
+   "outros": -2.73
+  },
+  {
+   "periodo": "2009",
+   "ano": 2009,
+   "variacao_divida": 3.23,
+   "juros": 5.13,
+   "deficit_primario": -1.94,
+   "outros": 0.04
+  },
+  {
+   "periodo": "2010",
+   "ano": 2010,
+   "variacao_divida": -7.44,
+   "juros": 5.03,
+   "deficit_primario": -2.62,
+   "outros": -9.85
+  },
+  {
+   "periodo": "2011",
+   "ano": 2011,
+   "variacao_divida": -0.5,
+   "juros": 5.41,
+   "deficit_primario": -2.94,
+   "outros": -2.97
+  },
+  {
+   "periodo": "2012",
+   "ano": 2012,
+   "variacao_divida": 2.4,
+   "juros": 4.44,
+   "deficit_primario": -2.18,
+   "outros": 0.14
+  },
+  {
+   "periodo": "2013",
+   "ano": 2013,
+   "variacao_divida": -2.13,
+   "juros": 4.67,
+   "deficit_primario": -1.71,
+   "outros": -5.09
+  },
+  {
+   "periodo": "2014",
+   "ano": 2014,
+   "variacao_divida": 4.74,
+   "juros": 5.39,
+   "deficit_primario": 0.56,
+   "outros": -1.21
+  },
+  {
+   "periodo": "2015",
+   "ano": 2015,
+   "variacao_divida": 9.22,
+   "juros": 8.36,
+   "deficit_primario": 1.86,
+   "outros": -1.0
+  },
+  {
+   "periodo": "2016",
+   "ano": 2016,
+   "variacao_divida": 4.34,
+   "juros": 6.5,
+   "deficit_primario": 2.48,
+   "outros": -4.64
+  },
+  {
+   "periodo": "2017",
+   "ano": 2017,
+   "variacao_divida": 3.88,
+   "juros": 6.09,
+   "deficit_primario": 1.68,
+   "outros": -3.89
+  },
+  {
+   "periodo": "2018",
+   "ano": 2018,
+   "variacao_divida": 1.55,
+   "juros": 5.41,
+   "deficit_primario": 1.55,
+   "outros": -5.41
+  },
+  {
+   "periodo": "2019",
+   "ano": 2019,
+   "variacao_divida": -0.83,
+   "juros": 4.97,
+   "deficit_primario": 0.84,
+   "outros": -6.64
+  },
+  {
+   "periodo": "2020",
+   "ano": 2020,
+   "variacao_divida": 12.5,
+   "juros": 4.1,
+   "deficit_primario": 9.24,
+   "outros": -0.84
+  },
+  {
+   "periodo": "2021",
+   "ano": 2021,
+   "variacao_divida": -9.63,
+   "juros": 4.98,
+   "deficit_primario": -0.72,
+   "outros": -13.89
+  },
+  {
+   "periodo": "2022",
+   "ano": 2022,
+   "variacao_divida": -5.63,
+   "juros": 5.82,
+   "deficit_primario": -1.25,
+   "outros": -10.2
+  },
+  {
+   "periodo": "2023",
+   "ano": 2023,
+   "variacao_divida": 2.15,
+   "juros": 6.56,
+   "deficit_primario": 2.28,
+   "outros": -6.69
+  },
+  {
+   "periodo": "2024",
+   "ano": 2024,
+   "variacao_divida": 2.44,
+   "juros": 8.07,
+   "deficit_primario": 0.4,
+   "outros": -6.03
+  },
+  {
+   "periodo": "2025",
+   "ano": 2025,
+   "variacao_divida": 2.37,
+   "juros": 7.91,
+   "deficit_primario": 0.43,
+   "outros": -5.97
+  },
+  {
+   "periodo": "12m até 09/2026",
+   "ano": 2026,
+   "variacao_divida": 5.11,
+   "juros": 9.0,
+   "deficit_primario": 0.52,
+   "outros": -4.41
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+const {
+  titulo = 'Austeridade é Escolha',
+  descricao = 'Seis mitos sobre as contas públicas no Brasil, desmontados com dados oficiais. O governo não é uma casa — e a austeridade é uma escolha, não uma necessidade.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(`${base}/img/og.png`, Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#e0262b" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700;800&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline define:vars={{ base }}>window.__BASE__ = base;</script>
+  </head>
+  <body>
+    <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="container topo-in">
+        <a class="logo" href={`${base}/`} aria-label="Austeridade é Escolha — início">
+          <span class="logo-a">Austeridade</span>
+          <span class="logo-b">é <span class="caixa" aria-hidden="true">✓</span>escolha</span>
+        </a>
+        <nav aria-label="Principal">
+          <a href={`${base}/#capitulos`}>Mitos</a>
+          <a href={`${base}/#laboratorio`}>Laboratório</a>
+          <a href={`${base}/metodologia/`}>Método</a>
+          <a href={`${base}/dados/`}>Dados</a>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo">
+      <slot />
+    </main>
+    <footer class="rodape-site">
+      <div class="fita" aria-hidden="true"></div>
+      <div class="container rodape-in">
+        <div>
+          <p class="logo-rodape">Austeridade <span>é escolha</span></p>
+          <p>
+            Projeto de estudantes de economia, de código aberto. Os dados vêm de fontes
+            oficiais (Banco Central, IBGE, Banco Mundial, Eurostat, PNUD) e são atualizados
+            automaticamente todo mês.
+          </p>
+        </div>
+        <div>
+          <p><strong>Explore</strong></p>
+          <ul>
+            <li><a href={`${base}/metodologia/`}>Como calculamos</a></li>
+            <li><a href={`${base}/dados/`}>Baixar os dados</a></li>
+            <li><a href="https://github.com/Antonio-byte10/austeridade-e-escolha">Código no GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Licença</strong></p>
+          <p>Código MIT · Textos CC BY 4.0 · Dados: cite a fonte original.</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import '../lib/revelar';
+    </script>
+  </body>
+</html>
+
+<style>
+  .topo {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--papel) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--tinta);
+  }
+  .topo-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.55rem; }
+  .logo { text-decoration: none; display: flex; flex-direction: column; line-height: 0.95; font-family: var(--f-titulo); text-transform: uppercase; }
+  .logo-a { font-size: 1.05rem; letter-spacing: 0.02em; }
+  .logo-b { font-size: 1.05rem; color: var(--vermelho); display: inline-flex; align-items: center; gap: 0.2em; }
+  .caixa { display: inline-grid; place-items: center; width: 1em; height: 1em; border: 2px solid var(--tinta); border-radius: 3px; font-size: 0.75em; color: var(--verde); background: var(--amarelo); font-family: var(--f-texto); font-weight: 800; }
+  nav { display: flex; gap: clamp(0.6rem, 2.5vw, 1.6rem); font-weight: 700; font-size: 0.9rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  @media (max-width: 520px) { nav a:nth-child(3) { display: none; } nav { font-size: 0.82rem; } }
+
+  .rodape-site { background: var(--tinta); color: #eee; margin-top: 4rem; }
+  .rodape-site .fita { transform: translateY(-13px) rotate(-1deg) scaleX(1.04); }
+  .rodape-in { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 2.4rem 0 3rem; font-size: 0.9rem; }
+  .rodape-in a { color: #fff; }
+  .rodape-in ul { list-style: none; padding: 0; margin: 0; line-height: 2; }
+  .logo-rodape { font-family: var(--f-titulo); text-transform: uppercase; font-size: 1.8rem; line-height: 1; color: #fff; }
+  .logo-rodape span { color: var(--amarelo); }
+</style>

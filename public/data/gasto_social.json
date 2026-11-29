@@ -1,0 +1,72 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Transcrito das fontes listadas em data/manual/FONTES.md",
+   "url": "data/manual/FONTES.md"
+  }
+ ],
+ "notas": "R$ bilhões a preços constantes; médias anuais por período; variação % sobre 2014.",
+ "dados": [
+  {
+   "funcao": "Saúde",
+   "base_2014": 137.92,
+   "austeridade_media": 136.41,
+   "austeridade_var": -1,
+   "pandemia_media": 163.67,
+   "pandemia_var": 19,
+   "recente_media": 173.48,
+   "recente_var": 26
+  },
+  {
+   "funcao": "Educação",
+   "base_2014": 104.36,
+   "austeridade_media": 99.73,
+   "austeridade_var": -4,
+   "pandemia_media": 93.36,
+   "pandemia_var": -11,
+   "recente_media": 118.05,
+   "recente_var": 13
+  },
+  {
+   "funcao": "Assistência Social",
+   "base_2014": 108.42,
+   "austeridade_media": 108.53,
+   "austeridade_var": 0,
+   "pandemia_media": 285.93,
+   "pandemia_var": 164,
+   "recente_media": 252.45,
+   "recente_var": 133
+  },
+  {
+   "funcao": "Previdência Social",
+   "base_2014": 763.57,
+   "austeridade_media": 811.57,
+   "austeridade_var": 6,
+   "pandemia_media": 844.27,
+   "pandemia_var": 11,
+   "recente_media": 897.83,
+   "recente_var": 18
+  },
+  {
+   "funcao": "Gasto social total",
+   "base_2014": 1114.27,
+   "austeridade_media": 1156.24,
+   "austeridade_var": 4,
+   "pandemia_media": 1387.23,
+   "pandemia_var": 24,
+   "recente_media": 1441.81,
+   "recente_var": 29
+  },
+  {
+   "funcao": "Despesas discricionárias",
+   "base_2014": 63.76,
+   "austeridade_media": 54.88,
+   "austeridade_var": -14,
+   "pandemia_media": 210.64,
+   "pandemia_var": 230,
+   "recente_media": 70.25,
+   "recente_var": 10
+  }
+ ]
+}

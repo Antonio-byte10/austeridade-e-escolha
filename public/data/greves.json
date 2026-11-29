@@ -1,0 +1,68 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Transcrito das fontes listadas em data/manual/FONTES.md",
+   "url": "data/manual/FONTES.md"
+  }
+ ],
+ "notas": "DIEESE/SAG. Uma greve pode ter mais de um caráter.",
+ "dados": [
+  {
+   "ano": 2012,
+   "total": 873,
+   "carater": "Propositivas",
+   "n": 626,
+   "pct": 71.7
+  },
+  {
+   "ano": 2012,
+   "total": 873,
+   "carater": "Defensivas",
+   "n": 429,
+   "pct": 49.1
+  },
+  {
+   "ano": 2012,
+   "total": 873,
+   "carater": "Protesto",
+   "n": 138,
+   "pct": 15.8
+  },
+  {
+   "ano": 2012,
+   "total": 873,
+   "carater": "Solidariedade",
+   "n": 4,
+   "pct": 0.5
+  },
+  {
+   "ano": 2022,
+   "total": 1067,
+   "carater": "Propositivas",
+   "n": 529,
+   "pct": 49.6
+  },
+  {
+   "ano": 2022,
+   "total": 1067,
+   "carater": "Defensivas",
+   "n": 866,
+   "pct": 81.2
+  },
+  {
+   "ano": 2022,
+   "total": 1067,
+   "carater": "Protesto",
+   "n": 165,
+   "pct": 15.5
+  },
+  {
+   "ano": 2022,
+   "total": 1067,
+   "carater": "Solidariedade",
+   "n": 1,
+   "pct": 0.1
+  }
+ ]
+}

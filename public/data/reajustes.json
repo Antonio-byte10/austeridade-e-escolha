@@ -1,0 +1,54 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Transcrito das fontes listadas em data/manual/FONTES.md",
+   "url": "data/manual/FONTES.md"
+  }
+ ],
+ "notas": "DIEESE e MTE/Mediador. Mudança de base entre 2016 e 2019.",
+ "dados": [
+  {
+   "ano": 2012,
+   "acima": 93.6,
+   "igual": 4.9,
+   "abaixo": 1.5
+  },
+  {
+   "ano": 2015,
+   "acima": 50.5,
+   "igual": 30.6,
+   "abaixo": 19.0
+  },
+  {
+   "ano": 2016,
+   "acima": 18.3,
+   "igual": 44.4,
+   "abaixo": 37.3
+  },
+  {
+   "ano": 2019,
+   "acima": 49.6,
+   "igual": 27.9,
+   "abaixo": 22.5
+  },
+  {
+   "ano": 2020,
+   "acima": 36.1,
+   "igual": 36.2,
+   "abaixo": 27.7
+  },
+  {
+   "ano": 2021,
+   "acima": 15.6,
+   "igual": 37.8,
+   "abaixo": 46.6
+  },
+  {
+   "ano": 2022,
+   "acima": 26.2,
+   "igual": 36.4,
+   "abaixo": 37.4
+  }
+ ]
+}

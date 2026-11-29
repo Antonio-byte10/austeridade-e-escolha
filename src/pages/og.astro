@@ -1,0 +1,29 @@
+---
+// Página usada só para gerar a imagem de compartilhamento (public/img/og.png).
+import '../styles/global.css';
+---
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@700;800&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="og">
+      <p class="mao pre">seis mitos sobre as contas públicas, com dados oficiais</p>
+      <h1>O governo<br /><span class="pincel" style="--cor:var(--vermelho)">não é</span> uma casa.</h1>
+      <p class="sub">Austeridade é <span class="marca visivel">escolha</span>, não necessidade.</p>
+      <div class="fita"></div>
+      <div class="bolha"></div>
+    </div>
+  </body>
+</html>
+<style>
+  body { margin: 0; }
+  .og { width: 1200px; height: 630px; position: relative; overflow: hidden; background: var(--papel); padding: 70px 80px; box-sizing: border-box; }
+  .pre { color: var(--vermelho); font-size: 26px; margin: 0 0 10px; position: relative; z-index: 1; }
+  h1 { font-size: 132px; margin: 0; position: relative; z-index: 1; }
+  .sub { font: 800 40px var(--f-texto); margin-top: 26px; position: relative; z-index: 1; }
+  .fita { position: absolute; left: -20px; right: -20px; bottom: 34px; }
+  .bolha { position: absolute; z-index: 0; right: -170px; top: -150px; width: 420px; height: 420px; border-radius: 50%; background: var(--amarelo); border: 8px solid var(--tinta); }
+</style>

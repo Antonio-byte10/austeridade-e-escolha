@@ -1,0 +1,176 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Banco Central do Brasil — SGS 433: IPCA — variação mensal (%)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
+  },
+  {
+   "nome": "Banco Central do Brasil — SGS 11428: IPCA — preços livres, variação mensal (%)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11428/dados?formato=json"
+  },
+  {
+   "nome": "Banco Central do Brasil — SGS 4449: IPCA — preços monitorados/administrados, variação mensal (%)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4449/dados?formato=json"
+  }
+ ],
+ "notas": "Variações anuais compostas a partir das séries mensais.",
+ "dados": [
+  {
+   "ano": 2001,
+   "ipca": 7.67,
+   "livres": 6.55,
+   "administrados": 10.76
+  },
+  {
+   "ano": 2002,
+   "ipca": 12.53,
+   "livres": 11.51,
+   "administrados": 15.32
+  },
+  {
+   "ano": 2003,
+   "ipca": 9.3,
+   "livres": 7.8,
+   "administrados": 13.2
+  },
+  {
+   "ano": 2004,
+   "ipca": 7.6,
+   "livres": 6.52,
+   "administrados": 10.2
+  },
+  {
+   "ano": 2005,
+   "ipca": 5.69,
+   "livres": 4.29,
+   "administrados": 8.96
+  },
+  {
+   "ano": 2006,
+   "ipca": 3.14,
+   "livres": 2.56,
+   "administrados": 4.28
+  },
+  {
+   "ano": 2007,
+   "ipca": 4.46,
+   "livres": 5.72,
+   "administrados": 1.65
+  },
+  {
+   "ano": 2008,
+   "ipca": 5.9,
+   "livres": 7.03,
+   "administrados": 3.28
+  },
+  {
+   "ano": 2009,
+   "ipca": 4.31,
+   "livres": 4.16,
+   "administrados": 4.74
+  },
+  {
+   "ano": 2010,
+   "ipca": 5.91,
+   "livres": 7.08,
+   "administrados": 3.13
+  },
+  {
+   "ano": 2011,
+   "ipca": 6.5,
+   "livres": 6.65,
+   "administrados": 6.2
+  },
+  {
+   "ano": 2012,
+   "ipca": 5.84,
+   "livres": 6.55,
+   "administrados": 3.65
+  },
+  {
+   "ano": 2013,
+   "ipca": 5.91,
+   "livres": 7.31,
+   "administrados": 1.54
+  },
+  {
+   "ano": 2014,
+   "ipca": 6.41,
+   "livres": 6.74,
+   "administrados": 5.32
+  },
+  {
+   "ano": 2015,
+   "ipca": 10.67,
+   "livres": 8.49,
+   "administrados": 18.07
+  },
+  {
+   "ano": 2016,
+   "ipca": 6.29,
+   "livres": 6.55,
+   "administrados": 5.5
+  },
+  {
+   "ano": 2017,
+   "ipca": 2.95,
+   "livres": 1.36,
+   "administrados": 7.99
+  },
+  {
+   "ano": 2018,
+   "ipca": 3.75,
+   "livres": 2.9,
+   "administrados": 6.18
+  },
+  {
+   "ano": 2019,
+   "ipca": 4.31,
+   "livres": 3.88,
+   "administrados": 5.54
+  },
+  {
+   "ano": 2020,
+   "ipca": 4.52,
+   "livres": 5.19,
+   "administrados": 2.61
+  },
+  {
+   "ano": 2021,
+   "ipca": 10.06,
+   "livres": 7.67,
+   "administrados": 16.9
+  },
+  {
+   "ano": 2022,
+   "ipca": 5.78,
+   "livres": 9.37,
+   "administrados": -3.83
+  },
+  {
+   "ano": 2023,
+   "ipca": 4.62,
+   "livres": 3.13,
+   "administrados": 9.13
+  },
+  {
+   "ano": 2024,
+   "ipca": 4.83,
+   "livres": 4.89,
+   "administrados": 4.66
+  },
+  {
+   "ano": 2025,
+   "ipca": 4.26,
+   "livres": 3.9,
+   "administrados": 5.28
+  },
+  {
+   "ano": "12m até 10/2026",
+   "ipca": 4.63,
+   "livres": 4.87,
+   "administrados": 3.84
+  }
+ ]
+}

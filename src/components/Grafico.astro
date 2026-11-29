@@ -1,0 +1,33 @@
+---
+interface Props {
+  grafico: string;
+  titulo: string;
+  sub?: string;
+  fonte: string;
+  legenda?: { cor: string; nome: string }[];
+  altura?: number;
+}
+const { grafico, titulo, sub, fonte, legenda, altura = 320 } = Astro.props;
+const temMetodo = Astro.slots.has('default');
+---
+<figure class="grafico revela">
+  <h3>{titulo}</h3>
+  {sub && <p class="sub">{sub}</p>}
+  {legenda && (
+    <div class="legenda-cores">
+      {legenda.map((l) => <span><i style={`background:${l.cor}`}></i>{l.nome}</span>)}
+    </div>
+  )}
+  <div class="area" data-grafico={grafico} style={`min-height:${altura}px`} role="img" aria-label={titulo}>
+    <p class="carregando">desenhando o gráfico…</p>
+  </div>
+  <figcaption class="rodape">
+    <strong>Fonte:</strong> <span set:html={fonte} />
+    {temMetodo && (
+      <details>
+        <summary>Como calculamos</summary>
+        <slot />
+      </details>
+    )}
+  </figcaption>
+</figure>

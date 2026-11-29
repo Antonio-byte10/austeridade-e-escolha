@@ -1,0 +1,73 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pasta = path.resolve('public/data');
+const descricoes: Record<string, string> = {
+  divida: 'Dívida bruta do governo geral e dívida líquida do setor público (% do PIB), mensal',
+  nfsp: 'Déficit nominal, déficit primário e juros do setor público, 12 meses (% do PIB), mensal',
+  decomposicao: 'Variação anual da dívida bruta separada em juros, déficit primário e outros',
+  inflacao: 'IPCA, preços livres e preços administrados, variação anual',
+  macro_anual: 'Crescimento do PIB, do consumo do governo e do investimento; câmbio; correlações',
+  desemprego: 'Taxa de desocupação (PNAD Contínua), mensal',
+  investimento: 'Formação bruta de capital, % do PIB',
+  balancos: 'Balanços setoriais: governo, setor privado e resto do mundo (% do PIB)',
+  mundo: 'Despesa do governo (% do PIB) e IDH por país',
+  europa: 'Dívida e crescimento: Grécia e Portugal',
+  hoje: 'Retrato mais recente usado no painel e no Laboratório da Dívida',
+  receitas_despesas: 'Crescimento real de receitas e despesas por período de governo',
+  greves: 'Caráter das greves, 2012 e 2022',
+  reajustes: 'Reajustes salariais em relação ao INPC',
+  gasto_social: 'Gasto social federal por função e período',
+};
+const arquivos = Object.keys(descricoes)
+  .filter((n) => fs.existsSync(path.join(pasta, `${n}.json`)))
+  .map((n) => {
+    const pacote = JSON.parse(fs.readFileSync(path.join(pasta, `${n}.json`), 'utf-8'));
+    return { n, desc: descricoes[n], pacote, csv: fs.existsSync(path.join(pasta, `${n}.csv`)) };
+  });
+---
+<Base titulo="Dados — Austeridade é Escolha">
+  <section class="capitulo" style="--cor:var(--verde)">
+    <div class="container">
+      <p class="cap-rotulo">Transparência</p>
+      <h2>Baixe os <span class="pincel">dados</span></h2>
+      <p class="texto">
+        Tudo o que aparece no site está aqui, com a fonte original. Os dados oficiais são baixados
+        automaticamente todo mês pelo script <code>scripts/atualizar_dados.py</code>; os que não
+        têm API foram transcritos à mão (veja <a href="https://github.com/Antonio-byte10/austeridade-e-escolha/blob/main/data/manual/FONTES.md">data/manual/FONTES.md</a>).
+      </p>
+      <div class="lista">
+        {arquivos.map(({ n, desc, pacote, csv }) => (
+          <article class="item">
+            <h3>{desc}</h3>
+            <p class="meta">Coletado em {pacote.coletado_em.split('-').reverse().join('/')}</p>
+            {pacote.notas && <p class="nota">{pacote.notas}</p>}
+            <ul>
+              {pacote.fontes.map((f: any) => (
+                <li>{f.url.startsWith('http') ? <a href={f.url}>{f.nome}</a> : f.nome}</li>
+              ))}
+            </ul>
+            <p class="links">
+              <a class="botao vazado" href={`${base}/data/${n}.json`}>JSON</a>
+              {csv && <a class="botao vazado" href={`${base}/data/${n}.csv`}>CSV</a>}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .lista { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); margin-top: 2rem; }
+  .item { background: var(--branco); border: 2.5px solid var(--tinta); border-radius: var(--raio); padding: 1.1rem 1.2rem; }
+  .item h3 { font-family: var(--f-texto); text-transform: none; font-weight: 800; font-size: 1.02rem; line-height: 1.35; }
+  .meta { font-size: 0.8rem; color: var(--tinta-2); margin: 0 0 0.4rem; }
+  .nota { font-size: 0.85rem; }
+  .item ul { font-size: 0.8rem; padding-left: 1.1rem; }
+  .links { display: flex; gap: 0.5rem; margin: 0; }
+  .links .botao { padding: 0.5em 1em; font-size: 0.8rem; }
+  code { background: var(--linha); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+</style>

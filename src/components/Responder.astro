@@ -1,0 +1,13 @@
+---
+interface Props { resposta: string; pergunta?: string; exigir?: string }
+const { resposta, pergunta, exigir } = Astro.props;
+---
+<div class="responder revela">
+  <p class="titulo-mao">Como responder em uma frase</p>
+  <blockquote>{resposta}</blockquote>
+  {pergunta && <p class="pergunta"><strong>Pergunte de volta:</strong> {pergunta}</p>}
+  {exigir && <p class="pergunta"><strong>O que exigir:</strong> {exigir}</p>}
+  <div class="acoes">
+    <button class="botao vazado" type="button" data-copiar={resposta}>Copiar resposta</button>
+  </div>
+</div>

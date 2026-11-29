@@ -1,0 +1,1361 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Banco Mundial (WDI) GC.XPN.TOTL.GD.ZS — despesa do governo (% do PIB), via Our World in Data",
+   "url": "https://ourworldindata.org/grapher/total-gov-expenditure-gdp-wdi"
+  },
+  {
+   "nome": "PNUD — Índice de Desenvolvimento Humano, via Our World in Data",
+   "url": "https://ourworldindata.org/grapher/human-development-index"
+  }
+ ],
+ "notas": "Último ano disponível de cada país (gasto: desde 2015). 'Despesa' no conceito do Banco Mundial (governo central, inclui juros). Correlação, não causalidade: países mais ricos também arrecadam mais, então a relação corre nos dois sentidos.",
+ "dados": {
+  "paises": [
+   {
+    "codigo": "ARE",
+    "pais": "United Arab Emirates",
+    "regiao": "Asia",
+    "gasto": 3.8,
+    "ano_gasto": 2023,
+    "idh": 0.94,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ETH",
+    "pais": "Ethiopia",
+    "regiao": "Africa",
+    "gasto": 6.1,
+    "ano_gasto": 2023,
+    "idh": 0.497,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "LBN",
+    "pais": "Lebanon",
+    "regiao": "Asia",
+    "gasto": 6.3,
+    "ano_gasto": 2021,
+    "idh": 0.752,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SOM",
+    "pais": "Somalia",
+    "regiao": "Africa",
+    "gasto": 6.3,
+    "ano_gasto": 2023,
+    "idh": 0.404,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BGD",
+    "pais": "Bangladesh",
+    "regiao": "Asia",
+    "gasto": 8.3,
+    "ano_gasto": 2021,
+    "idh": 0.685,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SDN",
+    "pais": "Sudan",
+    "regiao": "Africa",
+    "gasto": 9.7,
+    "ano_gasto": 2016,
+    "idh": 0.511,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "LAO",
+    "pais": "Laos",
+    "regiao": "Asia",
+    "gasto": 10.3,
+    "ano_gasto": 2022,
+    "idh": 0.617,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "GNQ",
+    "pais": "Equatorial Guinea",
+    "regiao": "Africa",
+    "gasto": 11.0,
+    "ano_gasto": 2022,
+    "idh": 0.674,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MDG",
+    "pais": "Madagascar",
+    "regiao": "Africa",
+    "gasto": 11.0,
+    "ano_gasto": 2023,
+    "idh": 0.487,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "TJK",
+    "pais": "Tajikistan",
+    "regiao": "Asia",
+    "gasto": 11.0,
+    "ano_gasto": 2023,
+    "idh": 0.691,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ZWE",
+    "pais": "Zimbabwe",
+    "regiao": "Africa",
+    "gasto": 11.0,
+    "ano_gasto": 2018,
+    "idh": 0.598,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CAF",
+    "pais": "Central African Republic",
+    "regiao": "Africa",
+    "gasto": 11.7,
+    "ano_gasto": 2021,
+    "idh": 0.414,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MLI",
+    "pais": "Mali",
+    "regiao": "Africa",
+    "gasto": 12.2,
+    "ano_gasto": 2020,
+    "idh": 0.419,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BDI",
+    "pais": "Burundi",
+    "regiao": "Africa",
+    "gasto": 12.3,
+    "ano_gasto": 2021,
+    "idh": 0.439,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CMR",
+    "pais": "Cameroon",
+    "regiao": "Africa",
+    "gasto": 12.4,
+    "ano_gasto": 2021,
+    "idh": 0.588,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "COD",
+    "pais": "Democratic Republic of Congo",
+    "regiao": "Africa",
+    "gasto": 12.4,
+    "ano_gasto": 2022,
+    "idh": 0.522,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "KHM",
+    "pais": "Cambodia",
+    "regiao": "Asia",
+    "gasto": 12.9,
+    "ano_gasto": 2023,
+    "idh": 0.606,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "GTM",
+    "pais": "Guatemala",
+    "regiao": "North America",
+    "gasto": 13.5,
+    "ano_gasto": 2023,
+    "idh": 0.662,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "IND",
+    "pais": "India",
+    "regiao": "Asia",
+    "gasto": 13.7,
+    "ano_gasto": 2022,
+    "idh": 0.685,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MMR",
+    "pais": "Myanmar",
+    "regiao": "Asia",
+    "gasto": 13.8,
+    "ano_gasto": 2019,
+    "idh": 0.609,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "GAB",
+    "pais": "Gabon",
+    "regiao": "Africa",
+    "gasto": 14.1,
+    "ano_gasto": 2021,
+    "idh": 0.733,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "AGO",
+    "pais": "Angola",
+    "regiao": "Africa",
+    "gasto": 14.6,
+    "ano_gasto": 2019,
+    "idh": 0.616,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "GNB",
+    "pais": "Guinea-Bissau",
+    "regiao": "Africa",
+    "gasto": 15.5,
+    "ano_gasto": 2023,
+    "idh": 0.514,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "TGO",
+    "pais": "Togo",
+    "regiao": "Africa",
+    "gasto": 16.0,
+    "ano_gasto": 2023,
+    "idh": 0.571,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "COG",
+    "pais": "Congo",
+    "regiao": "Africa",
+    "gasto": 16.1,
+    "ano_gasto": 2021,
+    "idh": 0.649,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CHE",
+    "pais": "Switzerland",
+    "regiao": "Europe",
+    "gasto": 16.1,
+    "ano_gasto": 2023,
+    "idh": 0.97,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "NIC",
+    "pais": "Nicaragua",
+    "regiao": "North America",
+    "gasto": 16.3,
+    "ano_gasto": 2023,
+    "idh": 0.706,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "TZA",
+    "pais": "Tanzania",
+    "regiao": "Africa",
+    "gasto": 16.3,
+    "ano_gasto": 2024,
+    "idh": 0.555,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "UGA",
+    "pais": "Uganda",
+    "regiao": "Africa",
+    "gasto": 16.6,
+    "ano_gasto": 2023,
+    "idh": 0.582,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "PHL",
+    "pais": "Philippines",
+    "regiao": "Asia",
+    "gasto": 16.9,
+    "ano_gasto": 2023,
+    "idh": 0.72,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MYS",
+    "pais": "Malaysia",
+    "regiao": "Asia",
+    "gasto": 17.0,
+    "ano_gasto": 2023,
+    "idh": 0.819,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "PAN",
+    "pais": "Panama",
+    "regiao": "North America",
+    "gasto": 17.1,
+    "ano_gasto": 2021,
+    "idh": 0.839,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SGP",
+    "pais": "Singapore",
+    "regiao": "Asia",
+    "gasto": 17.1,
+    "ano_gasto": 2023,
+    "idh": 0.946,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "KAZ",
+    "pais": "Kazakhstan",
+    "regiao": "Asia",
+    "gasto": 17.4,
+    "ano_gasto": 2023,
+    "idh": 0.837,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "LCA",
+    "pais": "Saint Lucia",
+    "regiao": "North America",
+    "gasto": 17.6,
+    "ano_gasto": 2017,
+    "idh": 0.748,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CIV",
+    "pais": "Cote d'Ivoire",
+    "regiao": "Africa",
+    "gasto": 17.9,
+    "ano_gasto": 2023,
+    "idh": 0.582,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "RWA",
+    "pais": "Rwanda",
+    "regiao": "Africa",
+    "gasto": 18.0,
+    "ano_gasto": 2023,
+    "idh": 0.578,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "LKA",
+    "pais": "Sri Lanka",
+    "regiao": "Asia",
+    "gasto": 18.0,
+    "ano_gasto": 2023,
+    "idh": 0.776,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "DOM",
+    "pais": "Dominican Republic",
+    "regiao": "North America",
+    "gasto": 18.1,
+    "ano_gasto": 2023,
+    "idh": 0.776,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "PRY",
+    "pais": "Paraguay",
+    "regiao": "South America",
+    "gasto": 18.9,
+    "ano_gasto": 2023,
+    "idh": 0.756,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CAN",
+    "pais": "Canada",
+    "regiao": "North America",
+    "gasto": 19.1,
+    "ano_gasto": 2023,
+    "idh": 0.939,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "IRL",
+    "pais": "Ireland",
+    "regiao": "Europe",
+    "gasto": 19.2,
+    "ano_gasto": 2022,
+    "idh": 0.949,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "NPL",
+    "pais": "Nepal",
+    "regiao": "Asia",
+    "gasto": 19.4,
+    "ano_gasto": 2021,
+    "idh": 0.622,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BFA",
+    "pais": "Burkina Faso",
+    "regiao": "Africa",
+    "gasto": 19.6,
+    "ano_gasto": 2023,
+    "idh": 0.459,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "JPN",
+    "pais": "Japan",
+    "regiao": "Asia",
+    "gasto": 20.1,
+    "ano_gasto": 2022,
+    "idh": 0.925,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MWI",
+    "pais": "Malawi",
+    "regiao": "Africa",
+    "gasto": 20.2,
+    "ano_gasto": 2022,
+    "idh": 0.517,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BHS",
+    "pais": "Bahamas",
+    "regiao": "North America",
+    "gasto": 20.3,
+    "ano_gasto": 2023,
+    "idh": 0.82,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "PNG",
+    "pais": "Papua New Guinea",
+    "regiao": "Oceania",
+    "gasto": 20.3,
+    "ano_gasto": 2023,
+    "idh": 0.576,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "THA",
+    "pais": "Thailand",
+    "regiao": "Asia",
+    "gasto": 20.7,
+    "ano_gasto": 2023,
+    "idh": 0.798,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ARM",
+    "pais": "Armenia",
+    "regiao": "Asia",
+    "gasto": 20.9,
+    "ano_gasto": 2023,
+    "idh": 0.811,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ARG",
+    "pais": "Argentina",
+    "regiao": "South America",
+    "gasto": 21.0,
+    "ano_gasto": 2023,
+    "idh": 0.865,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BLZ",
+    "pais": "Belize",
+    "regiao": "North America",
+    "gasto": 22.3,
+    "ano_gasto": 2017,
+    "idh": 0.721,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "UZB",
+    "pais": "Uzbekistan",
+    "regiao": "Asia",
+    "gasto": 22.3,
+    "ano_gasto": 2023,
+    "idh": 0.74,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MEX",
+    "pais": "Mexico",
+    "regiao": "North America",
+    "gasto": 22.5,
+    "ano_gasto": 2023,
+    "idh": 0.789,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "GHA",
+    "pais": "Ghana",
+    "regiao": "Africa",
+    "gasto": 22.7,
+    "ano_gasto": 2022,
+    "idh": 0.628,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "PER",
+    "pais": "Peru",
+    "regiao": "South America",
+    "gasto": 22.8,
+    "ano_gasto": 2021,
+    "idh": 0.794,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "AZE",
+    "pais": "Azerbaijan",
+    "regiao": "Asia",
+    "gasto": 23.0,
+    "ano_gasto": 2022,
+    "idh": 0.789,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "FSM",
+    "pais": "Micronesia (country)",
+    "regiao": "Oceania",
+    "gasto": 23.4,
+    "ano_gasto": 2020,
+    "idh": 0.615,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SEN",
+    "pais": "Senegal",
+    "regiao": "Africa",
+    "gasto": 23.6,
+    "ano_gasto": 2023,
+    "idh": 0.53,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "KGZ",
+    "pais": "Kyrgyzstan",
+    "regiao": "Asia",
+    "gasto": 23.7,
+    "ano_gasto": 2023,
+    "idh": 0.72,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BTN",
+    "pais": "Bhutan",
+    "regiao": "Asia",
+    "gasto": 24.1,
+    "ano_gasto": 2020,
+    "idh": 0.698,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SAU",
+    "pais": "Saudi Arabia",
+    "regiao": "Asia",
+    "gasto": 24.2,
+    "ano_gasto": 2023,
+    "idh": 0.9,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "HND",
+    "pais": "Honduras",
+    "regiao": "North America",
+    "gasto": 24.4,
+    "ano_gasto": 2020,
+    "idh": 0.645,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "USA",
+    "pais": "United States",
+    "regiao": "North America",
+    "gasto": 24.4,
+    "ano_gasto": 2023,
+    "idh": 0.938,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CHL",
+    "pais": "Chile",
+    "regiao": "South America",
+    "gasto": 24.6,
+    "ano_gasto": 2023,
+    "idh": 0.878,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SWZ",
+    "pais": "Eswatini",
+    "regiao": "Africa",
+    "gasto": 24.6,
+    "ano_gasto": 2021,
+    "idh": 0.695,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "VCT",
+    "pais": "Saint Vincent and the Grenadines",
+    "regiao": "North America",
+    "gasto": 24.7,
+    "ano_gasto": 2017,
+    "idh": 0.798,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ZMB",
+    "pais": "Zambia",
+    "regiao": "Africa",
+    "gasto": 25.1,
+    "ano_gasto": 2021,
+    "idh": 0.595,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "GEO",
+    "pais": "Georgia",
+    "regiao": "Asia",
+    "gasto": 25.2,
+    "ano_gasto": 2023,
+    "idh": 0.844,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ALB",
+    "pais": "Albania",
+    "regiao": "Europe",
+    "gasto": 25.4,
+    "ano_gasto": 2023,
+    "idh": 0.81,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "JOR",
+    "pais": "Jordan",
+    "regiao": "Asia",
+    "gasto": 25.9,
+    "ano_gasto": 2023,
+    "idh": 0.754,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MOZ",
+    "pais": "Mozambique",
+    "regiao": "Africa",
+    "gasto": 26.0,
+    "ano_gasto": 2022,
+    "idh": 0.493,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BHR",
+    "pais": "Bahrain",
+    "regiao": "Asia",
+    "gasto": 26.1,
+    "ano_gasto": 2020,
+    "idh": 0.899,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "PSE",
+    "pais": "Palestine",
+    "regiao": "Asia",
+    "gasto": 26.2,
+    "ano_gasto": 2021,
+    "idh": 0.674,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BWA",
+    "pais": "Botswana",
+    "regiao": "Africa",
+    "gasto": 26.5,
+    "ano_gasto": 2024,
+    "idh": 0.731,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MAR",
+    "pais": "Morocco",
+    "regiao": "Africa",
+    "gasto": 26.6,
+    "ano_gasto": 2023,
+    "idh": 0.71,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "VUT",
+    "pais": "Vanuatu",
+    "regiao": "Oceania",
+    "gasto": 26.6,
+    "ano_gasto": 2023,
+    "idh": 0.621,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "KNA",
+    "pais": "Saint Kitts and Nevis",
+    "regiao": "North America",
+    "gasto": 26.7,
+    "ano_gasto": 2020,
+    "idh": 0.84,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "WSM",
+    "pais": "Samoa",
+    "regiao": "Oceania",
+    "gasto": 26.7,
+    "ano_gasto": 2023,
+    "idh": 0.708,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "JAM",
+    "pais": "Jamaica",
+    "regiao": "North America",
+    "gasto": 27.5,
+    "ano_gasto": 2020,
+    "idh": 0.72,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "AUS",
+    "pais": "Australia",
+    "regiao": "Oceania",
+    "gasto": 27.6,
+    "ano_gasto": 2022,
+    "idh": 0.958,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "IRQ",
+    "pais": "Iraq",
+    "regiao": "Asia",
+    "gasto": 27.6,
+    "ano_gasto": 2019,
+    "idh": 0.695,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "FJI",
+    "pais": "Fiji",
+    "regiao": "Oceania",
+    "gasto": 27.8,
+    "ano_gasto": 2023,
+    "idh": 0.731,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "KEN",
+    "pais": "Kenya",
+    "regiao": "Africa",
+    "gasto": 27.8,
+    "ano_gasto": 2023,
+    "idh": 0.628,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SLV",
+    "pais": "El Salvador",
+    "regiao": "North America",
+    "gasto": 27.9,
+    "ano_gasto": 2023,
+    "idh": 0.678,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "KOR",
+    "pais": "South Korea",
+    "regiao": "Asia",
+    "gasto": 28.3,
+    "ano_gasto": 2023,
+    "idh": 0.937,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BLR",
+    "pais": "Belarus",
+    "regiao": "Europe",
+    "gasto": 28.5,
+    "ano_gasto": 2023,
+    "idh": 0.824,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CRI",
+    "pais": "Costa Rica",
+    "regiao": "North America",
+    "gasto": 28.6,
+    "ano_gasto": 2023,
+    "idh": 0.833,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BRB",
+    "pais": "Barbados",
+    "regiao": "North America",
+    "gasto": 28.8,
+    "ano_gasto": 2016,
+    "idh": 0.811,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SLB",
+    "pais": "Solomon Islands",
+    "regiao": "Oceania",
+    "gasto": 28.9,
+    "ano_gasto": 2022,
+    "idh": 0.584,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MUS",
+    "pais": "Mauritius",
+    "regiao": "Africa",
+    "gasto": 29.1,
+    "ano_gasto": 2023,
+    "idh": 0.806,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MDV",
+    "pais": "Maldives",
+    "regiao": "Asia",
+    "gasto": 29.5,
+    "ano_gasto": 2021,
+    "idh": 0.766,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "RUS",
+    "pais": "Russia",
+    "regiao": "Europe",
+    "gasto": 30.0,
+    "ano_gasto": 2023,
+    "idh": 0.832,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "EGY",
+    "pais": "Egypt",
+    "regiao": "Africa",
+    "gasto": 30.2,
+    "ano_gasto": 2015,
+    "idh": 0.754,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ECU",
+    "pais": "Ecuador",
+    "regiao": "South America",
+    "gasto": 30.4,
+    "ano_gasto": 2022,
+    "idh": 0.777,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CPV",
+    "pais": "Cape Verde",
+    "regiao": "Africa",
+    "gasto": 30.9,
+    "ano_gasto": 2020,
+    "idh": 0.668,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "DEU",
+    "pais": "Germany",
+    "regiao": "Europe",
+    "gasto": 31.2,
+    "ano_gasto": 2022,
+    "idh": 0.959,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MNG",
+    "pais": "Mongolia",
+    "regiao": "Asia",
+    "gasto": 31.7,
+    "ano_gasto": 2021,
+    "idh": 0.747,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ISL",
+    "pais": "Iceland",
+    "regiao": "Europe",
+    "gasto": 32.0,
+    "ano_gasto": 2023,
+    "idh": 0.972,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BRA",
+    "pais": "Brazil",
+    "regiao": "South America",
+    "gasto": 32.4,
+    "ano_gasto": 2023,
+    "idh": 0.786,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SWE",
+    "pais": "Sweden",
+    "regiao": "Europe",
+    "gasto": 32.5,
+    "ano_gasto": 2022,
+    "idh": 0.959,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "TUR",
+    "pais": "Turkey",
+    "regiao": "Asia",
+    "gasto": 33.0,
+    "ano_gasto": 2023,
+    "idh": 0.853,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "COL",
+    "pais": "Colombia",
+    "regiao": "South America",
+    "gasto": 33.3,
+    "ano_gasto": 2023,
+    "idh": 0.788,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "DNK",
+    "pais": "Denmark",
+    "regiao": "Europe",
+    "gasto": 33.3,
+    "ano_gasto": 2023,
+    "idh": 0.962,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "TTO",
+    "pais": "Trinidad and Tobago",
+    "regiao": "North America",
+    "gasto": 33.3,
+    "ano_gasto": 2019,
+    "idh": 0.807,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MKD",
+    "pais": "North Macedonia",
+    "regiao": "Europe",
+    "gasto": 33.4,
+    "ano_gasto": 2023,
+    "idh": 0.815,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ZAF",
+    "pais": "South Africa",
+    "regiao": "Africa",
+    "gasto": 33.4,
+    "ano_gasto": 2022,
+    "idh": 0.741,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MLT",
+    "pais": "Malta",
+    "regiao": "Europe",
+    "gasto": 33.7,
+    "ano_gasto": 2023,
+    "idh": 0.924,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "LTU",
+    "pais": "Lithuania",
+    "regiao": "Europe",
+    "gasto": 33.9,
+    "ano_gasto": 2023,
+    "idh": 0.895,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ESP",
+    "pais": "Spain",
+    "regiao": "Europe",
+    "gasto": 34.0,
+    "ano_gasto": 2023,
+    "idh": 0.918,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "LVA",
+    "pais": "Latvia",
+    "regiao": "Europe",
+    "gasto": 34.2,
+    "ano_gasto": 2023,
+    "idh": 0.889,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CZE",
+    "pais": "Czechia",
+    "regiao": "Europe",
+    "gasto": 34.4,
+    "ano_gasto": 2022,
+    "idh": 0.915,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MDA",
+    "pais": "Moldova",
+    "regiao": "Europe",
+    "gasto": 34.5,
+    "ano_gasto": 2023,
+    "idh": 0.785,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "NOR",
+    "pais": "Norway",
+    "regiao": "Europe",
+    "gasto": 34.5,
+    "ano_gasto": 2023,
+    "idh": 0.97,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "TON",
+    "pais": "Tonga",
+    "regiao": "Oceania",
+    "gasto": 34.7,
+    "ano_gasto": 2023,
+    "idh": 0.769,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BIH",
+    "pais": "Bosnia and Herzegovina",
+    "regiao": "Europe",
+    "gasto": 35.3,
+    "ano_gasto": 2023,
+    "idh": 0.804,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "NZL",
+    "pais": "New Zealand",
+    "regiao": "Oceania",
+    "gasto": 35.5,
+    "ano_gasto": 2022,
+    "idh": 0.938,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SRB",
+    "pais": "Serbia",
+    "regiao": "Europe",
+    "gasto": 35.5,
+    "ano_gasto": 2022,
+    "idh": 0.833,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BGR",
+    "pais": "Bulgaria",
+    "regiao": "Europe",
+    "gasto": 35.8,
+    "ano_gasto": 2023,
+    "idh": 0.845,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "NAM",
+    "pais": "Namibia",
+    "regiao": "Africa",
+    "gasto": 36.2,
+    "ano_gasto": 2023,
+    "idh": 0.665,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "URY",
+    "pais": "Uruguay",
+    "regiao": "South America",
+    "gasto": 36.5,
+    "ano_gasto": 2023,
+    "idh": 0.862,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "PRT",
+    "pais": "Portugal",
+    "regiao": "Europe",
+    "gasto": 37.2,
+    "ano_gasto": 2023,
+    "idh": 0.89,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ISR",
+    "pais": "Israel",
+    "regiao": "Asia",
+    "gasto": 37.3,
+    "ano_gasto": 2023,
+    "idh": 0.919,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ROU",
+    "pais": "Romania",
+    "regiao": "Europe",
+    "gasto": 37.3,
+    "ano_gasto": 2022,
+    "idh": 0.845,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "EST",
+    "pais": "Estonia",
+    "regiao": "Europe",
+    "gasto": 37.7,
+    "ano_gasto": 2023,
+    "idh": 0.905,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "HRV",
+    "pais": "Croatia",
+    "regiao": "Europe",
+    "gasto": 38.1,
+    "ano_gasto": 2023,
+    "idh": 0.889,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "CYP",
+    "pais": "Cyprus",
+    "regiao": "Europe",
+    "gasto": 38.5,
+    "ano_gasto": 2023,
+    "idh": 0.913,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "POL",
+    "pais": "Poland",
+    "regiao": "Europe",
+    "gasto": 39.1,
+    "ano_gasto": 2023,
+    "idh": 0.906,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "AFG",
+    "pais": "Afghanistan",
+    "regiao": "Asia",
+    "gasto": 39.2,
+    "ano_gasto": 2017,
+    "idh": 0.496,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "BEL",
+    "pais": "Belgium",
+    "regiao": "Europe",
+    "gasto": 39.7,
+    "ano_gasto": 2022,
+    "idh": 0.951,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SVK",
+    "pais": "Slovakia",
+    "regiao": "Europe",
+    "gasto": 39.8,
+    "ano_gasto": 2022,
+    "idh": 0.88,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "NLD",
+    "pais": "Netherlands",
+    "regiao": "Europe",
+    "gasto": 40.0,
+    "ano_gasto": 2023,
+    "idh": 0.955,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "LSO",
+    "pais": "Lesotho",
+    "regiao": "Africa",
+    "gasto": 40.2,
+    "ano_gasto": 2022,
+    "idh": 0.55,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SMR",
+    "pais": "San Marino",
+    "regiao": "Europe",
+    "gasto": 40.5,
+    "ano_gasto": 2023,
+    "idh": 0.915,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "GBR",
+    "pais": "United Kingdom",
+    "regiao": "Europe",
+    "gasto": 41.2,
+    "ano_gasto": 2023,
+    "idh": 0.946,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "LUX",
+    "pais": "Luxembourg",
+    "regiao": "Europe",
+    "gasto": 42.2,
+    "ano_gasto": 2023,
+    "idh": 0.922,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "HUN",
+    "pais": "Hungary",
+    "regiao": "Europe",
+    "gasto": 42.4,
+    "ano_gasto": 2022,
+    "idh": 0.87,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "SVN",
+    "pais": "Slovenia",
+    "regiao": "Europe",
+    "gasto": 42.9,
+    "ano_gasto": 2023,
+    "idh": 0.931,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "FIN",
+    "pais": "Finland",
+    "regiao": "Europe",
+    "gasto": 44.9,
+    "ano_gasto": 2023,
+    "idh": 0.948,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "AUT",
+    "pais": "Austria",
+    "regiao": "Europe",
+    "gasto": 46.0,
+    "ano_gasto": 2023,
+    "idh": 0.93,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "FRA",
+    "pais": "France",
+    "regiao": "Europe",
+    "gasto": 47.3,
+    "ano_gasto": 2023,
+    "idh": 0.92,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "GRC",
+    "pais": "Greece",
+    "regiao": "Europe",
+    "gasto": 47.3,
+    "ano_gasto": 2023,
+    "idh": 0.908,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "ITA",
+    "pais": "Italy",
+    "regiao": "Europe",
+    "gasto": 47.3,
+    "ano_gasto": 2023,
+    "idh": 0.915,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "TLS",
+    "pais": "East Timor",
+    "regiao": "Asia",
+    "gasto": 52.5,
+    "ano_gasto": 2022,
+    "idh": 0.634,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "PLW",
+    "pais": "Palau",
+    "regiao": "Oceania",
+    "gasto": 59.0,
+    "ano_gasto": 2020,
+    "idh": 0.786,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "MHL",
+    "pais": "Marshall Islands",
+    "regiao": "Oceania",
+    "gasto": 59.4,
+    "ano_gasto": 2020,
+    "idh": 0.733,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "UKR",
+    "pais": "Ukraine",
+    "regiao": "Europe",
+    "gasto": 65.6,
+    "ano_gasto": 2023,
+    "idh": 0.779,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "KIR",
+    "pais": "Kiribati",
+    "regiao": "Oceania",
+    "gasto": 83.7,
+    "ano_gasto": 2023,
+    "idh": 0.644,
+    "ano_idh": 2023
+   },
+   {
+    "codigo": "NRU",
+    "pais": "Nauru",
+    "regiao": "Oceania",
+    "gasto": 103.6,
+    "ano_gasto": 2020,
+    "idh": 0.703,
+    "ano_idh": 2023
+   }
+  ],
+  "correlacao": 0.36,
+  "n": 149
+ }
+}

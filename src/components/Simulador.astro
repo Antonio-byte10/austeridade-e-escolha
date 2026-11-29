@@ -1,0 +1,223 @@
+---
+// Laboratório da Dívida: o leitor mexe nos juros, no crescimento e no gasto.
+---
+<div class="lab revela" id="lab">
+  <div class="lab-cenarios" role="group" aria-label="Cenários prontos">
+    <span class="mao">Experimente:</span>
+    <button class="botao vazado" type="button" data-cenario="hoje" aria-pressed="true">Brasil hoje</button>
+    <button class="botao vazado" type="button" data-cenario="corte">Cortar gastos</button>
+    <button class="botao vazado" type="button" data-cenario="juros">Baixar os juros</button>
+    <button class="botao vazado" type="button" data-cenario="crescer">Investir e crescer</button>
+    <button class="botao vazado" type="button" data-cenario="combo">Juros baixos + crescer</button>
+  </div>
+
+  <div class="lab-corpo">
+    <div class="lab-controles">
+      <label>
+        <span>Juro real da dívida <output data-saida="juroReal"></output></span>
+        <input type="range" min="-2" max="14" step="0.1" data-param="juroReal" />
+        <small>O que o governo paga acima da inflação. Quem define é o Banco Central (Selic).</small>
+      </label>
+      <label>
+        <span>Crescimento do PIB <output data-saida="crescimento"></output></span>
+        <input type="range" min="-4" max="6" step="0.1" data-param="crescimento" />
+        <small>Quanto a economia cresce por ano, já descontada a inflação.</small>
+      </label>
+      <label>
+        <span>Resultado primário <output data-saida="superavit"></output></span>
+        <input type="range" min="-4" max="4" step="0.1" data-param="superavit" />
+        <small>Receitas menos gastos, sem contar juros. Negativo = déficit.</small>
+      </label>
+      <fieldset>
+        <legend>Austeridade</legend>
+        <label>
+          <span>Corte extra de gastos <output data-saida="corte"></output></span>
+          <input type="range" min="0" max="4" step="0.25" data-param="corte" />
+        </label>
+        <label>
+          <span>Multiplicador fiscal <output data-saida="multiplicador"></output></span>
+          <input type="range" min="0" max="2" step="0.1" data-param="multiplicador" />
+          <small>Quanto o PIB cai para cada R$ 1 cortado. O FMI admitiu que, em crises, ele passa de 1.</small>
+        </label>
+      </fieldset>
+    </div>
+
+    <div class="lab-resultado">
+      <div class="lab-placar">
+        <div>
+          <span class="rot">Dívida hoje</span>
+          <strong data-r="inicio">–</strong>
+        </div>
+        <div class="seta" aria-hidden="true">→</div>
+        <div>
+          <span class="rot">Em 10 anos</span>
+          <strong data-r="fim">–</strong>
+        </div>
+      </div>
+      <div class="area" data-lab-grafico style="min-height:300px"></div>
+      <p class="lab-frase" data-r="frase" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="lab-aviso">
+    <strong>Modelo didático, não previsão.</strong> Fórmula: dívida do ano seguinte = dívida × (1 + juro real) ÷ (1 + crescimento) − resultado primário.
+    O cenário “Brasil hoje” usa os dados mais recentes do Banco Central e do IBGE (<span data-valor="hoje:data_referencia">09/2026</span>).
+    Veja <a href="#" data-link-metodo>como calculamos</a>.
+  </p>
+</div>
+
+<script>
+  import * as Plot from '@observablehq/plot';
+  import { carregar, num, base } from '../lib/dados';
+  import { simular, superavitEstabilizador, efeitoDeUmPonto, type Parametros } from '../lib/divida';
+  import { COR } from '../lib/graficos';
+
+  const raiz = document.getElementById('lab')!;
+  const area = raiz.querySelector<HTMLElement>('[data-lab-grafico]')!;
+  const inputs = [...raiz.querySelectorAll<HTMLInputElement>('[data-param]')];
+  const botoes = [...raiz.querySelectorAll<HTMLButtonElement>('[data-cenario]')];
+  raiz.querySelector<HTMLAnchorElement>('[data-link-metodo]')!.href = `${base()}/metodologia/#laboratorio`;
+
+  let hoje: Parametros = { divida: 83, juroReal: 5.9, crescimento: 1.9, superavit: -0.5, corte: 0, multiplicador: 1 };
+  let atual: Parametros = { ...hoje };
+
+  const cenarios: Record<string, () => Parametros> = {
+    hoje: () => ({ ...hoje }),
+    corte: () => ({ ...hoje, corte: 2, multiplicador: 1.5 }),
+    juros: () => ({ ...hoje, juroReal: Math.max(0, hoje.juroReal - 4) }),
+    crescer: () => ({ ...hoje, crescimento: hoje.crescimento + 1.5, superavit: hoje.superavit - 0.5 }),
+    combo: () => ({ ...hoje, juroReal: Math.max(0, hoje.juroReal - 4), crescimento: hoje.crescimento + 1.5, superavit: hoje.superavit - 0.5 }),
+  };
+
+  const sufixo: Record<string, string> = { juroReal: '% a.a.', crescimento: '% a.a.', superavit: '% do PIB', corte: '% do PIB', multiplicador: '' };
+
+  function aplicarNosInputs(p: Parametros) {
+    for (const i of inputs) {
+      const k = i.dataset.param as keyof Parametros;
+      i.value = String(p[k] ?? 0);
+    }
+  }
+
+  function lerInputs(): Parametros {
+    const p: any = { divida: hoje.divida };
+    for (const i of inputs) p[i.dataset.param!] = Number(i.value);
+    return p;
+  }
+
+  function desenhar() {
+    for (const i of inputs) {
+      const k = i.dataset.param!;
+      const out = raiz.querySelector(`[data-saida="${k}"]`)!;
+      const v = Number(i.value);
+      out.textContent = `${k === 'superavit' && v > 0 ? '+' : ''}${num(v, k === 'multiplicador' ? 1 : 1)}${sufixo[k] ? ' ' + sufixo[k] : 'x'}`;
+    }
+    const base0 = simular(hoje).map((p) => ({ ...p, cenario: 'Brasil hoje' }));
+    const cen = simular(atual).map((p) => ({ ...p, cenario: 'Seu cenário' }));
+    const fim = cen[cen.length - 1].divida;
+    raiz.querySelector('[data-r="inicio"]')!.textContent = `${num(hoje.divida, 2)}%`;
+    const elFim = raiz.querySelector<HTMLElement>('[data-r="fim"]')!;
+    elFim.textContent = `${num(fim)}%`;
+    elFim.style.color = fim > hoje.divida + 0.5 ? COR.vermelho : fim < hoje.divida - 0.5 ? COR.verde : COR.tinta;
+
+    const efeito = efeitoDeUmPonto(hoje.divida, atual.crescimento);
+    const estab = superavitEstabilizador(hoje.divida, atual.juroReal, atual.crescimento);
+    const gap = atual.juroReal - atual.crescimento;
+    const primario = atual.superavit + (atual.corte ?? 0);
+    let frase = `Com juro real de ${num(atual.juroReal)}% e crescimento de ${num(atual.crescimento)}%, `;
+    frase += gap >= 0
+      ? `o juro corre ${num(gap)} pontos à frente do crescimento. Cada ponto dessa diferença soma cerca de ${num(efeito)} ponto à dívida por ano. `
+      : `o crescimento corre ${num(-gap)} pontos à frente do juro. Cada ponto dessa vantagem tira cerca de ${num(efeito)} ponto da dívida por ano. `;
+    frase += estab > 0
+      ? `Só para a dívida ficar parada, seria preciso um superávit de ${num(estab)}% do PIB por ano (você está com ${num(primario)}%).`
+      : `Com o crescimento acima do juro, a dívida cai sozinha mesmo com um pequeno déficit.`;
+    if ((atual.corte ?? 0) > 0 && (atual.multiplicador ?? 0) >= 1) {
+      frase += ` Repare no primeiro ano: o corte encolhe o PIB e a dívida/PIB sobe antes de cair.`;
+    }
+    raiz.querySelector('[data-r="frase"]')!.textContent = frase;
+
+    const w = Math.max(280, area.clientWidth);
+    const todos = [...base0, ...cen];
+    const fimBase = base0[base0.length - 1];
+    const perto = Math.abs(fimBase.divida - fim) < 10;
+    const svg = Plot.plot({
+      width: w,
+      height: Math.max(260, Math.min(360, w * 0.6)),
+      marginLeft: 44,
+      marginRight: 86,
+      style: { fontFamily: 'Montserrat, sans-serif', fontSize: '12px', overflow: 'visible' },
+      x: { label: 'anos à frente', ticks: 10, tickFormat: (v: number) => String(v) },
+      y: { label: 'dívida, % do PIB', grid: true, tickFormat: (v: number) => num(v, 0) },
+      color: { domain: ['Brasil hoje', 'Seu cenário'], range: [COR.vermelho, COR.roxo] },
+      marks: [
+        Plot.ruleY([hoje.divida], { stroke: COR.cinza, strokeDasharray: '3,3' }),
+        Plot.lineY(base0, { x: 'ano', y: 'divida', stroke: 'cenario', strokeWidth: 2.5, strokeDasharray: '6,4' }),
+        Plot.lineY(cen, { x: 'ano', y: 'divida', stroke: 'cenario', strokeWidth: 4 }),
+        Plot.dot(cen, { x: 'ano', y: 'divida', fill: COR.roxo, r: 3 }),
+        Plot.text([fimBase], { x: 'ano', y: 'divida', text: (p: any) => `${p.cenario}\n${num(p.divida)}%`, dx: 8, dy: perto ? (fimBase.divida >= fim ? -14 : 14) : 0, textAnchor: 'start', fill: COR.vermelho, fontWeight: 800 }),
+        Plot.text([cen[cen.length - 1]], { x: 'ano', y: 'divida', text: (p: any) => `${p.cenario}\n${num(p.divida)}%`, dx: 8, dy: perto ? (fimBase.divida >= fim ? 14 : -14) : 0, textAnchor: 'start', fill: COR.roxo, fontWeight: 800 }),
+        Plot.tip(todos, Plot.pointer({ x: 'ano', y: 'divida', stroke: 'cenario', title: (p: any) => `${p.cenario}, ano ${p.ano}: ${num(p.divida)}% do PIB` })),
+      ],
+    });
+    area.replaceChildren(svg);
+  }
+
+  function escolher(nome: string) {
+    atual = cenarios[nome]();
+    aplicarNosInputs(atual);
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cenario === nome)));
+    desenhar();
+  }
+
+  botoes.forEach((b) => b.addEventListener('click', () => escolher(b.dataset.cenario!)));
+  inputs.forEach((i) =>
+    i.addEventListener('input', () => {
+      atual = lerInputs();
+      botoes.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      desenhar();
+    }),
+  );
+  new ResizeObserver(() => desenhar()).observe(area);
+
+  carregar('hoje')
+    .then(({ dados }) => {
+      hoje = {
+        divida: dados.divida_bruta,
+        juroReal: dados.juro_real_implicito,
+        crescimento: dados.crescimento_pib,
+        superavit: -dados.deficit_primario,
+        corte: 0,
+        multiplicador: 1,
+      };
+    })
+    .catch(() => {})
+    .finally(() => escolher('hoje'));
+</script>
+
+<style>
+  .lab {
+    --cor: var(--roxo);
+    background: var(--branco);
+    border: 3px solid var(--tinta);
+    border-radius: 24px;
+    padding: clamp(16px, 3vw, 32px);
+    box-shadow: 10px 10px 0 var(--roxo);
+    margin: 2rem 0;
+  }
+  .lab-cenarios { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.4rem; }
+  .lab-cenarios .mao { margin-right: 0.3rem; font-size: 1.1rem; color: var(--roxo); }
+  .lab-cenarios .botao { padding: 0.6em 1em; font-size: 0.85rem; }
+  .lab-corpo { display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+  @media (max-width: 820px) { .lab-corpo { grid-template-columns: 1fr; } }
+  .lab-controles label { display: block; margin-bottom: 1.1rem; }
+  .lab-controles span { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 800; font-size: 0.92rem; }
+  .lab-controles output { font-family: var(--f-titulo); font-size: 1.15rem; color: var(--roxo); white-space: nowrap; }
+  .lab-controles small { display: block; color: var(--tinta-2); font-size: 0.78rem; line-height: 1.4; }
+  .lab-controles input[type='range'] { width: 100%; accent-color: var(--roxo); height: 28px; }
+  fieldset { border: 2px dashed var(--vermelho); border-radius: 14px; padding: 0.6rem 0.9rem 0; margin: 0; }
+  legend { font-family: var(--f-mao); color: var(--vermelho); padding: 0 0.4rem; }
+  .lab-placar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .lab-placar .rot { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); }
+  .lab-placar strong { font-family: var(--f-titulo); font-weight: 400; font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1; }
+  .lab-placar .seta { font-size: 2rem; font-weight: 800; }
+  .lab-frase { background: color-mix(in srgb, var(--roxo) 9%, white); border-radius: 12px; padding: 0.9rem 1rem; font-weight: 600; font-size: 0.95rem; }
+  .lab-aviso { font-size: 0.8rem; color: var(--tinta-2); margin: 1rem 0 0; }
+</style>

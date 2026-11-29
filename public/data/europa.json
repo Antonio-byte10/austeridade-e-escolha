@@ -1,0 +1,268 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Eurostat — gov_10dd_edpt1: dívida bruta do governo geral (% do PIB)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table"
+  },
+  {
+   "nome": "Eurostat — nama_10_gdp: crescimento real do PIB (%)",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table"
+  }
+ ],
+ "notas": "Grécia: programas de austeridade da 'troika' a partir de 2010. Portugal: programa da troika em 2011-2014 e reversão de parte dos cortes a partir do fim de 2015.",
+ "dados": [
+  {
+   "pais": "Grécia",
+   "ano": 2005,
+   "divida": 109.9,
+   "crescimento_pib": 1.2
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2006,
+   "divida": 105.3,
+   "crescimento_pib": 6.4
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2007,
+   "divida": 104.6,
+   "crescimento_pib": 3.5
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2008,
+   "divida": 110.9,
+   "crescimento_pib": 0.1
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2009,
+   "divida": 128.5,
+   "crescimento_pib": -4.1
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2010,
+   "divida": 147.8,
+   "crescimento_pib": -5.7
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2011,
+   "divida": 175.1,
+   "crescimento_pib": -9.9
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2012,
+   "divida": 164.1,
+   "crescimento_pib": -8.3
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2013,
+   "divida": 180.4,
+   "crescimento_pib": -2.3
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2014,
+   "divida": 182.7,
+   "crescimento_pib": 0.8
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2015,
+   "divida": 179.6,
+   "crescimento_pib": -0.2
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2016,
+   "divida": 183.1,
+   "crescimento_pib": 0.0
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2017,
+   "divida": 182.1,
+   "crescimento_pib": 1.5
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2018,
+   "divida": 189.0,
+   "crescimento_pib": 2.1
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2019,
+   "divida": 183.2,
+   "crescimento_pib": 2.3
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2020,
+   "divida": 209.4,
+   "crescimento_pib": -9.2
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2021,
+   "divida": 197.3,
+   "crescimento_pib": 8.7
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2022,
+   "divida": 177.8,
+   "crescimento_pib": 5.5
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2023,
+   "divida": 164.0,
+   "crescimento_pib": 2.0
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2024,
+   "divida": 153.5,
+   "crescimento_pib": 2.1
+  },
+  {
+   "pais": "Grécia",
+   "ano": 2025,
+   "divida": 145.4,
+   "crescimento_pib": 2.1
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2005,
+   "divida": 72.2,
+   "crescimento_pib": 0.8
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2006,
+   "divida": 73.7,
+   "crescimento_pib": 1.6
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2007,
+   "divida": 72.7,
+   "crescimento_pib": 2.5
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2008,
+   "divida": 75.5,
+   "crescimento_pib": 0.3
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2009,
+   "divida": 87.6,
+   "crescimento_pib": -3.1
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2010,
+   "divida": 99.9,
+   "crescimento_pib": 1.7
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2011,
+   "divida": 114.0,
+   "crescimento_pib": -1.7
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2012,
+   "divida": 128.6,
+   "crescimento_pib": -4.1
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2013,
+   "divida": 130.8,
+   "crescimento_pib": -1.0
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2014,
+   "divida": 132.5,
+   "crescimento_pib": 0.7
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2015,
+   "divida": 131.0,
+   "crescimento_pib": 1.6
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2016,
+   "divida": 131.2,
+   "crescimento_pib": 2.0
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2017,
+   "divida": 126.0,
+   "crescimento_pib": 3.3
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2018,
+   "divida": 121.1,
+   "crescimento_pib": 2.9
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2019,
+   "divida": 116.1,
+   "crescimento_pib": 2.7
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2020,
+   "divida": 134.1,
+   "crescimento_pib": -8.2
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2021,
+   "divida": 123.9,
+   "crescimento_pib": 5.6
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2022,
+   "divida": 111.2,
+   "crescimento_pib": 7.0
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2023,
+   "divida": 96.9,
+   "crescimento_pib": 3.1
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2024,
+   "divida": 93.0,
+   "crescimento_pib": 2.7
+  },
+  {
+   "pais": "Portugal",
+   "ano": 2025,
+   "divida": 89.2,
+   "crescimento_pib": 1.9
+  }
+ ]
+}

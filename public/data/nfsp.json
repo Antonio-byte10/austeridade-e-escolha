@@ -1,0 +1,1742 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "Banco Central do Brasil — SGS 5727: NFSP nominal, setor público consolidado, 12 meses (% PIB)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5727/dados?formato=json"
+  },
+  {
+   "nome": "Banco Central do Brasil — SGS 5793: NFSP primário, setor público consolidado, 12 meses (% PIB)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados?formato=json"
+  },
+  {
+   "nome": "Banco Central do Brasil — SGS 13762: Dívida bruta do governo geral (% PIB)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados?formato=json"
+  }
+ ],
+ "notas": "Necessidades de financiamento do setor público, acumuladas em 12 meses. Positivo = déficit. Juros nominais = NFSP nominal − NFSP primário.",
+ "dados": [
+  {
+   "data": "2002-11-01",
+   "deficit_nominal": 3.8,
+   "deficit_primario": -3.31,
+   "juros": 7.11
+  },
+  {
+   "data": "2002-12-01",
+   "deficit_nominal": 4.42,
+   "deficit_primario": -3.19,
+   "juros": 7.61
+  },
+  {
+   "data": "2003-01-01",
+   "deficit_nominal": 4.93,
+   "deficit_primario": -3.25,
+   "juros": 8.18
+  },
+  {
+   "data": "2003-02-01",
+   "deficit_nominal": 5.12,
+   "deficit_primario": -3.36,
+   "juros": 8.48
+  },
+  {
+   "data": "2003-03-01",
+   "deficit_nominal": 5.38,
+   "deficit_primario": -3.33,
+   "juros": 8.71
+  },
+  {
+   "data": "2003-04-01",
+   "deficit_nominal": 4.97,
+   "deficit_primario": -3.57,
+   "juros": 8.54
+  },
+  {
+   "data": "2003-05-01",
+   "deficit_nominal": 5.15,
+   "deficit_primario": -3.61,
+   "juros": 8.76
+  },
+  {
+   "data": "2003-06-01",
+   "deficit_nominal": 5.39,
+   "deficit_primario": -3.42,
+   "juros": 8.81
+  },
+  {
+   "data": "2003-07-01",
+   "deficit_nominal": 5.91,
+   "deficit_primario": -3.42,
+   "juros": 9.33
+  },
+  {
+   "data": "2003-08-01",
+   "deficit_nominal": 5.92,
+   "deficit_primario": -3.56,
+   "juros": 9.48
+  },
+  {
+   "data": "2003-09-01",
+   "deficit_nominal": 5.97,
+   "deficit_primario": -3.35,
+   "juros": 9.32
+  },
+  {
+   "data": "2003-10-01",
+   "deficit_nominal": 5.55,
+   "deficit_primario": -3.34,
+   "juros": 8.89
+  },
+  {
+   "data": "2003-11-01",
+   "deficit_nominal": 5.64,
+   "deficit_primario": -3.35,
+   "juros": 8.99
+  },
+  {
+   "data": "2003-12-01",
+   "deficit_nominal": 5.18,
+   "deficit_primario": -3.24,
+   "juros": 8.42
+  },
+  {
+   "data": "2004-01-01",
+   "deficit_nominal": 4.6,
+   "deficit_primario": -3.35,
+   "juros": 7.95
+  },
+  {
+   "data": "2004-02-01",
+   "deficit_nominal": 4.33,
+   "deficit_primario": -3.33,
+   "juros": 7.66
+  },
+  {
+   "data": "2004-03-01",
+   "deficit_nominal": 4.0,
+   "deficit_primario": -3.43,
+   "juros": 7.43
+  },
+  {
+   "data": "2004-04-01",
+   "deficit_nominal": 4.29,
+   "deficit_primario": -3.28,
+   "juros": 7.57
+  },
+  {
+   "data": "2004-05-01",
+   "deficit_nominal": 4.01,
+   "deficit_primario": -3.33,
+   "juros": 7.34
+  },
+  {
+   "data": "2004-06-01",
+   "deficit_nominal": 3.7,
+   "deficit_primario": -3.59,
+   "juros": 7.29
+  },
+  {
+   "data": "2004-07-01",
+   "deficit_nominal": 3.34,
+   "deficit_primario": -3.61,
+   "juros": 6.95
+  },
+  {
+   "data": "2004-08-01",
+   "deficit_nominal": 3.11,
+   "deficit_primario": -3.68,
+   "juros": 6.79
+  },
+  {
+   "data": "2004-09-01",
+   "deficit_nominal": 3.05,
+   "deficit_primario": -3.65,
+   "juros": 6.7
+  },
+  {
+   "data": "2004-10-01",
+   "deficit_nominal": 3.1,
+   "deficit_primario": -3.63,
+   "juros": 6.73
+  },
+  {
+   "data": "2004-11-01",
+   "deficit_nominal": 3.0,
+   "deficit_primario": -3.51,
+   "juros": 6.51
+  },
+  {
+   "data": "2004-12-01",
+   "deficit_nominal": 2.88,
+   "deficit_primario": -3.69,
+   "juros": 6.57
+  },
+  {
+   "data": "2005-01-01",
+   "deficit_nominal": 2.78,
+   "deficit_primario": -3.78,
+   "juros": 6.56
+  },
+  {
+   "data": "2005-02-01",
+   "deficit_nominal": 2.93,
+   "deficit_primario": -3.64,
+   "juros": 6.57
+  },
+  {
+   "data": "2005-03-01",
+   "deficit_nominal": 2.98,
+   "deficit_primario": -3.73,
+   "juros": 6.71
+  },
+  {
+   "data": "2005-04-01",
+   "deficit_nominal": 2.74,
+   "deficit_primario": -4.08,
+   "juros": 6.82
+  },
+  {
+   "data": "2005-05-01",
+   "deficit_nominal": 2.89,
+   "deficit_primario": -4.01,
+   "juros": 6.9
+  },
+  {
+   "data": "2005-06-01",
+   "deficit_nominal": 3.1,
+   "deficit_primario": -3.99,
+   "juros": 7.09
+  },
+  {
+   "data": "2005-07-01",
+   "deficit_nominal": 3.13,
+   "deficit_primario": -4.02,
+   "juros": 7.15
+  },
+  {
+   "data": "2005-08-01",
+   "deficit_nominal": 3.14,
+   "deficit_primario": -4.02,
+   "juros": 7.16
+  },
+  {
+   "data": "2005-09-01",
+   "deficit_nominal": 3.31,
+   "deficit_primario": -3.94,
+   "juros": 7.25
+  },
+  {
+   "data": "2005-10-01",
+   "deficit_nominal": 3.32,
+   "deficit_primario": -3.97,
+   "juros": 7.29
+  },
+  {
+   "data": "2005-11-01",
+   "deficit_nominal": 3.45,
+   "deficit_primario": -3.91,
+   "juros": 7.36
+  },
+  {
+   "data": "2005-12-01",
+   "deficit_nominal": 3.54,
+   "deficit_primario": -3.74,
+   "juros": 7.28
+  },
+  {
+   "data": "2006-01-01",
+   "deficit_nominal": 4.06,
+   "deficit_primario": -3.42,
+   "juros": 7.48
+  },
+  {
+   "data": "2006-02-01",
+   "deficit_nominal": 4.12,
+   "deficit_primario": -3.38,
+   "juros": 7.5
+  },
+  {
+   "data": "2006-03-01",
+   "deficit_nominal": 4.11,
+   "deficit_primario": -3.29,
+   "juros": 7.4
+  },
+  {
+   "data": "2006-04-01",
+   "deficit_nominal": 4.02,
+   "deficit_primario": -3.31,
+   "juros": 7.33
+  },
+  {
+   "data": "2006-05-01",
+   "deficit_nominal": 3.71,
+   "deficit_primario": -3.29,
+   "juros": 7.0
+  },
+  {
+   "data": "2006-06-01",
+   "deficit_nominal": 3.72,
+   "deficit_primario": -3.32,
+   "juros": 7.04
+  },
+  {
+   "data": "2006-07-01",
+   "deficit_nominal": 3.8,
+   "deficit_primario": -3.24,
+   "juros": 7.04
+  },
+  {
+   "data": "2006-08-01",
+   "deficit_nominal": 3.71,
+   "deficit_primario": -3.35,
+   "juros": 7.06
+  },
+  {
+   "data": "2006-09-01",
+   "deficit_nominal": 3.65,
+   "deficit_primario": -3.22,
+   "juros": 6.87
+  },
+  {
+   "data": "2006-10-01",
+   "deficit_nominal": 3.51,
+   "deficit_primario": -3.28,
+   "juros": 6.79
+  },
+  {
+   "data": "2006-11-01",
+   "deficit_nominal": 3.42,
+   "deficit_primario": -3.28,
+   "juros": 6.7
+  },
+  {
+   "data": "2006-12-01",
+   "deficit_nominal": 3.57,
+   "deficit_primario": -3.15,
+   "juros": 6.72
+  },
+  {
+   "data": "2007-01-01",
+   "deficit_nominal": 3.01,
+   "deficit_primario": -3.49,
+   "juros": 6.5
+  },
+  {
+   "data": "2007-02-01",
+   "deficit_nominal": 2.85,
+   "deficit_primario": -3.5,
+   "juros": 6.35
+  },
+  {
+   "data": "2007-03-01",
+   "deficit_nominal": 2.9,
+   "deficit_primario": -3.41,
+   "juros": 6.31
+  },
+  {
+   "data": "2007-04-01",
+   "deficit_nominal": 2.83,
+   "deficit_primario": -3.41,
+   "juros": 6.24
+  },
+  {
+   "data": "2007-05-01",
+   "deficit_nominal": 3.08,
+   "deficit_primario": -3.45,
+   "juros": 6.53
+  },
+  {
+   "data": "2007-06-01",
+   "deficit_nominal": 2.82,
+   "deficit_primario": -3.39,
+   "juros": 6.21
+  },
+  {
+   "data": "2007-07-01",
+   "deficit_nominal": 2.78,
+   "deficit_primario": -3.4,
+   "juros": 6.18
+  },
+  {
+   "data": "2007-08-01",
+   "deficit_nominal": 2.7,
+   "deficit_primario": -3.24,
+   "juros": 5.94
+  },
+  {
+   "data": "2007-09-01",
+   "deficit_nominal": 2.85,
+   "deficit_primario": -3.21,
+   "juros": 6.06
+  },
+  {
+   "data": "2007-10-01",
+   "deficit_nominal": 2.86,
+   "deficit_primario": -3.24,
+   "juros": 6.1
+  },
+  {
+   "data": "2007-11-01",
+   "deficit_nominal": 2.7,
+   "deficit_primario": -3.34,
+   "juros": 6.04
+  },
+  {
+   "data": "2007-12-01",
+   "deficit_nominal": 2.74,
+   "deficit_primario": -3.24,
+   "juros": 5.98
+  },
+  {
+   "data": "2008-01-01",
+   "deficit_nominal": 2.5,
+   "deficit_primario": -3.39,
+   "juros": 5.89
+  },
+  {
+   "data": "2008-02-01",
+   "deficit_nominal": 2.55,
+   "deficit_primario": -3.43,
+   "juros": 5.98
+  },
+  {
+   "data": "2008-03-01",
+   "deficit_nominal": 2.21,
+   "deficit_primario": -3.63,
+   "juros": 5.84
+  },
+  {
+   "data": "2008-04-01",
+   "deficit_nominal": 2.25,
+   "deficit_primario": -3.61,
+   "juros": 5.86
+  },
+  {
+   "data": "2008-05-01",
+   "deficit_nominal": 2.18,
+   "deficit_primario": -3.6,
+   "juros": 5.78
+  },
+  {
+   "data": "2008-06-01",
+   "deficit_nominal": 2.31,
+   "deficit_primario": -3.62,
+   "juros": 5.93
+  },
+  {
+   "data": "2008-07-01",
+   "deficit_nominal": 2.28,
+   "deficit_primario": -3.72,
+   "juros": 6.0
+  },
+  {
+   "data": "2008-08-01",
+   "deficit_nominal": 2.22,
+   "deficit_primario": -3.77,
+   "juros": 5.99
+  },
+  {
+   "data": "2008-09-01",
+   "deficit_nominal": 1.74,
+   "deficit_primario": -3.85,
+   "juros": 5.59
+  },
+  {
+   "data": "2008-10-01",
+   "deficit_nominal": 1.32,
+   "deficit_primario": -3.98,
+   "juros": 5.3
+  },
+  {
+   "data": "2008-11-01",
+   "deficit_nominal": 1.52,
+   "deficit_primario": -3.69,
+   "juros": 5.21
+  },
+  {
+   "data": "2008-12-01",
+   "deficit_nominal": 1.99,
+   "deficit_primario": -3.33,
+   "juros": 5.32
+  },
+  {
+   "data": "2009-01-01",
+   "deficit_nominal": 2.46,
+   "deficit_primario": -2.89,
+   "juros": 5.35
+  },
+  {
+   "data": "2009-02-01",
+   "deficit_nominal": 2.43,
+   "deficit_primario": -2.74,
+   "juros": 5.17
+  },
+  {
+   "data": "2009-03-01",
+   "deficit_nominal": 2.68,
+   "deficit_primario": -2.56,
+   "juros": 5.24
+  },
+  {
+   "data": "2009-04-01",
+   "deficit_nominal": 2.85,
+   "deficit_primario": -2.3,
+   "juros": 5.15
+  },
+  {
+   "data": "2009-05-01",
+   "deficit_nominal": 2.93,
+   "deficit_primario": -2.09,
+   "juros": 5.02
+  },
+  {
+   "data": "2009-06-01",
+   "deficit_nominal": 3.02,
+   "deficit_primario": -1.87,
+   "juros": 4.89
+  },
+  {
+   "data": "2009-07-01",
+   "deficit_nominal": 3.19,
+   "deficit_primario": -1.6,
+   "juros": 4.79
+  },
+  {
+   "data": "2009-08-01",
+   "deficit_nominal": 3.32,
+   "deficit_primario": -1.46,
+   "juros": 4.78
+  },
+  {
+   "data": "2009-09-01",
+   "deficit_nominal": 4.01,
+   "deficit_primario": -1.07,
+   "juros": 5.08
+  },
+  {
+   "data": "2009-10-01",
+   "deficit_nominal": 4.28,
+   "deficit_primario": -0.94,
+   "juros": 5.22
+  },
+  {
+   "data": "2009-11-01",
+   "deficit_nominal": 3.96,
+   "deficit_primario": -1.33,
+   "juros": 5.29
+  },
+  {
+   "data": "2009-12-01",
+   "deficit_nominal": 3.19,
+   "deficit_primario": -1.94,
+   "juros": 5.13
+  },
+  {
+   "data": "2010-01-01",
+   "deficit_nominal": 2.86,
+   "deficit_primario": -2.18,
+   "juros": 5.04
+  },
+  {
+   "data": "2010-02-01",
+   "deficit_nominal": 2.94,
+   "deficit_primario": -2.15,
+   "juros": 5.09
+  },
+  {
+   "data": "2010-03-01",
+   "deficit_nominal": 3.2,
+   "deficit_primario": -1.88,
+   "juros": 5.08
+  },
+  {
+   "data": "2010-04-01",
+   "deficit_nominal": 2.96,
+   "deficit_primario": -2.09,
+   "juros": 5.05
+  },
+  {
+   "data": "2010-05-01",
+   "deficit_nominal": 3.07,
+   "deficit_primario": -2.02,
+   "juros": 5.09
+  },
+  {
+   "data": "2010-06-01",
+   "deficit_nominal": 3.12,
+   "deficit_primario": -1.96,
+   "juros": 5.08
+  },
+  {
+   "data": "2010-07-01",
+   "deficit_nominal": 3.12,
+   "deficit_primario": -1.91,
+   "juros": 5.03
+  },
+  {
+   "data": "2010-08-01",
+   "deficit_nominal": 3.16,
+   "deficit_primario": -1.88,
+   "juros": 5.04
+  },
+  {
+   "data": "2010-09-01",
+   "deficit_nominal": 2.21,
+   "deficit_primario": -2.75,
+   "juros": 4.96
+  },
+  {
+   "data": "2010-10-01",
+   "deficit_nominal": 2.32,
+   "deficit_primario": -2.61,
+   "juros": 4.93
+  },
+  {
+   "data": "2010-11-01",
+   "deficit_nominal": 2.58,
+   "deficit_primario": -2.37,
+   "juros": 4.95
+  },
+  {
+   "data": "2010-12-01",
+   "deficit_nominal": 2.41,
+   "deficit_primario": -2.62,
+   "juros": 5.03
+  },
+  {
+   "data": "2011-01-01",
+   "deficit_nominal": 2.47,
+   "deficit_primario": -2.63,
+   "juros": 5.1
+  },
+  {
+   "data": "2011-02-01",
+   "deficit_nominal": 2.45,
+   "deficit_primario": -2.72,
+   "juros": 5.17
+  },
+  {
+   "data": "2011-03-01",
+   "deficit_nominal": 2.17,
+   "deficit_primario": -3.03,
+   "juros": 5.2
+  },
+  {
+   "data": "2011-04-01",
+   "deficit_nominal": 2.32,
+   "deficit_primario": -2.95,
+   "juros": 5.27
+  },
+  {
+   "data": "2011-05-01",
+   "deficit_nominal": 2.27,
+   "deficit_primario": -3.08,
+   "juros": 5.35
+  },
+  {
+   "data": "2011-06-01",
+   "deficit_nominal": 2.05,
+   "deficit_primario": -3.31,
+   "juros": 5.36
+  },
+  {
+   "data": "2011-07-01",
+   "deficit_nominal": 1.78,
+   "deficit_primario": -3.58,
+   "juros": 5.36
+  },
+  {
+   "data": "2011-08-01",
+   "deficit_nominal": 1.91,
+   "deficit_primario": -3.53,
+   "juros": 5.44
+  },
+  {
+   "data": "2011-09-01",
+   "deficit_nominal": 2.39,
+   "deficit_primario": -3.03,
+   "juros": 5.42
+  },
+  {
+   "data": "2011-10-01",
+   "deficit_nominal": 2.37,
+   "deficit_primario": -3.1,
+   "juros": 5.47
+  },
+  {
+   "data": "2011-11-01",
+   "deficit_nominal": 2.26,
+   "deficit_primario": -3.17,
+   "juros": 5.43
+  },
+  {
+   "data": "2011-12-01",
+   "deficit_nominal": 2.47,
+   "deficit_primario": -2.94,
+   "juros": 5.41
+  },
+  {
+   "data": "2012-01-01",
+   "deficit_nominal": 2.27,
+   "deficit_primario": -3.1,
+   "juros": 5.37
+  },
+  {
+   "data": "2012-02-01",
+   "deficit_nominal": 2.19,
+   "deficit_primario": -3.12,
+   "juros": 5.31
+  },
+  {
+   "data": "2012-03-01",
+   "deficit_nominal": 2.26,
+   "deficit_primario": -3.02,
+   "juros": 5.28
+  },
+  {
+   "data": "2012-04-01",
+   "deficit_nominal": 2.27,
+   "deficit_primario": -2.91,
+   "juros": 5.18
+  },
+  {
+   "data": "2012-05-01",
+   "deficit_nominal": 2.29,
+   "deficit_primario": -2.78,
+   "juros": 5.07
+  },
+  {
+   "data": "2012-06-01",
+   "deficit_nominal": 2.44,
+   "deficit_primario": -2.53,
+   "juros": 4.97
+  },
+  {
+   "data": "2012-07-01",
+   "deficit_nominal": 2.56,
+   "deficit_primario": -2.33,
+   "juros": 4.89
+  },
+  {
+   "data": "2012-08-01",
+   "deficit_nominal": 2.52,
+   "deficit_primario": -2.28,
+   "juros": 4.8
+  },
+  {
+   "data": "2012-09-01",
+   "deficit_nominal": 2.57,
+   "deficit_primario": -2.12,
+   "juros": 4.69
+  },
+  {
+   "data": "2012-10-01",
+   "deficit_nominal": 2.5,
+   "deficit_primario": -2.07,
+   "juros": 4.57
+  },
+  {
+   "data": "2012-11-01",
+   "deficit_nominal": 2.73,
+   "deficit_primario": -1.77,
+   "juros": 4.5
+  },
+  {
+   "data": "2012-12-01",
+   "deficit_nominal": 2.26,
+   "deficit_primario": -2.18,
+   "juros": 4.44
+  },
+  {
+   "data": "2013-01-01",
+   "deficit_nominal": 2.22,
+   "deficit_primario": -2.25,
+   "juros": 4.47
+  },
+  {
+   "data": "2013-02-01",
+   "deficit_nominal": 2.5,
+   "deficit_primario": -1.98,
+   "juros": 4.48
+  },
+  {
+   "data": "2013-03-01",
+   "deficit_nominal": 2.59,
+   "deficit_primario": -1.82,
+   "juros": 4.41
+  },
+  {
+   "data": "2013-04-01",
+   "deficit_nominal": 2.65,
+   "deficit_primario": -1.72,
+   "juros": 4.37
+  },
+  {
+   "data": "2013-05-01",
+   "deficit_nominal": 2.6,
+   "deficit_primario": -1.77,
+   "juros": 4.37
+  },
+  {
+   "data": "2013-06-01",
+   "deficit_nominal": 2.56,
+   "deficit_primario": -1.81,
+   "juros": 4.37
+  },
+  {
+   "data": "2013-07-01",
+   "deficit_nominal": 2.71,
+   "deficit_primario": -1.73,
+   "juros": 4.44
+  },
+  {
+   "data": "2013-08-01",
+   "deficit_nominal": 2.82,
+   "deficit_primario": -1.65,
+   "juros": 4.47
+  },
+  {
+   "data": "2013-09-01",
+   "deficit_nominal": 3.0,
+   "deficit_primario": -1.43,
+   "juros": 4.43
+  },
+  {
+   "data": "2013-10-01",
+   "deficit_nominal": 3.1,
+   "deficit_primario": -1.3,
+   "juros": 4.4
+  },
+  {
+   "data": "2013-11-01",
+   "deficit_nominal": 2.67,
+   "deficit_primario": -1.95,
+   "juros": 4.62
+  },
+  {
+   "data": "2013-12-01",
+   "deficit_nominal": 2.96,
+   "deficit_primario": -1.71,
+   "juros": 4.67
+  },
+  {
+   "data": "2014-01-01",
+   "deficit_nominal": 3.27,
+   "deficit_primario": -1.51,
+   "juros": 4.78
+  },
+  {
+   "data": "2014-02-01",
+   "deficit_nominal": 2.98,
+   "deficit_primario": -1.59,
+   "juros": 4.57
+  },
+  {
+   "data": "2014-03-01",
+   "deficit_nominal": 2.9,
+   "deficit_primario": -1.57,
+   "juros": 4.47
+  },
+  {
+   "data": "2014-04-01",
+   "deficit_nominal": 2.83,
+   "deficit_primario": -1.68,
+   "juros": 4.51
+  },
+  {
+   "data": "2014-05-01",
+   "deficit_nominal": 3.13,
+   "deficit_primario": -1.37,
+   "juros": 4.5
+  },
+  {
+   "data": "2014-06-01",
+   "deficit_nominal": 3.27,
+   "deficit_primario": -1.23,
+   "juros": 4.5
+  },
+  {
+   "data": "2014-07-01",
+   "deficit_nominal": 3.46,
+   "deficit_primario": -1.1,
+   "juros": 4.56
+  },
+  {
+   "data": "2014-08-01",
+   "deficit_nominal": 3.6,
+   "deficit_primario": -0.84,
+   "juros": 4.44
+  },
+  {
+   "data": "2014-09-01",
+   "deficit_nominal": 4.39,
+   "deficit_primario": -0.55,
+   "juros": 4.94
+  },
+  {
+   "data": "2014-10-01",
+   "deficit_nominal": 4.48,
+   "deficit_primario": -0.5,
+   "juros": 4.98
+  },
+  {
+   "data": "2014-11-01",
+   "deficit_nominal": 5.18,
+   "deficit_primario": 0.16,
+   "juros": 5.02
+  },
+  {
+   "data": "2014-12-01",
+   "deficit_nominal": 5.95,
+   "deficit_primario": 0.56,
+   "juros": 5.39
+  },
+  {
+   "data": "2015-01-01",
+   "deficit_nominal": 5.7,
+   "deficit_primario": 0.54,
+   "juros": 5.16
+  },
+  {
+   "data": "2015-02-01",
+   "deficit_nominal": 6.53,
+   "deficit_primario": 0.62,
+   "juros": 5.91
+  },
+  {
+   "data": "2015-03-01",
+   "deficit_nominal": 7.45,
+   "deficit_primario": 0.67,
+   "juros": 6.78
+  },
+  {
+   "data": "2015-04-01",
+   "deficit_nominal": 7.16,
+   "deficit_primario": 0.73,
+   "juros": 6.43
+  },
+  {
+   "data": "2015-05-01",
+   "deficit_nominal": 7.61,
+   "deficit_primario": 0.65,
+   "juros": 6.96
+  },
+  {
+   "data": "2015-06-01",
+   "deficit_nominal": 7.83,
+   "deficit_primario": 0.77,
+   "juros": 7.06
+  },
+  {
+   "data": "2015-07-01",
+   "deficit_nominal": 8.48,
+   "deficit_primario": 0.86,
+   "juros": 7.62
+  },
+  {
+   "data": "2015-08-01",
+   "deficit_nominal": 8.89,
+   "deficit_primario": 0.74,
+   "juros": 8.15
+  },
+  {
+   "data": "2015-09-01",
+   "deficit_nominal": 9.01,
+   "deficit_primario": 0.43,
+   "juros": 8.58
+  },
+  {
+   "data": "2015-10-01",
+   "deficit_nominal": 9.18,
+   "deficit_primario": 0.69,
+   "juros": 8.49
+  },
+  {
+   "data": "2015-11-01",
+   "deficit_nominal": 9.19,
+   "deficit_primario": 0.88,
+   "juros": 8.31
+  },
+  {
+   "data": "2015-12-01",
+   "deficit_nominal": 10.22,
+   "deficit_primario": 1.86,
+   "juros": 8.36
+  },
+  {
+   "data": "2016-01-01",
+   "deficit_nominal": 10.73,
+   "deficit_primario": 1.74,
+   "juros": 8.99
+  },
+  {
+   "data": "2016-02-01",
+   "deficit_nominal": 10.6,
+   "deficit_primario": 2.08,
+   "juros": 8.52
+  },
+  {
+   "data": "2016-03-01",
+   "deficit_nominal": 9.59,
+   "deficit_primario": 2.25,
+   "juros": 7.34
+  },
+  {
+   "data": "2016-04-01",
+   "deficit_nominal": 9.96,
+   "deficit_primario": 2.3,
+   "juros": 7.66
+  },
+  {
+   "data": "2016-05-01",
+   "deficit_nominal": 9.93,
+   "deficit_primario": 2.47,
+   "juros": 7.46
+  },
+  {
+   "data": "2016-06-01",
+   "deficit_nominal": 9.81,
+   "deficit_primario": 2.47,
+   "juros": 7.34
+  },
+  {
+   "data": "2016-07-01",
+   "deficit_nominal": 9.47,
+   "deficit_primario": 2.51,
+   "juros": 6.96
+  },
+  {
+   "data": "2016-08-01",
+   "deficit_nominal": 9.53,
+   "deficit_primario": 2.74,
+   "juros": 6.79
+  },
+  {
+   "data": "2016-09-01",
+   "deficit_nominal": 9.32,
+   "deficit_primario": 3.04,
+   "juros": 6.28
+  },
+  {
+   "data": "2016-10-01",
+   "deficit_nominal": 8.77,
+   "deficit_primario": 2.21,
+   "juros": 6.56
+  },
+  {
+   "data": "2016-11-01",
+   "deficit_nominal": 9.32,
+   "deficit_primario": 2.51,
+   "juros": 6.81
+  },
+  {
+   "data": "2016-12-01",
+   "deficit_nominal": 8.98,
+   "deficit_primario": 2.48,
+   "juros": 6.5
+  },
+  {
+   "data": "2017-01-01",
+   "deficit_nominal": 8.48,
+   "deficit_primario": 2.33,
+   "juros": 6.15
+  },
+  {
+   "data": "2017-02-01",
+   "deficit_nominal": 8.47,
+   "deficit_primario": 2.33,
+   "juros": 6.14
+  },
+  {
+   "data": "2017-03-01",
+   "deficit_nominal": 9.13,
+   "deficit_primario": 2.33,
+   "juros": 6.8
+  },
+  {
+   "data": "2017-04-01",
+   "deficit_nominal": 9.14,
+   "deficit_primario": 2.28,
+   "juros": 6.86
+  },
+  {
+   "data": "2017-05-01",
+   "deficit_nominal": 9.19,
+   "deficit_primario": 2.46,
+   "juros": 6.73
+  },
+  {
+   "data": "2017-06-01",
+   "deficit_nominal": 9.45,
+   "deficit_primario": 2.6,
+   "juros": 6.85
+  },
+  {
+   "data": "2017-07-01",
+   "deficit_nominal": 9.28,
+   "deficit_primario": 2.64,
+   "juros": 6.64
+  },
+  {
+   "data": "2017-08-01",
+   "deficit_nominal": 8.97,
+   "deficit_primario": 2.44,
+   "juros": 6.53
+  },
+  {
+   "data": "2017-09-01",
+   "deficit_nominal": 8.73,
+   "deficit_primario": 2.35,
+   "juros": 6.38
+  },
+  {
+   "data": "2017-10-01",
+   "deficit_nominal": 9.21,
+   "deficit_primario": 2.87,
+   "juros": 6.34
+  },
+  {
+   "data": "2017-11-01",
+   "deficit_nominal": 8.41,
+   "deficit_primario": 2.27,
+   "juros": 6.14
+  },
+  {
+   "data": "2017-12-01",
+   "deficit_nominal": 7.77,
+   "deficit_primario": 1.68,
+   "juros": 6.09
+  },
+  {
+   "data": "2018-01-01",
+   "deficit_nominal": 7.44,
+   "deficit_primario": 1.52,
+   "juros": 5.92
+  },
+  {
+   "data": "2018-02-01",
+   "deficit_nominal": 7.28,
+   "deficit_primario": 1.42,
+   "juros": 5.86
+  },
+  {
+   "data": "2018-03-01",
+   "deficit_nominal": 7.3,
+   "deficit_primario": 1.62,
+   "juros": 5.68
+  },
+  {
+   "data": "2018-04-01",
+   "deficit_nominal": 7.42,
+   "deficit_primario": 1.76,
+   "juros": 5.66
+  },
+  {
+   "data": "2018-05-01",
+   "deficit_nominal": 7.12,
+   "deficit_primario": 1.42,
+   "juros": 5.7
+  },
+  {
+   "data": "2018-06-01",
+   "deficit_nominal": 7.18,
+   "deficit_primario": 1.32,
+   "juros": 5.86
+  },
+  {
+   "data": "2018-07-01",
+   "deficit_nominal": 6.91,
+   "deficit_primario": 1.13,
+   "juros": 5.78
+  },
+  {
+   "data": "2018-08-01",
+   "deficit_nominal": 7.32,
+   "deficit_primario": 1.23,
+   "juros": 6.09
+  },
+  {
+   "data": "2018-09-01",
+   "deficit_nominal": 7.08,
+   "deficit_primario": 1.27,
+   "juros": 5.81
+  },
+  {
+   "data": "2018-10-01",
+   "deficit_nominal": 6.68,
+   "deficit_primario": 1.22,
+   "juros": 5.46
+  },
+  {
+   "data": "2018-11-01",
+   "deficit_nominal": 6.95,
+   "deficit_primario": 1.42,
+   "juros": 5.53
+  },
+  {
+   "data": "2018-12-01",
+   "deficit_nominal": 6.96,
+   "deficit_primario": 1.55,
+   "juros": 5.41
+  },
+  {
+   "data": "2019-01-01",
+   "deficit_nominal": 6.83,
+   "deficit_primario": 1.54,
+   "juros": 5.29
+  },
+  {
+   "data": "2019-02-01",
+   "deficit_nominal": 6.78,
+   "deficit_primario": 1.5,
+   "juros": 5.28
+  },
+  {
+   "data": "2019-03-01",
+   "deficit_nominal": 6.83,
+   "deficit_primario": 1.4,
+   "juros": 5.43
+  },
+  {
+   "data": "2019-04-01",
+   "deficit_nominal": 6.83,
+   "deficit_primario": 1.35,
+   "juros": 5.48
+  },
+  {
+   "data": "2019-05-01",
+   "deficit_nominal": 6.77,
+   "deficit_primario": 1.4,
+   "juros": 5.37
+  },
+  {
+   "data": "2019-06-01",
+   "deficit_nominal": 6.37,
+   "deficit_primario": 1.39,
+   "juros": 4.98
+  },
+  {
+   "data": "2019-07-01",
+   "deficit_nominal": 6.35,
+   "deficit_primario": 1.37,
+   "juros": 4.98
+  },
+  {
+   "data": "2019-08-01",
+   "deficit_nominal": 6.14,
+   "deficit_primario": 1.32,
+   "juros": 4.82
+  },
+  {
+   "data": "2019-09-01",
+   "deficit_nominal": 6.2,
+   "deficit_primario": 1.26,
+   "juros": 4.94
+  },
+  {
+   "data": "2019-10-01",
+   "deficit_nominal": 6.23,
+   "deficit_primario": 1.23,
+   "juros": 5.0
+  },
+  {
+   "data": "2019-11-01",
+   "deficit_nominal": 6.24,
+   "deficit_primario": 1.22,
+   "juros": 5.02
+  },
+  {
+   "data": "2019-12-01",
+   "deficit_nominal": 5.81,
+   "deficit_primario": 0.84,
+   "juros": 4.97
+  },
+  {
+   "data": "2020-01-01",
+   "deficit_nominal": 5.87,
+   "deficit_primario": 0.71,
+   "juros": 5.16
+  },
+  {
+   "data": "2020-02-01",
+   "deficit_nominal": 5.9,
+   "deficit_primario": 0.78,
+   "juros": 5.12
+  },
+  {
+   "data": "2020-03-01",
+   "deficit_nominal": 6.11,
+   "deficit_primario": 0.85,
+   "juros": 5.26
+  },
+  {
+   "data": "2020-04-01",
+   "deficit_nominal": 7.32,
+   "deficit_primario": 2.21,
+   "juros": 5.11
+  },
+  {
+   "data": "2020-05-01",
+   "deficit_nominal": 8.61,
+   "deficit_primario": 3.81,
+   "juros": 4.8
+  },
+  {
+   "data": "2020-06-01",
+   "deficit_nominal": 11.02,
+   "deficit_primario": 6.18,
+   "juros": 4.84
+  },
+  {
+   "data": "2020-07-01",
+   "deficit_nominal": 11.77,
+   "deficit_primario": 7.22,
+   "juros": 4.55
+  },
+  {
+   "data": "2020-08-01",
+   "deficit_nominal": 12.54,
+   "deficit_primario": 8.21,
+   "juros": 4.33
+  },
+  {
+   "data": "2020-09-01",
+   "deficit_nominal": 13.26,
+   "deficit_primario": 8.77,
+   "juros": 4.49
+  },
+  {
+   "data": "2020-10-01",
+   "deficit_nominal": 13.48,
+   "deficit_primario": 8.82,
+   "juros": 4.66
+  },
+  {
+   "data": "2020-11-01",
+   "deficit_nominal": 12.97,
+   "deficit_primario": 8.81,
+   "juros": 4.16
+  },
+  {
+   "data": "2020-12-01",
+   "deficit_nominal": 13.34,
+   "deficit_primario": 9.24,
+   "juros": 4.1
+  },
+  {
+   "data": "2021-01-01",
+   "deficit_nominal": 13.25,
+   "deficit_primario": 9.13,
+   "juros": 4.12
+  },
+  {
+   "data": "2021-02-01",
+   "deficit_nominal": 12.99,
+   "deficit_primario": 8.91,
+   "juros": 4.08
+  },
+  {
+   "data": "2021-03-01",
+   "deficit_nominal": 12.32,
+   "deficit_primario": 8.4,
+   "juros": 3.92
+  },
+  {
+   "data": "2021-04-01",
+   "deficit_nominal": 10.25,
+   "deficit_primario": 6.75,
+   "juros": 3.5
+  },
+  {
+   "data": "2021-05-01",
+   "deficit_nominal": 8.81,
+   "deficit_primario": 5.21,
+   "juros": 3.6
+  },
+  {
+   "data": "2021-06-01",
+   "deficit_nominal": 7.06,
+   "deficit_primario": 3.66,
+   "juros": 3.4
+  },
+  {
+   "data": "2021-07-01",
+   "deficit_nominal": 6.59,
+   "deficit_primario": 2.77,
+   "juros": 3.82
+  },
+  {
+   "data": "2021-08-01",
+   "deficit_nominal": 5.42,
+   "deficit_primario": 1.52,
+   "juros": 3.9
+  },
+  {
+   "data": "2021-09-01",
+   "deficit_nominal": 4.64,
+   "deficit_primario": 0.61,
+   "juros": 4.03
+  },
+  {
+   "data": "2021-10-01",
+   "deficit_nominal": 4.52,
+   "deficit_primario": 0.23,
+   "juros": 4.29
+  },
+  {
+   "data": "2021-11-01",
+   "deficit_nominal": 4.54,
+   "deficit_primario": -0.14,
+   "juros": 4.68
+  },
+  {
+   "data": "2021-12-01",
+   "deficit_nominal": 4.26,
+   "deficit_primario": -0.72,
+   "juros": 4.98
+  },
+  {
+   "data": "2022-01-01",
+   "deficit_nominal": 3.51,
+   "deficit_primario": -1.19,
+   "juros": 4.7
+  },
+  {
+   "data": "2022-02-01",
+   "deficit_nominal": 3.29,
+   "deficit_primario": -1.36,
+   "juros": 4.65
+  },
+  {
+   "data": "2022-03-01",
+   "deficit_nominal": 3.06,
+   "deficit_primario": -1.34,
+   "juros": 4.4
+  },
+  {
+   "data": "2022-04-01",
+   "deficit_nominal": 3.8,
+   "deficit_primario": -1.48,
+   "juros": 5.28
+  },
+  {
+   "data": "2022-05-01",
+   "deficit_nominal": 4.06,
+   "deficit_primario": -1.28,
+   "juros": 5.34
+  },
+  {
+   "data": "2022-06-01",
+   "deficit_nominal": 4.1,
+   "deficit_primario": -2.11,
+   "juros": 6.21
+  },
+  {
+   "data": "2022-07-01",
+   "deficit_nominal": 3.71,
+   "deficit_primario": -2.4,
+   "juros": 6.11
+  },
+  {
+   "data": "2022-08-01",
+   "deficit_nominal": 4.04,
+   "deficit_primario": -1.89,
+   "juros": 5.93
+  },
+  {
+   "data": "2022-09-01",
+   "deficit_nominal": 4.19,
+   "deficit_primario": -1.85,
+   "juros": 6.04
+  },
+  {
+   "data": "2022-10-01",
+   "deficit_nominal": 4.04,
+   "deficit_primario": -1.75,
+   "juros": 5.79
+  },
+  {
+   "data": "2022-11-01",
+   "deficit_nominal": 4.44,
+   "deficit_primario": -1.38,
+   "juros": 5.82
+  },
+  {
+   "data": "2022-12-01",
+   "deficit_nominal": 4.57,
+   "deficit_primario": -1.25,
+   "juros": 5.82
+  },
+  {
+   "data": "2023-01-01",
+   "deficit_nominal": 4.9,
+   "deficit_primario": -1.21,
+   "juros": 6.11
+  },
+  {
+   "data": "2023-02-01",
+   "deficit_nominal": 5.52,
+   "deficit_primario": -0.91,
+   "juros": 6.43
+  },
+  {
+   "data": "2023-03-01",
+   "deficit_nominal": 5.98,
+   "deficit_primario": -0.72,
+   "juros": 6.7
+  },
+  {
+   "data": "2023-04-01",
+   "deficit_nominal": 5.79,
+   "deficit_primario": -0.54,
+   "juros": 6.33
+  },
+  {
+   "data": "2023-05-01",
+   "deficit_nominal": 6.26,
+   "deficit_primario": -0.37,
+   "juros": 6.63
+  },
+  {
+   "data": "2023-06-01",
+   "deficit_nominal": 6.28,
+   "deficit_primario": 0.23,
+   "juros": 6.05
+  },
+  {
+   "data": "2023-07-01",
+   "deficit_nominal": 6.81,
+   "deficit_primario": 0.76,
+   "juros": 6.05
+  },
+  {
+   "data": "2023-08-01",
+   "deficit_nominal": 7.15,
+   "deficit_primario": 0.69,
+   "juros": 6.46
+  },
+  {
+   "data": "2023-09-01",
+   "deficit_nominal": 7.48,
+   "deficit_primario": 0.95,
+   "juros": 6.53
+  },
+  {
+   "data": "2023-10-01",
+   "deficit_nominal": 7.73,
+   "deficit_primario": 1.06,
+   "juros": 6.67
+  },
+  {
+   "data": "2023-11-01",
+   "deficit_nominal": 7.77,
+   "deficit_primario": 1.21,
+   "juros": 6.56
+  },
+  {
+   "data": "2023-12-01",
+   "deficit_nominal": 8.84,
+   "deficit_primario": 2.28,
+   "juros": 6.56
+  },
+  {
+   "data": "2024-01-01",
+   "deficit_nominal": 9.0,
+   "deficit_primario": 2.23,
+   "juros": 6.77
+  },
+  {
+   "data": "2024-02-01",
+   "deficit_nominal": 9.15,
+   "deficit_primario": 2.42,
+   "juros": 6.73
+  },
+  {
+   "data": "2024-03-01",
+   "deficit_nominal": 8.97,
+   "deficit_primario": 2.27,
+   "juros": 6.7
+  },
+  {
+   "data": "2024-04-01",
+   "deficit_nominal": 9.3,
+   "deficit_primario": 2.38,
+   "juros": 6.92
+  },
+  {
+   "data": "2024-05-01",
+   "deficit_nominal": 9.43,
+   "deficit_primario": 2.49,
+   "juros": 6.94
+  },
+  {
+   "data": "2024-06-01",
+   "deficit_nominal": 9.78,
+   "deficit_primario": 2.4,
+   "juros": 7.38
+  },
+  {
+   "data": "2024-07-01",
+   "deficit_nominal": 9.86,
+   "deficit_primario": 2.25,
+   "juros": 7.61
+  },
+  {
+   "data": "2024-08-01",
+   "deficit_nominal": 9.66,
+   "deficit_primario": 2.23,
+   "juros": 7.43
+  },
+  {
+   "data": "2024-09-01",
+   "deficit_nominal": 9.2,
+   "deficit_primario": 2.12,
+   "juros": 7.08
+  },
+  {
+   "data": "2024-10-01",
+   "deficit_nominal": 9.36,
+   "deficit_primario": 1.91,
+   "juros": 7.45
+  },
+  {
+   "data": "2024-11-01",
+   "deficit_nominal": 9.47,
+   "deficit_primario": 1.64,
+   "juros": 7.83
+  },
+  {
+   "data": "2024-12-01",
+   "deficit_nominal": 8.47,
+   "deficit_primario": 0.4,
+   "juros": 8.07
+  },
+  {
+   "data": "2025-01-01",
+   "deficit_nominal": 8.08,
+   "deficit_primario": 0.39,
+   "juros": 7.69
+  },
+  {
+   "data": "2025-02-01",
+   "deficit_nominal": 7.87,
+   "deficit_primario": 0.13,
+   "juros": 7.74
+  },
+  {
+   "data": "2025-03-01",
+   "deficit_nominal": 7.88,
+   "deficit_primario": 0.11,
+   "juros": 7.77
+  },
+  {
+   "data": "2025-04-01",
+   "deficit_nominal": 7.7,
+   "deficit_primario": 0.05,
+   "juros": 7.65
+  },
+  {
+   "data": "2025-05-01",
+   "deficit_nominal": 7.54,
+   "deficit_primario": -0.2,
+   "juros": 7.74
+  },
+  {
+   "data": "2025-06-01",
+   "deficit_nominal": 7.27,
+   "deficit_primario": -0.15,
+   "juros": 7.42
+  },
+  {
+   "data": "2025-07-01",
+   "deficit_nominal": 7.82,
+   "deficit_primario": 0.22,
+   "juros": 7.6
+  },
+  {
+   "data": "2025-08-01",
+   "deficit_nominal": 7.79,
+   "deficit_primario": 0.19,
+   "juros": 7.6
+  },
+  {
+   "data": "2025-09-01",
+   "deficit_nominal": 8.13,
+   "deficit_primario": 0.27,
+   "juros": 7.86
+  },
+  {
+   "data": "2025-10-01",
+   "deficit_nominal": 8.14,
+   "deficit_primario": 0.3,
+   "juros": 7.84
+  },
+  {
+   "data": "2025-11-01",
+   "deficit_nominal": 8.12,
+   "deficit_primario": 0.36,
+   "juros": 7.76
+  },
+  {
+   "data": "2025-12-01",
+   "deficit_nominal": 8.34,
+   "deficit_primario": 0.43,
+   "juros": 7.91
+  },
+  {
+   "data": "2026-01-01",
+   "deficit_nominal": 8.48,
+   "deficit_primario": 0.43,
+   "juros": 8.05
+  },
+  {
+   "data": "2026-02-01",
+   "deficit_nominal": 8.47,
+   "deficit_primario": 0.41,
+   "juros": 8.06
+  },
+  {
+   "data": "2026-03-01",
+   "deficit_nominal": 9.39,
+   "deficit_primario": 1.06,
+   "juros": 8.33
+  },
+  {
+   "data": "2026-04-01",
+   "deficit_nominal": 9.37,
+   "deficit_primario": 0.97,
+   "juros": 8.4
+  },
+  {
+   "data": "2026-05-01",
+   "deficit_nominal": 9.61,
+   "deficit_primario": 1.14,
+   "juros": 8.47
+  },
+  {
+   "data": "2026-06-01",
+   "deficit_nominal": 9.99,
+   "deficit_primario": 1.19,
+   "juros": 8.8
+  },
+  {
+   "data": "2026-07-01",
+   "deficit_nominal": 9.35,
+   "deficit_primario": 0.67,
+   "juros": 8.68
+  },
+  {
+   "data": "2026-08-01",
+   "deficit_nominal": 9.48,
+   "deficit_primario": 0.62,
+   "juros": 8.86
+  },
+  {
+   "data": "2026-09-01",
+   "deficit_nominal": 9.52,
+   "deficit_primario": 0.52,
+   "juros": 9.0
+  }
+ ]
+}

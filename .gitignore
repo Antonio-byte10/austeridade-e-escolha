@@ -1,0 +1,17 @@
+# dependências e build
+node_modules/
+dist/
+.astro/
+__pycache__/
+*.pyc
+.venv/
+
+# material do curso (direitos autorais de terceiros: não publicar)
+*.pdf
+
+# sistema
+.DS_Store
+Thumbs.db
+.env
+.claude/
+.omc/

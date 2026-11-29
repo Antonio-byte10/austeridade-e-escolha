@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Como calculamos — Austeridade é Escolha">
+  <section class="capitulo" style="--cor:var(--turquesa)">
+    <div class="container texto-meta">
+      <p class="cap-rotulo">Metodologia</p>
+      <h2>Como <span class="pincel">calculamos</span></h2>
+
+      <p>
+        Este site defende uma posição — a de que a austeridade é uma escolha política — e por isso
+        mesmo precisa ser transparente. Abaixo está tudo o que fizemos com os dados, incluindo os
+        limites. Se você achar um erro, <a href="https://github.com/Antonio-byte10/austeridade-e-escolha/issues">abra uma issue no GitHub</a>.
+      </p>
+
+      <h3>De onde vem a visão</h3>
+      <p>
+        A narrativa segue a linha heterodoxa/desenvolvimentista e dialoga com a Teoria Monetária
+        Moderna (MMT). A base principal é a Nota nº 26 do Transforma (Unicamp) com o Levy Economics
+        Institute, <em>Austeridade é uma escolha, não uma necessidade</em> (Wray, Pimentel, Furno e
+        Ojeda, 2026), e o livro <em>Economia para a transformação social</em> (Furno e Rossi, 2023).
+        Assumimos essa filiação abertamente e dedicamos um capítulo aos melhores argumentos contrários.
+      </p>
+
+      <h3>Fontes e atualização</h3>
+      <p>
+        Banco Central (SGS), IBGE (SIDRA), Banco Mundial (WDI), Eurostat, PNUD e Our World in Data.
+        O script <code>scripts/atualizar_dados.py</code> baixa tudo e gera os arquivos em
+        <code>public/data/</code>. Um GitHub Action roda o script todo mês e abre um pull request com
+        os dados novos — nós revisamos antes de publicar. A lista completa, com links, está na
+        <a href="../dados/">página de dados</a>.
+      </p>
+
+      <h3>Conceitos usados</h3>
+      <ul>
+        <li><strong>Dívida bruta do governo geral (DBGG):</strong> metodologia do Banco Central (SGS 13762). O FMI usa outra metodologia, que inclui todos os títulos na carteira do BC e dá números maiores.</li>
+        <li><strong>NFSP:</strong> necessidades de financiamento do setor público consolidado (governo federal, estados, municípios e estatais), acumuladas em 12 meses, em % do PIB. Positivo = déficit. Nominal (SGS 5727) inclui juros; primário (SGS 5793) não. <strong>Juros = nominal − primário.</strong></li>
+        <li><strong>Gasto do governo nas correlações:</strong> “despesa de consumo da administração pública” das Contas Nacionais (IBGE, tabela 5932), em volume. Não inclui transferências (aposentadorias, Bolsa Família) nem juros. Usamos esse conceito porque tem série longa, oficial e reproduzível. A Nota nº 26 usa o gasto total do governo central e chega a números diferentes, mas com o mesmo sinal.</li>
+        <li><strong>Investimento:</strong> formação bruta de capital fixo (máquinas, equipamentos e construções), pública e privada.</li>
+      </ul>
+
+      <h3>Correlações</h3>
+      <p>
+        Coeficiente de Pearson entre taxas anuais, 2001-2025, excluindo 2020 e 2021 (a pandemia
+        produziu movimentos extremos e simultâneos em quase tudo). <strong>Correlação não é
+        causalidade</strong>: o que mostramos é que os dados não exibem a relação forte que os mitos
+        afirmam. Com cerca de 23 observações, correlações abaixo de ~0,4 em módulo não são
+        estatisticamente significativas a 5% — por isso tratamos a correlação gasto × inflação como
+        “nenhuma relação”, e não como prova de efeito contrário.
+      </p>
+
+      <h3>Decomposição da dívida</h3>
+      <p>
+        Para cada ano, a variação da dívida bruta (dezembro contra dezembro, em pontos do PIB) é
+        separada em: juros nominais das NFSP, déficit primário das NFSP e “outros”, que é o resíduo.
+        O resíduo inclui o efeito do crescimento do PIB nominal (que reduz a razão), variações
+        cambiais, operações compromissadas do Banco Central e ajustes patrimoniais. Como os juros das
+        NFSP incidem sobre a dívida líquida e as bases não são idênticas, é uma aproximação didática.
+      </p>
+
+      <h3 id="laboratorio">Laboratório da Dívida</h3>
+      <p>Fórmula anual:</p>
+      <p class="formula">dívida<sub>t+1</sub> = dívida<sub>t</sub> × (1 + r) ÷ (1 + g) − s</p>
+      <ul>
+        <li><strong>r</strong> — juro real implícito: juros nominais pagos em 12 meses ÷ dívida bruta, descontado o IPCA de 12 meses. É o juro que, aplicado à dívida bruta, reproduz os juros efetivamente pagos.</li>
+        <li><strong>g</strong> — crescimento real do PIB acumulado em 4 trimestres (IBGE).</li>
+        <li><strong>s</strong> — resultado primário (% do PIB; negativo = déficit).</li>
+        <li><strong>Corte de gastos e multiplicador:</strong> o corte aumenta o resultado primário todo ano, mas reduz o crescimento do primeiro ano em (multiplicador × corte). Estudos do próprio FMI (Blanchard e Leigh, 2013) estimam multiplicadores acima de 1 em recessões.</li>
+      </ul>
+      <p>
+        Limites: o modelo supõe juros e crescimento constantes, não tem câmbio, não tem efeitos de
+        longo prazo do investimento público sobre a capacidade produtiva e não reage à política
+        monetária. Serve para mostrar a lógica da conta — especialmente o peso da diferença entre
+        juros e crescimento —, não para prever o futuro.
+      </p>
+
+      <h3>Dados transcritos à mão</h3>
+      <p>
+        Greves, reajustes salariais, gasto social por função e crescimento de receitas e despesas por
+        período de governo não têm API pública. Foram transcritos das publicações originais (DIEESE,
+        SIOP/Tesouro, Chernavsky, Dweck e Teixeira) reproduzidas nos slides do curso. Fontes em
+        <code>data/manual/FONTES.md</code>.
+      </p>
+
+      <h3>O que corrigimos em relação aos slides do curso</h3>
+      <ul>
+        <li>O gráfico “Sudão, Haiti, Somália…” mostrava <em>despesa total</em> (não investimento) de seis países escolhidos. Trocamos por todos os países com dados e avisamos que é correlação, com causalidade nos dois sentidos.</li>
+        <li>Séries que paravam em 2017 ou 2019 foram estendidas até o dado mais recente.</li>
+        <li>A projeção de 2016 do Teto de Gastos não é usada como se fosse dado observado.</li>
+        <li>Prints de redes sociais e de TV viraram citações curtas, sem imagem.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .texto-meta { max-width: 760px; }
+  .texto-meta h3 { margin-top: 2.2rem; }
+  .texto-meta li { margin-bottom: 0.5rem; }
+  .formula { font-family: var(--f-titulo); font-size: clamp(1.2rem, 3vw, 1.7rem); background: var(--amarelo); display: inline-block; padding: 0.3em 0.6em; border: 2.5px solid var(--tinta); border-radius: 10px; }
+  code { background: var(--linha); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+</style>

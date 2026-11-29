@@ -1,0 +1,8 @@
+---
+interface Props { frases: string[]; quem?: string }
+const { frases, quem = 'O que dizem' } = Astro.props;
+---
+<div class="balao revela">
+  <p class="quem">{quem}</p>
+  {frases.map((f) => <p>“{f}”</p>)}
+</div>

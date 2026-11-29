@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  numero?: string;
+  rotulo?: string;
+  titulo: string;
+  cor?: string;
+  corTexto?: string;
+  mito?: boolean;
+}
+const { id, numero, rotulo, titulo, cor = 'var(--vermelho)', corTexto = '#fff', mito = false } = Astro.props;
+---
+<section id={id} class="capitulo" style={`--cor:${cor};--cor-texto:${corTexto}`}>
+  <div class="container">
+    <div class="cap-topo revela">
+      {numero && <div class="cap-numero" aria-hidden="true">{numero}</div>}
+      <div>
+        {rotulo && <div class="cap-rotulo">{rotulo}</div>}
+        {mito && <div><span class="carimbo">MITO</span></div>}
+        <h2 set:html={titulo} />
+      </div>
+    </div>
+    <slot />
+  </div>
+</section>

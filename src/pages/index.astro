@@ -1,0 +1,675 @@
+---
+import Base from '../layouts/Base.astro';
+import Capitulo from '../components/Capitulo.astro';
+import Balao from '../components/Balao.astro';
+import Numero from '../components/Numero.astro';
+import Responder from '../components/Responder.astro';
+import Grafico from '../components/Grafico.astro';
+import Simulador from '../components/Simulador.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const quiz = [
+  { id: 'q1', frase: 'O governo é como uma família: não pode gastar mais do que arrecada.', certo: 'mito', cap: '#mito-1', explica: 'Um governo que emite a própria moeda não “fica sem dinheiro”. O limite real são os recursos da economia (gente, máquinas, energia) e a inflação.' },
+  { id: 'q2', frase: 'Gasto público é o que causa inflação no Brasil.', certo: 'mito', cap: '#mito-2', explica: 'Os picos de inflação vieram de preços administrados (energia, combustível) e do dólar. Em 2015 o gasto caiu e a inflação subiu.' },
+  { id: 'q3', frase: 'Entre 2015 e 2019 o Brasil cortou gastos e, com isso, a dívida caiu.', certo: 'mito', cap: '#mito-5', explica: 'A dívida bruta subiu de 56,3% para 74,4% do PIB. Veio a recessão mais longa da história.' },
+  { id: 'q4', frase: 'Hoje, o que mais faz a dívida crescer são os juros.', certo: 'verdade', cap: '#mito-6', explica: 'Nos últimos 12 meses o governo pagou cerca de 9% do PIB em juros. O déficit primário ficou perto de 0,5%.' },
+];
+
+const capitulos = [
+  { href: '#mito-1', n: '1', t: '“Não tem dinheiro”', cor: 'var(--verde)' },
+  { href: '#mito-2', n: '2', t: '“Gasto gera inflação”', cor: 'var(--laranja)' },
+  { href: '#mito-3', n: '3', t: '“Gasto derruba o real”', cor: 'var(--turquesa)' },
+  { href: '#mito-4', n: '4', t: '“Gasto expulsa o investimento”', cor: 'var(--rosa)' },
+  { href: '#mito-5', n: '5', t: '“Austeridade é técnica”', cor: 'var(--vermelho)' },
+  { href: '#mito-6', n: '6', t: '“Não há alternativa”', cor: 'var(--roxo)' },
+  { href: '#mundo', n: '7', t: 'O Brasil e o mundo', cor: 'var(--azul)' },
+  { href: '#alternativa', n: '8', t: 'Então, qual é a saída?', cor: 'var(--amarelo)' },
+  { href: '#contraponto', n: '9', t: 'O outro lado', cor: 'var(--tinta)' },
+];
+---
+
+<Base>
+  <!-- ============================================================ CAPA -->
+  <section class="capa">
+    <div class="container">
+      <p class="capa-pre mao revela">um guia com dados oficiais sobre as contas públicas</p>
+      <h1 class="revela">
+        O governo<br />
+        <span class="pincel" style="--cor:var(--vermelho)">não é</span> uma casa.
+      </h1>
+      <p class="capa-sub revela">
+        “Não tem dinheiro”, “a conta não fecha”, “é preciso apertar o cinto”. A gente ouve isso
+        todo dia. Este site pega seis frases que viraram senso comum e confere cada uma com os
+        números do Banco Central, do IBGE e do Banco Mundial. Spoiler: <span class="marca">a
+        austeridade é uma escolha, não uma necessidade</span>.
+      </p>
+      <div class="capa-acoes revela">
+        <a class="botao" href="#prologo">Começar ↓</a>
+        <a class="botao vazado" href="#laboratorio">Ir direto ao laboratório</a>
+      </div>
+
+      <div class="painel-hoje revela" aria-label="Retrato das contas públicas hoje">
+        <p class="painel-titulo mao">Brasil, agora <small>(dado mais recente: <span data-valor="hoje:data_referencia">09/2026</span>)</small></p>
+        <div class="painel-grade">
+          <div style="--c:var(--azul)"><strong><span data-valor="hoje:divida_bruta" data-casas="2">82,95</span>%</strong><span>dívida bruta do governo (% do PIB)</span></div>
+          <div style="--c:var(--vermelho)"><strong><span data-valor="hoje:juros_pib">9,0</span>%</strong><span>do PIB pagos em <b>juros</b> em 12 meses</span></div>
+          <div style="--c:var(--verde)"><strong><span data-valor="hoje:deficit_primario">0,5</span>%</strong><span>do PIB de déficit primário (tudo, menos os juros)</span></div>
+          <div style="--c:var(--roxo)"><strong><span data-valor="hoje:selic" data-casas="2">13,75</span>%</strong><span>Selic, com inflação de <span data-valor="hoje:ipca_12m" data-casas="2">4,63</span>% em 12 meses</span></div>
+        </div>
+      </div>
+    </div>
+    <svg class="seta-capa" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 6 C30 40 90 60 58 96 C40 116 64 130 60 150 M40 128 L60 152 L82 130" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </section>
+
+  <div class="fita" aria-hidden="true"></div>
+
+  <!-- ============================================================ PRÓLOGO / QUIZ -->
+  <Capitulo id="prologo" rotulo="Antes de começar" titulo="Verdade ou mito?" cor="var(--azul)">
+    <p class="texto revela">Responda rápido, sem pensar muito. No final a gente volta aqui.</p>
+    <div class="quiz">
+      {quiz.map((q, i) => (
+        <div class="quiz-card revela" data-quiz={q.id} data-certo={q.certo} style={`--rot:${[-1.5, 1, -0.5, 1.5][i]}deg`}>
+          <span class="quiz-n">{i + 1}</span>
+          <p class="quiz-frase">{q.frase}</p>
+          <div class="quiz-botoes">
+            <button class="botao vazado" type="button" data-resp="verdade">Verdade</button>
+            <button class="botao vazado" type="button" data-resp="mito">Mito</button>
+          </div>
+          <div class="quiz-resposta" hidden>
+            <p><strong data-veredito></strong> {q.explica}</p>
+            <a href={q.cap}>Ver os dados →</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Capitulo>
+
+  <section id="capitulos" class="indice">
+    <div class="container">
+      <h2 class="revela">Seis mitos <span class="mao" style="color:var(--vermelho);text-transform:none;font-size:0.6em">e o que vem depois</span></h2>
+      <ol class="indice-lista">
+        {capitulos.map((c) => (
+          <li class="revela" style={`--cor:${c.cor}`}>
+            <a href={c.href}><span class="indice-n">{c.n}</span><span>{c.t}</span></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ MITO 1 -->
+  <Capitulo id="mito-1" numero="1" rotulo="Mito 1" mito titulo="“O governo não pode gastar mais do que arrecada”" cor="var(--verde)">
+    <Balao frases={['Não tem dinheiro.', 'O governo é como uma família: não pode gastar mais do que ganha.', 'A dívida de hoje vai ser paga pelos nossos filhos.']} />
+    <div class="texto revela">
+      <p>
+        Uma família não fabrica o dinheiro que usa. O governo federal fabrica: <strong>o real é
+        emitido pelo próprio Estado</strong>, por meio do Tesouro e do Banco Central. Quando o
+        governo paga um salário, uma aposentadoria ou o Bolsa Família, o Banco Central simplesmente
+        credita a conta do banco de quem recebe. Os impostos e a venda de títulos vêm depois — eles
+        retiram reais da economia, mas não são uma “vaquinha” que precisa existir antes do gasto.
+      </p>
+      <p>
+        E tem um detalhe contábil que quase ninguém conta: <span class="marca">o déficit do governo
+        é, ao centavo, o superávit de alguém</span>. Se o governo gasta mais do que arrecada, essa
+        diferença vira renda e poupança das famílias e das empresas (ou do resto do mundo).
+      </p>
+    </div>
+
+    <Grafico
+      grafico="balancos"
+      titulo="O déficit de um é o superávit do outro"
+      sub="Saldo financeiro de cada setor, em % do PIB. As três barras de cada ano sempre somam zero."
+      fonte="Banco Central (NFSP nominal, SGS 5727) e Banco Mundial (transações correntes). Setor privado calculado por identidade contábil."
+      legenda={[{ cor: 'var(--azul)', nome: 'Governo' }, { cor: 'var(--verde)', nome: 'Setor privado' }, { cor: '#cfc8ba', nome: 'Resto do mundo' }]}
+    >
+      <p>Governo = −(déficit nominal do setor público consolidado em dezembro, 12 meses). Resto do mundo = −(saldo em transações correntes). Setor privado = −(governo + resto do mundo). É uma identidade: não depende de teoria nenhuma.</p>
+    </Grafico>
+
+    <Numero valor="13,3" sufixo="%">
+      Em 2020, o governo teve o maior déficit em décadas (<strong>13,3% do PIB</strong>). No mesmo
+      ano, o setor privado teve o <strong>maior superávit</strong> da série. E o governo pagou todas
+      as contas — com a Selic a 2%.
+    </Numero>
+
+    <div class="aviso revela">
+      <strong>Onde a analogia da casa vale (e por que isso importa)</strong>
+      Estados e municípios <em>não</em> emitem moeda — para eles a restrição é real. Dívida em dólar
+      também é uma restrição de verdade. Mas cerca de <strong>96%</strong> da dívida federal está em
+      reais, e o Brasil tem reservas internacionais altas. Isso não quer dizer que o governo pode
+      gastar sem limite: <strong>o limite são os recursos reais</strong> (trabalhadores, máquinas,
+      energia) e a inflação. A pergunta certa não é “tem dinheiro?”, e sim “para que serve esse
+      gasto e quem se beneficia dele?”.
+    </div>
+
+    <Responder
+      resposta="O governo federal não pode ficar sem a moeda que ele mesmo emite. A pergunta que importa é para que serve o gasto e se há gente e recursos para produzir o que ele compra."
+      pergunta="Se o dinheiro “acabou”, como o governo paga juros de cerca de 9% do PIB por ano?"
+      exigir="Que cada item do orçamento seja avaliado pelo efeito no emprego, na renda e no meio ambiente — não só pelo efeito no déficit."
+    />
+  </Capitulo>
+
+  <!-- ============================================================ MITO 2 -->
+  <Capitulo id="mito-2" numero="2" rotulo="Mito 2" mito titulo="“Gasto público gera inflação”" cor="var(--laranja)" corTexto="var(--tinta)">
+    <Balao frases={['Gasto público gera inflação.', 'Mais gasto, mais inflação e mais juros.']} />
+    <div class="texto revela">
+      <p>
+        Se fosse verdade, os anos de gasto forte seriam anos de inflação alta. Os dados não mostram
+        isso. Os grandes picos de inflação no Brasil vieram de <strong>preços administrados</strong> —
+        energia, combustível, transporte, que dependem de decisões de governo e de empresas como a
+        Petrobras — e da <strong>alta do dólar</strong>.
+      </p>
+      <p>
+        O caso mais claro é 2015: o governo <span class="marca">cortou gastos e a inflação foi a
+        10,7%</span>, empurrada pelo “tarifaço” de energia e combustíveis.
+      </p>
+    </div>
+
+    <Grafico
+      grafico="inflacao"
+      titulo="Quem puxa a inflação: preços administrados × preços livres"
+      sub="Variação anual (%). O último ponto é o acumulado em 12 meses."
+      fonte="IBGE/IPCA via Banco Central (SGS 433, 11428 e 4449)."
+      legenda={[{ cor: 'var(--vermelho)', nome: 'Preços administrados' }, { cor: 'var(--laranja)', nome: 'Preços livres' }, { cor: 'var(--tinta)', nome: 'IPCA total' }]}
+    >
+      <p>Variações anuais compostas a partir das variações mensais. Preços administrados (ou monitorados) incluem energia elétrica, gasolina, gás, planos de saúde, tarifas de ônibus, entre outros. Em 2022, a queda dos administrados reflete o corte de ICMS sobre combustíveis e energia.</p>
+    </Grafico>
+
+    <Grafico
+      grafico="gasto-inflacao"
+      titulo="Ano a ano: crescimento do gasto do governo × inflação"
+      sub="Cada ponto é um ano (2001-2025). Círculos tracejados: 2020-21, fora do cálculo por causa da pandemia."
+      fonte="IBGE — Contas Nacionais (tabela 5932) e IPCA. Correlação calculada por nós."
+    >
+      <p>Eixo horizontal: crescimento real do “consumo da administração pública” (o gasto do governo com serviços como saúde, educação e segurança — não inclui transferências como aposentadorias). Eixo vertical: IPCA do ano. Correlação de Pearson, 2001-2025, sem 2020-21. A Nota nº 26 do Transforma, usando o gasto total do governo central, encontra −0,18. <strong>Correlação não prova causalidade</strong> — mas, se o gasto fosse o grande motor da inflação, a relação deveria ser claramente positiva.</p>
+    </Grafico>
+
+    <Numero valor="0,01" campo="macro_anual:correlacoes.gasto_x_inflacao.r" casas={2}>
+      é a correlação entre o crescimento do gasto do governo e a inflação em 23 anos. Na prática,
+      <strong>nenhuma relação</strong>. Hoje o IPCA está em <span data-valor="hoje:ipca_12m" data-casas="2">4,63</span>% em 12 meses.
+    </Numero>
+
+    <Responder
+      resposta="Em 2015 a inflação chegou a 10,7% enquanto o gasto público caía. Ela foi puxada por energia, combustível e dólar — não pelo gasto."
+      pergunta="Em que ano a inflação foi causada pelo excesso de gasto público, e qual dado mostra isso?"
+      exigir="Combater a inflação onde ela nasce: política de preços de combustíveis e energia, estoques reguladores de alimentos e controle da volatilidade do câmbio."
+    />
+  </Capitulo>
+
+  <!-- ============================================================ MITO 3 -->
+  <Capitulo id="mito-3" numero="3" rotulo="Mito 3" mito titulo="“Gasto público derruba o real”" cor="var(--turquesa)">
+    <Balao frases={['O dólar sobe porque o governo gasta demais.', 'O mercado não confia nas contas públicas.']} />
+    <div class="texto revela">
+      <p>
+        O câmbio de um país como o Brasil se move sobretudo por três coisas que vêm de fora:
+        a <strong>diferença entre os juros daqui e os de lá</strong>, o <strong>humor dos investidores
+        globais</strong> (quando o mundo tem medo, o dinheiro corre para o dólar) e o <strong>preço
+        das commodities</strong> que o Brasil exporta. Gastos só pressionam o câmbio quando o país
+        esbarra na sua restrição externa — o que não é o caso de quem tem reservas altas e deve
+        quase tudo na própria moeda.
+      </p>
+      <p>Nos dados, os anos de gasto mais forte foram, em média, <span class="marca">anos de real mais forte</span>, não mais fraco. E o risco-país brasileiro sobe e desce junto com o de outros emergentes (correlação de 0,88 com a mediana de seis pares, segundo a Nota nº 26), qualquer que seja a situação fiscal de cada um.</p>
+    </div>
+    <Grafico
+      grafico="gasto-cambio"
+      titulo="Crescimento do gasto do governo × variação do dólar"
+      sub="Cada ponto é um ano. Valores positivos no eixo vertical = real se desvalorizou."
+      fonte="IBGE (tabela 5932) e Banco Central (câmbio médio, SGS 3698). Correlação calculada por nós."
+    >
+      <p>Variação da média anual da taxa de câmbio R$/US$ (venda). 2001-2025, sem 2020-21. A Nota nº 26 encontra −0,46 com o gasto do governo central; nós encontramos um valor negativo parecido usando as Contas Nacionais.</p>
+    </Grafico>
+    <Numero valor="−0,38" campo="macro_anual:correlacoes.gasto_x_cambio.r" casas={2}>
+      é a correlação entre o crescimento do gasto e a alta do dólar. É <strong>negativa</strong>:
+      gasto maior andou junto com real mais forte.
+    </Numero>
+    <Responder
+      resposta="Quando os juros americanos sobem ou o mundo fica com medo, o real cai — independentemente do orçamento brasileiro."
+      pergunta="Por que cortar programas sociais por causa de um câmbio que depende do Fed, da China e das commodities?"
+      exigir="Usar as reservas internacionais e instrumentos de controle de capitais para reduzir a volatilidade do câmbio."
+    />
+  </Capitulo>
+
+  <!-- ============================================================ MITO 4 -->
+  <Capitulo id="mito-4" numero="4" rotulo="Mito 4" mito titulo="“Gasto público expulsa o investimento privado”" cor="var(--rosa)">
+    <Balao frases={['O governo gasta e sobra menos para as empresas investirem.', 'É preciso cortar para recuperar a confiança.']} />
+    <div class="texto revela">
+      <p>
+        Empresa investe quando espera vender mais. E o gasto público é uma das principais fontes
+        de demanda da economia: quando ele cresce, crescem as vendas, e com elas o investimento.
+        Quem define a taxa de juros não é o tamanho do déficit, é o <strong>Banco Central</strong>.
+      </p>
+      <p>
+        A promessa da austeridade de 2015-2016 era a “fada da confiança”: corte o gasto, o mercado
+        se anima e o investimento privado decola. <span class="marca">Não decolou.</span>
+      </p>
+    </div>
+    <div class="dupla">
+      <Grafico
+        grafico="gasto-investimento"
+        titulo="Gasto do governo × investimento"
+        sub="Cada ponto é um ano. Investimento = formação bruta de capital fixo."
+        fonte="IBGE — Contas Nacionais (tabela 5932). Correlação calculada por nós."
+      >
+        <p>Crescimento real anual do consumo do governo × crescimento real da formação bruta de capital fixo (máquinas, construções, equipamentos). 2001-2025, sem 2020-21. A Nota nº 26 encontra +0,39.</p>
+      </Grafico>
+      <Grafico
+        grafico="investimento"
+        titulo="Taxa de investimento do Brasil"
+        sub="Investimento total (público + privado), % do PIB."
+        fonte="Banco Mundial — NE.GDI.TOTL.ZS."
+      />
+    </div>
+    <Numero valor="+0,57" campo="macro_anual:correlacoes.gasto_x_investimento.r" casas={2}>
+      é a correlação entre o crescimento do gasto do governo e o do investimento. Positiva:
+      <strong>o gasto puxa o investimento</strong>, em vez de expulsá-lo.
+    </Numero>
+    <Responder
+      resposta="Quando a austeridade cortou o gasto público, o investimento privado caiu junto. Empresa investe quando tem para quem vender."
+      pergunta="Se o corte de gastos traria confiança e investimento, por que o investimento despencou depois de 2015?"
+      exigir="Um plano de investimento público em infraestrutura, transição ecológica e moradia, protegido de cortes."
+    />
+  </Capitulo>
+
+  <!-- ============================================================ MITO 5 -->
+  <Capitulo id="mito-5" numero="5" rotulo="Mito 5" mito titulo="“A austeridade é uma necessidade técnica”" cor="var(--vermelho)">
+    <Balao frases={['Furar o teto é tão eficaz quanto a cloroquina.', 'O teto é essencial para a recuperação da economia.']} quem="O que disseram, em 2016 e em 2021" />
+    <div class="texto revela">
+      <p>
+        Em 2015 começou um ciclo de cortes que virou lei em 2016 com o <strong>Teto de Gastos</strong>
+        (Emenda Constitucional 95): por 20 anos, o gasto federal só poderia crescer pela inflação,
+        não importa o quanto a população ou a economia crescessem. O objetivo declarado era reduzir a
+        despesa “como porcentagem do PIB” e, com isso, conter a dívida.
+      </p>
+      <p>Vamos rolar pela história e ver o que aconteceu.</p>
+    </div>
+
+    <div class="scrolly">
+      <div class="scrolly-grafico">
+        <Grafico
+          grafico="divida"
+          titulo="Dívida bruta do governo geral"
+          sub="% do PIB, mensal."
+          fonte="Banco Central — SGS 13762 (metodologia BCB)."
+        />
+      </div>
+      <div class="scrolly-passos">
+        <div class="passo" data-foco="tudo">
+          <p><strong>Primeiro, a premissa:</strong> “o gasto explodiu”. Não foi bem assim. Entre 2011 e 2014 a despesa até cresceu, mas o que mudou foi a <span class="marca">receita, que desabou</span> junto com a economia e com as desonerações.</p>
+        </div>
+        <div class="passo" data-foco="austeridade">
+          <p><strong>2015-2019: cortes e teto.</strong> A dívida, que deveria cair, fez o oposto: subiu de <strong>56,3%</strong> para <strong>74,4%</strong> do PIB. Dezoito pontos em cinco anos de ajuste.</p>
+        </div>
+        <div class="passo" data-foco="austeridade">
+          <p><strong>Por quê?</strong> Porque cortar gasto derrubou o PIB — o denominador da conta. Foram <strong>33 meses de recessão</strong>, a mais longa da história, com queda de 8,2% do PIB. O PIB só voltou ao nível de 2014 em 2022.</p>
+        </div>
+        <div class="passo" data-foco="pandemia">
+          <p><strong>2020-2022: o teto é furado.</strong> Na pandemia, o governo gastou muito mais — e a dívida, depois do susto, <span class="marca">caiu</span> com a retomada do crescimento e a inflação.</p>
+        </div>
+        <div class="passo" data-foco="tudo">
+          <p><strong>Hoje</strong> a dívida está em <strong><span data-valor="hoje:divida_bruta" data-casas="2">82,95</span>% do PIB</strong> — e o motor, como vamos ver no próximo capítulo, são os juros.</p>
+        </div>
+      </div>
+    </div>
+
+    <Grafico
+      grafico="receitas-despesas"
+      titulo="Não foi o gasto que explodiu: foi a receita que despencou"
+      sub="Crescimento real médio por ano das receitas e despesas primárias do Governo Central, por período."
+      fonte="STN ajustada. Chernavsky, Dweck e Teixeira, <em>Descontrole ou inflexão? A política fiscal do governo Dilma e a crise econômica</em>."
+      legenda={[{ cor: 'var(--azul)', nome: 'Receita' }, { cor: 'var(--vermelho)', nome: 'Despesa' }]}
+    />
+
+    <h3 class="revela">E quem pagou a conta?</h3>
+    <div class="dupla">
+      <Grafico
+        grafico="desemprego"
+        titulo="Desemprego"
+        sub="Taxa de desocupação, % (trimestre móvel)."
+        fonte="IBGE — PNAD Contínua, tabela 6381."
+      />
+      <Grafico
+        grafico="reajustes"
+        titulo="Salários: reajustes nas negociações coletivas"
+        sub="% das negociações com reajuste acima, igual ou abaixo da inflação (INPC)."
+        fonte="DIEESE (2012-2016) e MTE/Mediador (2019-2022). Há mudança de base entre 2016 e 2019."
+        legenda={[{ cor: 'var(--verde)', nome: 'Ganho real' }, { cor: 'var(--amarelo)', nome: 'Igual à inflação' }, { cor: 'var(--vermelho)', nome: 'Perda real' }]}
+      />
+    </div>
+    <div class="dupla">
+      <Grafico
+        grafico="greves"
+        titulo="As greves mudaram de natureza"
+        sub="Greves “propositivas” pedem avanços; “defensivas” tentam não perder o que já existe (salário atrasado, direitos descumpridos)."
+        fonte="DIEESE — Sistema de Acompanhamento de Greves. Uma greve pode ter mais de um caráter."
+        legenda={[{ cor: '#cfc8ba', nome: '2012' }, { cor: 'var(--vermelho)', nome: '2022' }]}
+        altura={280}
+      />
+      <Grafico
+        grafico="gasto-social"
+        titulo="Gasto social federal: variação real sobre 2014"
+        sub="Média anual de cada período comparada com 2014 (%). Na austeridade, saúde e educação encolheram."
+        fonte="SIOP e Painel do Orçamento Federal, deflacionados pelo IPCA (tabela da Nota nº 26)."
+        legenda={[{ cor: 'var(--vermelho)', nome: 'Austeridade 2015-19' }, { cor: 'var(--turquesa)', nome: 'Pandemia 2020-22' }, { cor: 'var(--roxo)', nome: '2023-25' }]}
+        altura={380}
+      />
+    </div>
+
+    <Numero valor="+18" sufixo=" pontos">
+      foi quanto a dívida bruta <strong>subiu</strong> entre 2014 e 2019, os anos de cortes e de
+      teto. A austeridade não resolveu o problema que ela dizia resolver.
+    </Numero>
+    <Responder
+      resposta="A austeridade prometeu confiança e crescimento. Entregou a recessão mais longa da história, desemprego recorde e uma dívida 18 pontos maior."
+      pergunta="Por que o teto limitou os gastos sociais e não limitou o gasto com juros?"
+      exigir="Que nenhuma regra fiscal congele por décadas o gasto com saúde, educação e investimento."
+    />
+  </Capitulo>
+
+  <!-- ============================================================ MITO 6 -->
+  <Capitulo id="mito-6" numero="6" rotulo="Mito 6" mito titulo="“Não há alternativa”" cor="var(--roxo)">
+    <Balao frases={['É isso ou o caos.', 'Não tem outro jeito: tem que cortar.']} />
+    <div class="texto revela">
+      <p>
+        O que faz a dívida crescer ou cair, como proporção do PIB, é basicamente uma corrida entre
+        duas coisas: o <strong>juro</strong> que o governo paga e o <strong>crescimento</strong> da economia.
+        Se o juro corre mais rápido, a dívida sobe — mesmo com as contas do dia a dia equilibradas.
+      </p>
+      <p>
+        E é exatamente isso que está acontecendo agora. Nos últimos 12 meses o governo pagou
+        <strong><span data-valor="hoje:juros_pib">9,0</span>% do PIB em juros</strong>, enquanto o déficit
+        primário — todo o resto: saúde, educação, previdência, obras — foi de só
+        <strong><span data-valor="hoje:deficit_primario">0,5</span>% do PIB</strong>.
+        <span class="marca">O problema são os juros.</span>
+      </p>
+    </div>
+
+    <Grafico
+      grafico="nfsp"
+      titulo="Juros × déficit primário"
+      sub="Quanto o setor público gastou com juros e quanto foi o déficit (ou superávit, se negativo) de todo o resto. % do PIB, acumulado em 12 meses."
+      fonte="Banco Central — NFSP do setor público consolidado (SGS 5727 e 5793). Juros = resultado nominal − resultado primário."
+      legenda={[{ cor: 'var(--vermelho)', nome: 'Juros' }, { cor: 'var(--azul)', nome: 'Déficit primário' }]}
+    />
+
+    <Grafico
+      grafico="decomposicao"
+      titulo="O que fez a dívida subir ou cair a cada ano"
+      sub="Variação da dívida bruta em pontos do PIB (ponto amarelo), separada em juros, déficit primário e o resto (crescimento do PIB, câmbio etc.). * = últimos 12 meses disponíveis."
+      fonte="Banco Central (SGS 13762, 5727, 5793). Decomposição aproximada, calculada por nós."
+      legenda={[{ cor: 'var(--vermelho)', nome: 'Juros' }, { cor: 'var(--azul)', nome: 'Déficit primário' }, { cor: '#cfc8ba', nome: 'Crescimento do PIB e outros' }, { cor: 'var(--amarelo)', nome: 'Variação total' }]}
+      altura={360}
+    >
+      <p>Juros e déficit primário vêm das NFSP (setor público consolidado, 12 meses até dezembro). “Outros” é o resíduo: inclui o efeito do crescimento do PIB nominal (que reduz a razão), câmbio, operações compromissadas do Banco Central e ajustes. Como os juros das NFSP incidem sobre a dívida líquida, é uma aproximação. Somando 2017-2019, os juros dão cerca de 16,5 pontos e o déficit primário 4,1 — a Nota nº 26, com outra metodologia, chega a 18,0 e 4,1.</p>
+    </Grafico>
+
+    <Numero valor="4×" sufixo="">
+      Em 2017-2019, os juros pesaram cerca de <strong>quatro vezes mais</strong> que o déficit
+      primário no crescimento da dívida. E a política monetária fica fora de todas as regras fiscais.
+    </Numero>
+
+    <div id="laboratorio" class="lab-intro revela">
+      <p class="cap-rotulo">Laboratório da dívida</p>
+      <h3>Agora é com você: tente controlar a dívida</h3>
+      <p class="texto">Mexa nos juros, no crescimento e no gasto. Compare cortar gastos com baixar os juros. Repare no que acontece no primeiro ano quando o corte derruba o PIB.</p>
+    </div>
+    <Simulador />
+
+    <Responder
+      resposta="A dívida cresce sobretudo por causa dos juros altos em relação ao crescimento. A saída é juro menor e economia crescendo — não cortar saúde e educação."
+      pergunta="Se a dívida cresce por causa dos juros, por que a política de juros fica fora de todas as regras fiscais?"
+      exigir="Que o custo dos juros entre no debate orçamentário com a mesma transparência que o gasto social."
+    />
+  </Capitulo>
+
+  <!-- ============================================================ MUNDO -->
+  <Capitulo id="mundo" numero="7" rotulo="O Brasil e o mundo" titulo="Gastar pouco não é sinal de saúde" cor="var(--azul)">
+    <div class="texto revela">
+      <p>
+        Os países que <strong>menos</strong> gastam em relação ao PIB não são exemplos de
+        responsabilidade — são, em geral, países pobres, com Estados que mal conseguem arrecadar.
+        Os de IDH mais alto têm Estados <strong>maiores</strong>.
+      </p>
+    </div>
+    <Grafico
+      grafico="mundo"
+      titulo="Tamanho do gasto do governo × desenvolvimento humano"
+      sub="Cada ponto é um país (último ano disponível). O Brasil é o ponto amarelo e verde. Passe o mouse ou toque para ver o nome."
+      fonte="Banco Mundial (WDI, despesa do governo, % do PIB) e PNUD (IDH), via Our World in Data."
+      altura={420}
+    >
+      <p>Correlação entre gasto e IDH em <span data-valor="mundo:n" data-casas="0">149</span> países: <span data-valor="mundo:correlacao" data-casas="2">0,36</span>. <strong>Cuidado com a leitura:</strong> isto é correlação, não causalidade. A relação corre nos dois sentidos — países mais ricos também arrecadam mais e por isso podem gastar mais. O ponto é mais modesto e mais firme: não existe exemplo de país desenvolvido com Estado mínimo. A despesa inclui juros.</p>
+    </Grafico>
+
+    <div class="texto revela">
+      <h3>Grécia × Portugal: um experimento ao vivo</h3>
+      <p>
+        Depois da crise de 2008, os dois países caíram nas mãos da “troika” (FMI, Banco Central
+        Europeu e Comissão Europeia). A Grécia aprofundou os cortes por quase uma década. Portugal,
+        a partir do fim de 2015, <strong>reverteu parte deles</strong>: recompôs salários e
+        aposentadorias. Quem “gastou mais” se recuperou mais rápido — e reduziu mais a dívida.
+      </p>
+      <p>
+        O próprio FMI fez um <em>mea culpa</em>: em 2013, seus economistas-chefes admitiram que
+        tinham subestimado o estrago dos cortes sobre o crescimento (Blanchard e Leigh), e em 2016
+        publicaram um texto chamado <em>“Neoliberalismo: vendido além da conta?”</em> (Ostry, Loungani e Furceri).
+      </p>
+    </div>
+    <div class="dupla">
+      <Grafico grafico="europa-divida" titulo="Dívida pública: Grécia × Portugal" sub="% do PIB." fonte="Eurostat — gov_10dd_edpt1." legenda={[{ cor: 'var(--vermelho)', nome: 'Grécia' }, { cor: 'var(--roxo)', nome: 'Portugal' }]} />
+      <Grafico grafico="europa-pib" titulo="Crescimento real do PIB" sub="% ao ano." fonte="Eurostat — nama_10_gdp." altura={380} />
+    </div>
+  </Capitulo>
+
+  <!-- ============================================================ ALTERNATIVA -->
+  <Capitulo id="alternativa" numero="8" rotulo="Então, qual é a saída?" titulo="Existem escolhas — e elas têm ganhadores e perdedores" cor="var(--amarelo)" corTexto="var(--tinta)">
+    <div class="texto revela">
+      <p>Dizer que a austeridade é uma escolha não é dizer que tudo é possível. É dizer que existem <strong>caminhos diferentes</strong>, e que a escolha entre eles é política — deve ser feita às claras, pelo debate democrático.</p>
+    </div>
+    <div class="saidas">
+      <article class="saida revela" style="--c:var(--vermelho)">
+        <h3>1. Juros menores</h3>
+        <p>A dívida cresce sobretudo por causa dos juros. Com a Selic em <span data-valor="hoje:selic" data-casas="2">13,75</span>% e a inflação em <span data-valor="hoje:ipca_12m" data-casas="2">4,63</span>%, o juro real está entre os mais altos do mundo. Baixá-lo é a forma mais rápida de conter a dívida — e de liberar o investimento.</p>
+      </article>
+      <article class="saida revela" style="--c:var(--verde)">
+        <h3>2. Crescer: o denominador importa</h3>
+        <p>A dívida é medida em % do PIB. Quando a economia cresce, a proporção cai. Investimento público em infraestrutura, transição ecológica, ciência e moradia puxa o investimento privado e aumenta a capacidade de produzir.</p>
+      </article>
+      <article class="saida revela" style="--c:var(--azul)">
+        <h3>3. Ajustar pela receita, de forma justa</h3>
+        <p>Quem mais paga imposto no Brasil, proporcionalmente, é quem ganha menos. Os benefícios e isenções fiscais (gastos tributários) passam de 4% do PIB segundo a Receita Federal. A reforma do Imposto de Renda aprovada em 2025 — isenção para quem ganha até R$ 5 mil e um imposto mínimo para rendas muito altas — mostra que esse caminho existe.</p>
+      </article>
+      <article class="saida revela" style="--c:var(--roxo)">
+        <h3>4. Democracia no orçamento</h3>
+        <p>“Não há alternativa” é uma forma de <strong>interditar o debate</strong>. Regras fiscais deveriam proteger o investimento e os direitos sociais e tratar o gasto com juros com a mesma transparência que o gasto com saúde.</p>
+      </article>
+    </div>
+  </Capitulo>
+
+  <!-- ============================================================ CONTRAPONTO -->
+  <Capitulo id="contraponto" numero="9" rotulo="O outro lado" titulo="Os melhores argumentos contra — e as respostas" cor="var(--tinta)">
+    <div class="texto revela">
+      <p>Um bom argumento aguenta o melhor do outro lado. Estas são as objeções mais sérias que economistas ortodoxos fazem a essa visão.</p>
+    </div>
+    <div class="contra">
+      <details class="contra-item revela">
+        <summary><span>“Dívida alta aumenta o prêmio de risco, e aí o juro sobe.”</span></summary>
+        <p><strong>Resposta:</strong> o risco-país do Brasil sobe e desce junto com o de outros emergentes, qualquer que seja a situação fiscal de cada um: a correlação mensal com a mediana de seis pares (África do Sul, Chile, Colômbia, México, Peru e Turquia) é de 0,88 (Nota nº 26, 2003-2026). Em 2015-2019 a dívida subiu 18 pontos e os juros <em>caíram</em>; em 2020, com déficit de 13% do PIB, a Selic foi a 2%. Quem fixa a taxa básica é o Banco Central.</p>
+      </details>
+      <details class="contra-item revela">
+        <summary><span>“E a inflação de 2021-2022? Foi o gasto da pandemia.”</span></summary>
+        <p><strong>Resposta:</strong> a inflação subiu no mundo inteiro, puxada por energia, alimentos e cadeias de produção travadas — inclusive em países que gastaram pouco. No Brasil, o pico veio dos preços administrados e do dólar, e caiu quando esses preços caíram.</p>
+      </details>
+      <details class="contra-item revela">
+        <summary><span>“Se o governo pode emitir, por que não emitir à vontade?”</span></summary>
+        <p><strong>Resposta:</strong> porque o limite é real, não financeiro. Se o governo tenta comprar mais do que a economia consegue produzir — sem gente, máquinas ou energia disponíveis — gera inflação. Por isso a pergunta certa é “para que serve o gasto e se há recursos ociosos”, não “tem dinheiro?”.</p>
+      </details>
+      <details class="contra-item revela">
+        <summary><span>“Sem regra fiscal, os governos gastam mal.”</span></summary>
+        <p><strong>Resposta:</strong> concordamos que é preciso avaliar a qualidade do gasto. O problema do teto foi congelar tudo por 20 anos, sem olhar resultado. Regras podem existir — mas devem proteger investimento e direitos, e incluir o custo dos juros.</p>
+      </details>
+      <details class="contra-item revela">
+        <summary><span>“Correlação não é causalidade.”</span></summary>
+        <p><strong>Resposta:</strong> é verdade, e dizemos isso em cada gráfico. Mas os mitos afirmam uma causalidade forte (“gasto <em>gera</em> inflação”). Se ela fosse forte, apareceria nos dados. Não aparece.</p>
+      </details>
+    </div>
+  </Capitulo>
+
+  <!-- ============================================================ EPÍLOGO -->
+  <section id="epilogo" class="capitulo epilogo">
+    <div class="container">
+      <h2 class="revela">Lembra do <span class="pincel" style="--cor:var(--roxo)">começo</span>?</h2>
+      <p class="texto revela" data-placar>Responda o quiz lá em cima e veja aqui o seu resultado.</p>
+      <div class="texto revela">
+        <p>
+          Austeridade não é física, é política. Ela escolhe proteger o pagamento de juros e cortar
+          o resto. Dá para escolher diferente: juros menores, investimento público, impostos mais
+          justos e um orçamento discutido às claras.
+        </p>
+        <p class="mao" style="font-size:1.4rem;color:var(--vermelho)">Quem sabe mais, debate melhor.</p>
+      </div>
+      <div class="capa-acoes revela">
+        <a class="botao" href={`${base}/dados/`}>Baixar os dados</a>
+        <a class="botao vazado" href={`${base}/metodologia/`}>Como calculamos</a>
+        <button class="botao vazado" type="button" data-compartilhar>Compartilhar</button>
+      </div>
+      <p class="referencias revela">
+        <strong>Leituras de base:</strong> Wray, Pimentel, Furno e Ojeda, <em>Austeridade é uma escolha, não uma necessidade</em> (Nota nº 26, Transforma/Unicamp e Levy Institute, 2026);
+        Furno e Rossi, <em>Economia para a transformação social</em> (Fundação Perseu Abramo, 2023);
+        Dweck, Oliveira e Rossi (orgs.), <em>Austeridade e retrocesso</em> (2018);
+        Chernavsky, Dweck e Teixeira, <em>Descontrole ou inflexão?</em>;
+        Blanchard e Leigh, <em>Growth forecast errors and fiscal multipliers</em> (FMI, 2013);
+        Ostry, Loungani e Furceri, <em>Neoliberalism: oversold?</em> (FMI, 2016).
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import scrollama from 'scrollama';
+  import { desenhar } from '../lib/graficos';
+
+  // ---------- quiz ----------
+  const respostas = new Map<string, boolean>();
+  const placar = document.querySelector<HTMLElement>('[data-placar]')!;
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((card) => {
+    card.querySelectorAll<HTMLButtonElement>('[data-resp]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const acertou = b.dataset.resp === card.dataset.certo;
+        respostas.set(card.dataset.quiz!, acertou);
+        card.classList.add(acertou ? 'acertou' : 'errou');
+        card.querySelectorAll('button').forEach((x) => ((x as HTMLButtonElement).disabled = true));
+        b.setAttribute('aria-pressed', 'true');
+        const r = card.querySelector<HTMLElement>('.quiz-resposta')!;
+        r.hidden = false;
+        r.querySelector('[data-veredito]')!.textContent = card.dataset.certo === 'mito' ? 'É mito.' : 'É verdade.';
+        const n = [...respostas.values()].filter(Boolean).length;
+        placar.innerHTML = `Você acertou <strong>${n} de ${respostas.size}</strong> no quiz do começo${respostas.size < 4 ? ' (ainda faltam algumas!)' : '.'} ${respostas.size === 4 && n < 4 ? 'Agora você tem os dados para responder diferente.' : ''}`;
+      }),
+    );
+  });
+
+  // ---------- scrollytelling da dívida ----------
+  const passos = document.querySelectorAll('.passo');
+  const grafico = document.querySelector<HTMLElement>('.scrolly [data-grafico="divida"]');
+  if (passos.length && grafico) {
+    const s = scrollama();
+    s.setup({ step: '.passo', offset: 0.6 }).onStepEnter(({ element }) => {
+      passos.forEach((p) => p.classList.toggle('ativo', p === element));
+      const foco = (element as HTMLElement).dataset.foco!;
+      if (grafico.dataset.foco !== foco) {
+        grafico.dataset.foco = foco;
+        desenhar(grafico, { foco });
+      }
+    });
+    window.addEventListener('resize', () => s.resize());
+  }
+
+  // ---------- compartilhar ----------
+  document.querySelector('[data-compartilhar]')?.addEventListener('click', async () => {
+    const dados = { title: 'Austeridade é Escolha', text: 'O governo não é uma casa. Seis mitos sobre as contas públicas, desmontados com dados oficiais.', url: location.href.split('#')[0] };
+    if (navigator.share) await navigator.share(dados).catch(() => {});
+    else await navigator.clipboard.writeText(`${dados.text} ${dados.url}`).catch(() => {});
+  });
+</script>
+
+<style>
+  .capa { position: relative; padding: clamp(48px, 9vw, 110px) 0 clamp(72px, 10vw, 120px); overflow: hidden; }
+  .capa::before {
+    content: ''; position: absolute; right: -120px; top: 40px; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--amarelo) 55%, transparent) 0 40%, transparent 41%),
+                repeating-radial-gradient(circle, color-mix(in srgb, var(--vermelho) 14%, transparent) 0 2px, transparent 2px 9px);
+    opacity: 0.7; pointer-events: none;
+  }
+  @media (max-width: 700px) { .capa::before { width: 300px; height: 300px; right: -170px; top: 10px; opacity: 0.45; } }
+  .capa h1 { font-size: clamp(3.2rem, 12vw, 8.4rem); position: relative; }
+  .capa-pre { color: var(--vermelho); font-size: clamp(1rem, 2.4vw, 1.3rem); margin-bottom: 0.4rem; }
+  .capa-sub { max-width: 640px; font-size: clamp(1.02rem, 1.6vw, 1.2rem); font-weight: 500; position: relative; }
+  .capa-acoes { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.6rem 0 2.6rem; }
+  .seta-capa { position: absolute; right: 8%; bottom: 10px; width: 70px; color: var(--tinta); transform: rotate(-14deg); }
+  @media (max-width: 700px) { .seta-capa { display: none; } }
+
+  .painel-hoje { background: var(--tinta); color: #fff; border-radius: 22px; padding: 1.2rem clamp(1rem, 3vw, 1.8rem) 1.4rem; position: relative; box-shadow: 8px 8px 0 var(--amarelo); }
+  .painel-titulo { color: var(--amarelo); font-size: 1.15rem; margin-bottom: 0.8rem; }
+  .painel-titulo small { font-family: var(--f-texto); font-size: 0.72rem; color: #bbb; }
+  .painel-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .painel-grade div { border-top: 5px solid var(--c); padding-top: 0.5rem; }
+  .painel-grade strong { display: block; font-family: var(--f-titulo); font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05; }
+  .painel-grade > div > span { font-size: 0.82rem; color: #ddd; line-height: 1.35; display: block; }
+
+  .quiz { display: grid; gap: 1.6rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); max-width: 900px; }
+  .quiz-card { background: var(--branco); border: 3px solid var(--tinta); border-radius: var(--raio); padding: 1.2rem; position: relative; transform: rotate(var(--rot)); box-shadow: 6px 6px 0 var(--azul); transition: box-shadow 0.2s; }
+  .quiz-card.revela.visivel { transform: rotate(var(--rot)); }
+  .quiz-card.acertou { box-shadow: 6px 6px 0 var(--verde); }
+  .quiz-card.errou { box-shadow: 6px 6px 0 var(--vermelho); }
+  .quiz-n { position: absolute; top: -18px; left: -12px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--amarelo); border: 3px solid var(--tinta); font-family: var(--f-titulo); font-size: 1.2rem; }
+  .quiz-frase { font-weight: 800; font-size: 1.05rem; line-height: 1.4; }
+  .quiz-botoes { display: flex; gap: 0.5rem; }
+  .quiz-botoes .botao { padding: 0.6em 1.1em; font-size: 0.85rem; }
+  .quiz-botoes .botao:disabled { cursor: default; opacity: 0.55; }
+  .quiz-botoes .botao[aria-pressed='true'] { opacity: 1; }
+  .quiz-resposta { font-size: 0.9rem; margin-top: 0.8rem; border-top: 2px dashed var(--linha); padding-top: 0.6rem; }
+  .quiz-resposta p { margin-bottom: 0.3rem; }
+
+  .indice { background: var(--tinta); color: #fff; padding: clamp(56px, 8vw, 96px) 0; }
+  .indice h2 { color: #fff; }
+  .indice-lista { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .indice-lista a { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; background: var(--cor); color: #fff; border-radius: 14px; padding: 0.9rem 1rem; font-weight: 800; border: 2px solid #fff; transition: transform 0.15s; }
+  .indice-lista li:nth-child(8) a { color: var(--tinta); }
+  .indice-lista li:nth-child(9) a { background: #fff; color: var(--tinta); }
+  .indice-lista a:hover { transform: translateY(-3px) rotate(-1deg); }
+  .indice-n { font-family: var(--f-titulo); font-size: 2rem; line-height: 1; }
+
+  .scrolly { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin: 2rem 0; }
+  .scrolly-grafico { position: sticky; top: 80px; }
+  .scrolly-grafico :global(.grafico) { margin: 0; }
+  .scrolly-passos { padding: 10vh 0 30vh; }
+  .passo { background: var(--branco); border: 2.5px solid var(--tinta); border-radius: var(--raio); padding: 1.1rem 1.2rem; margin-bottom: 55vh; opacity: 0.45; transition: opacity 0.3s, box-shadow 0.3s; }
+  .passo:last-child { margin-bottom: 0; }
+  .passo.ativo { opacity: 1; box-shadow: 6px 6px 0 var(--vermelho); }
+  .passo p { margin: 0; }
+  @media (max-width: 820px) {
+    .scrolly { grid-template-columns: 1fr; }
+    .scrolly-grafico { top: 64px; z-index: 2; }
+    .scrolly-passos { padding-top: 0; position: relative; z-index: 3; }
+    .passo { margin-bottom: 70vh; }
+  }
+
+  .lab-intro { margin-top: 3rem; }
+  .lab-intro h3 { font-size: clamp(1.6rem, 4vw, 2.6rem); }
+
+  .saidas { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .saida { background: var(--branco); border: 3px solid var(--tinta); border-top: 12px solid var(--c); border-radius: var(--raio); padding: 1.2rem 1.3rem; }
+  .saida h3 { font-size: 1.5rem; }
+  .saida p { font-size: 0.95rem; margin: 0; }
+
+  .contra { display: grid; gap: 0.8rem; }
+  .contra-item { background: var(--branco); border: 2.5px solid var(--tinta); border-radius: var(--raio); padding: 0.9rem 1.2rem; }
+  .contra-item summary { cursor: pointer; font-weight: 800; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .contra-item summary::after { content: '+'; font-family: var(--f-titulo); font-size: 1.6rem; line-height: 1; color: var(--vermelho); }
+  .contra-item[open] summary::after { content: '−'; }
+  .contra-item p { margin: 0.8rem 0 0.2rem; }
+
+  .epilogo { background: var(--amarelo); }
+  .epilogo .texto { font-size: 1.1rem; }
+  .referencias { font-size: 0.82rem; max-width: 760px; color: var(--tinta-2); margin-top: 2rem; }
+</style>

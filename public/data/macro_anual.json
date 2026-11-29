@@ -1,0 +1,243 @@
+{
+ "coletado_em": "2026-11-29",
+ "fontes": [
+  {
+   "nome": "IBGE — Contas Nacionais Trimestrais, tabela 5932 (taxa acumulada em 4 trimestres)",
+   "url": "https://sidra.ibge.gov.br/tabela/5932"
+  },
+  {
+   "nome": "Banco Central do Brasil — SGS 3698: Taxa de câmbio R$/US$ — média mensal (venda)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.3698/dados?formato=json"
+  },
+  {
+   "nome": "Banco Central do Brasil — SGS 433: IPCA — variação mensal (%)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json"
+  }
+ ],
+ "notas": "Crescimento real anual (%): PIB, despesa de consumo da administração pública (o gasto do governo com serviços como saúde, educação e segurança — não inclui transferências como aposentadorias) e formação bruta de capital fixo (investimento). Câmbio: variação da média anual do dólar. Correlações calculadas por nós, sem 2020-21. Correlação não é causalidade.",
+ "dados": {
+  "anos": [
+   {
+    "ano": 2001,
+    "pib": 1.4,
+    "consumo_governo": 2.6,
+    "fbcf": 1.3,
+    "ipca": 7.67,
+    "var_cambio": 28.42
+   },
+   {
+    "ano": 2002,
+    "pib": 3.1,
+    "consumo_governo": 3.8,
+    "fbcf": -1.4,
+    "ipca": 12.53,
+    "var_cambio": 24.28
+   },
+   {
+    "ano": 2003,
+    "pib": 1.1,
+    "consumo_governo": 1.6,
+    "fbcf": -4.0,
+    "ipca": 9.3,
+    "var_cambio": 5.38
+   },
+   {
+    "ano": 2004,
+    "pib": 5.8,
+    "consumo_governo": 3.9,
+    "fbcf": 8.5,
+    "ipca": 7.6,
+    "var_cambio": -4.95
+   },
+   {
+    "ano": 2005,
+    "pib": 3.2,
+    "consumo_governo": 2.0,
+    "fbcf": 2.0,
+    "ipca": 5.69,
+    "var_cambio": -16.77
+   },
+   {
+    "ano": 2006,
+    "pib": 4.0,
+    "consumo_governo": 3.6,
+    "fbcf": 6.7,
+    "ipca": 3.14,
+    "var_cambio": -10.64
+   },
+   {
+    "ano": 2007,
+    "pib": 6.1,
+    "consumo_governo": 4.1,
+    "fbcf": 12.0,
+    "ipca": 4.46,
+    "var_cambio": -10.49
+   },
+   {
+    "ano": 2008,
+    "pib": 5.1,
+    "consumo_governo": 2.0,
+    "fbcf": 12.3,
+    "ipca": 5.9,
+    "var_cambio": -5.82
+   },
+   {
+    "ano": 2009,
+    "pib": -0.1,
+    "consumo_governo": 2.9,
+    "fbcf": -2.1,
+    "ipca": 4.31,
+    "var_cambio": 8.89
+   },
+   {
+    "ano": 2010,
+    "pib": 7.5,
+    "consumo_governo": 3.9,
+    "fbcf": 17.9,
+    "ipca": 5.91,
+    "var_cambio": -11.89
+   },
+   {
+    "ano": 2011,
+    "pib": 4.0,
+    "consumo_governo": 2.2,
+    "fbcf": 6.8,
+    "ipca": 6.5,
+    "var_cambio": -4.84
+   },
+   {
+    "ano": 2012,
+    "pib": 1.9,
+    "consumo_governo": 2.3,
+    "fbcf": 0.8,
+    "ipca": 5.84,
+    "var_cambio": 16.69
+   },
+   {
+    "ano": 2013,
+    "pib": 3.0,
+    "consumo_governo": 1.5,
+    "fbcf": 5.8,
+    "ipca": 5.91,
+    "var_cambio": 10.39
+   },
+   {
+    "ano": 2014,
+    "pib": 0.5,
+    "consumo_governo": 0.8,
+    "fbcf": -4.2,
+    "ipca": 6.41,
+    "var_cambio": 9.08
+   },
+   {
+    "ano": 2015,
+    "pib": -3.5,
+    "consumo_governo": -1.4,
+    "fbcf": -13.9,
+    "ipca": 10.67,
+    "var_cambio": 41.55
+   },
+   {
+    "ano": 2016,
+    "pib": -3.3,
+    "consumo_governo": 0.2,
+    "fbcf": -12.1,
+    "ipca": 6.29,
+    "var_cambio": 4.76
+   },
+   {
+    "ano": 2017,
+    "pib": 1.3,
+    "consumo_governo": -0.7,
+    "fbcf": -2.6,
+    "ipca": 2.95,
+    "var_cambio": -8.54
+   },
+   {
+    "ano": 2018,
+    "pib": 1.8,
+    "consumo_governo": 0.8,
+    "fbcf": 5.2,
+    "ipca": 3.75,
+    "var_cambio": 14.49
+   },
+   {
+    "ano": 2019,
+    "pib": 1.2,
+    "consumo_governo": -0.5,
+    "fbcf": 4.0,
+    "ipca": 4.31,
+    "var_cambio": 7.95
+   },
+   {
+    "ano": 2020,
+    "pib": -3.3,
+    "consumo_governo": -3.7,
+    "fbcf": -1.7,
+    "ipca": 4.52,
+    "var_cambio": 30.69
+   },
+   {
+    "ano": 2021,
+    "pib": 4.8,
+    "consumo_governo": 4.2,
+    "fbcf": 12.9,
+    "ipca": 10.06,
+    "var_cambio": 4.64
+   },
+   {
+    "ano": 2022,
+    "pib": 3.0,
+    "consumo_governo": 2.1,
+    "fbcf": 1.1,
+    "ipca": 5.78,
+    "var_cambio": -4.27
+   },
+   {
+    "ano": 2023,
+    "pib": 3.2,
+    "consumo_governo": 3.8,
+    "fbcf": -3.0,
+    "ipca": 4.62,
+    "var_cambio": -3.29
+   },
+   {
+    "ano": 2024,
+    "pib": 3.4,
+    "consumo_governo": 2.0,
+    "fbcf": 6.9,
+    "ipca": 4.83,
+    "var_cambio": 7.9
+   },
+   {
+    "ano": 2025,
+    "pib": 2.3,
+    "consumo_governo": 2.1,
+    "fbcf": 2.9,
+    "ipca": 4.26,
+    "var_cambio": 3.68
+   }
+  ],
+  "ultimo": {
+   "periodo": "4 trimestres até 2º tri/2026",
+   "pib": 1.9,
+   "consumo_governo": 2.8,
+   "fbcf": -0.2
+  },
+  "correlacoes": {
+   "periodo": "2001-2025, sem 2020-21",
+   "gasto_x_inflacao": {
+    "r": 0.01,
+    "n": 23
+   },
+   "gasto_x_cambio": {
+    "r": -0.38,
+    "n": 23
+   },
+   "gasto_x_investimento": {
+    "r": 0.57,
+    "n": 23
+   }
+  }
+ }
+}
