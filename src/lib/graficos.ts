@@ -395,6 +395,7 @@ const GRAFICOS: Record<string, Desenho> = {
         Plot.ruleY([0], { stroke: COR.tinta }),
       ],
       height: 380,
+      marginRight: 72,
     });
   },
 };
