@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-11-29",
+ "coletado_em": "2026-12-02",
  "fontes": [
   {
    "nome": "IBGE — Contas Nacionais Trimestrais, tabela 5932 (taxa acumulada em 4 trimestres)",
@@ -211,31 +211,31 @@
    },
    {
     "ano": 2025,
-    "pib": 2.3,
-    "consumo_governo": 2.1,
-    "fbcf": 2.9,
+    "pib": 2.5,
+    "consumo_governo": 3.3,
+    "fbcf": 2.7,
     "ipca": 4.26,
     "var_cambio": 3.68
    }
   ],
   "ultimo": {
-   "periodo": "4 trimestres até 2º tri/2026",
-   "pib": 1.9,
+   "periodo": "4 trimestres até 3º tri/2026",
+   "pib": 2.0,
    "consumo_governo": 2.8,
-   "fbcf": -0.2
+   "fbcf": -1.0
   },
   "correlacoes": {
    "periodo": "2001-2025, sem 2020-21",
    "gasto_x_inflacao": {
-    "r": 0.01,
+    "r": -0.02,
     "n": 23
    },
    "gasto_x_cambio": {
-    "r": -0.38,
+    "r": -0.37,
     "n": 23
    },
    "gasto_x_investimento": {
-    "r": 0.57,
+    "r": 0.56,
     "n": 23
    }
   }

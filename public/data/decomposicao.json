@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-11-29",
+ "coletado_em": "2026-12-02",
  "fontes": [
   {
    "nome": "Banco Central do Brasil — SGS 5727: NFSP nominal, setor público consolidado, 12 meses (% PIB)",
@@ -161,12 +161,12 @@
    "outros": -5.97
   },
   {
-   "periodo": "12m até 09/2026",
+   "periodo": "12m até 10/2026",
    "ano": 2026,
-   "variacao_divida": 5.11,
-   "juros": 9.0,
-   "deficit_primario": 0.52,
-   "outros": -4.41
+   "variacao_divida": 5.41,
+   "juros": 9.03,
+   "deficit_primario": 0.4,
+   "outros": -4.02
   }
  ]
 }
