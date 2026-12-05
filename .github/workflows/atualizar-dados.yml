@@ -1,9 +1,9 @@
 name: Atualizar dados
 
-# No dia 5, às 9h UTC, propõe os dados novos para revisão.
+# No dia 5, às 9h17 UTC, propõe os dados novos para revisão.
 on:
   schedule:
-    - cron: '0 9 5 * *'
+    - cron: '17 9 5 * *'
   workflow_dispatch:
 
 permissions:
@@ -19,13 +19,13 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - name: Baixar dados
         run: python -u scripts/atualizar_dados.py
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -35,7 +35,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Abrir pull request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8.1.3
         with:
           branch: dados/atualizacao-automatica
           commit-message: 'dados: atualização automática mensal'
