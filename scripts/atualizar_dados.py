@@ -3,8 +3,8 @@
 Uso:  python scripts/atualizar_dados.py
 
 Só usa a biblioteca padrão do Python (3.10+), para rodar em qualquer lugar,
-inclusive no GitHub Actions. Cada conjunto de dados é independente: se uma
-fonte falhar, o arquivo anterior é mantido e o script avisa no final.
+inclusive no GitHub Actions. O script informa as falhas e retorna um código
+diferente de zero para impedir a abertura de um PR com resultados parciais.
 
 Fontes:
   BCB  - Banco Central, Sistema Gerenciador de Séries Temporais (SGS)
@@ -23,7 +23,7 @@ import statistics
 import sys
 import time
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -55,21 +55,33 @@ def baixar_json(url: str):
 
 
 def salvar(nome: str, dados, fontes: list[dict], notas: str = "") -> None:
+    if not dados:
+        raise ValueError(f"{nome}: a fonte retornou um conjunto vazio")
     SAIDA.mkdir(parents=True, exist_ok=True)
+    destino = SAIDA / f"{nome}.json"
     pacote = {
         "coletado_em": HOJE,
         "fontes": fontes,
         "notas": notas,
         "dados": dados,
     }
-    (SAIDA / f"{nome}.json").write_text(
-        json.dumps(pacote, ensure_ascii=False, indent=1), encoding="utf-8"
+    if destino.exists():
+        anterior = json.loads(destino.read_text(encoding="utf-8"))
+        if anterior.get("coletado_em") and all(
+            anterior.get(campo) == pacote[campo] for campo in ("dados", "fontes", "notas")
+        ):
+            pacote["coletado_em"] = anterior["coletado_em"]
+
+    destino.write_text(
+        json.dumps(pacote, ensure_ascii=False, indent=1, allow_nan=False),
+        encoding="utf-8",
+        newline="\n",
     )
     # CSV para download quando os dados são uma lista de linhas
     if isinstance(dados, list) and dados and isinstance(dados[0], dict):
         campos = list(dados[0].keys())
         with open(SAIDA / f"{nome}.csv", "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=campos)
+            w = csv.DictWriter(f, fieldnames=campos, lineterminator="\n")
             w.writeheader()
             w.writerows(dados)
 
@@ -95,7 +107,7 @@ def sgs(codigo: int, inicio: str = "01/01/2000") -> list[tuple[date, float]]:
             continue
         d = datetime.strptime(l["data"], "%d/%m/%Y").date()
         out.append((d, float(l["valor"])))
-    return out
+    return sorted(out)
 
 
 def fonte_sgs(codigo: int, nome: str) -> dict:
@@ -111,25 +123,30 @@ def dezembros(serie: list[tuple[date, float]]) -> dict[int, float]:
 
 def acumular_ano(serie_mensal: list[tuple[date, float]]) -> dict[int, float]:
     """Variação mensal (%) -> variação acumulada no ano (%), só anos completos."""
-    por_ano: dict[int, list[float]] = {}
+    por_ano: dict[int, dict[int, float]] = {}
     for d, v in serie_mensal:
-        por_ano.setdefault(d.year, []).append(v)
+        por_ano.setdefault(d.year, {})[d.month] = v
     out = {}
-    for ano, vs in por_ano.items():
-        if len(vs) == 12:
-            fator = 1.0
-            for v in vs:
-                fator *= 1 + v / 100
-            out[ano] = (fator - 1) * 100
+    for ano, meses in por_ano.items():
+        if len(meses) == 12:
+            out[ano] = acumular_12m([(date(ano, m, 1), meses[m]) for m in range(1, 13)])[1]
     return out
 
 
-def acumular_12m(serie_mensal: list[tuple[date, float]]) -> tuple[date, float]:
+def acumular_12m(
+    serie_mensal: list[tuple[date, float]], *, fim: date | None = None
+) -> tuple[date, float]:
+    if not serie_mensal:
+        raise ValueError("janela de 12 meses sem dados")
+    fim = fim or serie_mensal[-1][0]
     ult = serie_mensal[-12:]
+    mes_final = fim.year * 12 + fim.month
+    if [d.year * 12 + d.month for d, _ in ult] != list(range(mes_final - 11, mes_final + 1)):
+        raise ValueError(f"janela incompleta de 12 meses até {fim:%m/%Y}")
     fator = 1.0
     for _, v in ult:
         fator *= 1 + v / 100
-    return ult[-1][0], (fator - 1) * 100
+    return fim, (fator - 1) * 100
 
 
 # ---------------------------------------------------------------- conjuntos
@@ -149,7 +166,7 @@ def conj_divida():
         ],
         "Mensal. Dívida bruta do governo geral (DBGG) na metodologia do Banco Central.",
     )
-    return dbgg
+    return dbgg, m_dlsp
 
 
 def conj_nfsp_e_decomposicao(dbgg):
@@ -251,8 +268,8 @@ def conj_inflacao():
     ]
     # últimos 12 meses
     d, v = acumular_12m(ipca)
-    _, vl = acumular_12m(livres)
-    _, va = acumular_12m(adm)
+    _, vl = acumular_12m([(data, valor) for data, valor in livres if data <= d], fim=d)
+    _, va = acumular_12m([(data, valor) for data, valor in adm if data <= d], fim=d)
     dados.append(
         {"ano": f"12m até {d:%m/%Y}", "ipca": r2(v), "livres": r2(vl), "administrados": r2(va)}
     )
@@ -572,12 +589,14 @@ def conj_manuais():
            "R$ bilhões a preços constantes; médias anuais por período; variação % sobre 2014.")
 
 
-def conj_simulador(resumo_nfsp, dbgg, ultimo_pib, divida_liquida):
+def conj_simulador(resumo_nfsp, dbgg, ultimo_pib, dlsp):
     """Parâmetros do cenário 'Hoje' do simulador, calculados com os dados mais recentes."""
     ult = resumo_nfsp["ultimo"]
-    d_bruta = dbgg[-1][1]
+    referencia = date.fromisoformat(ult["data"])
+    d_bruta = dict(dbgg)[referencia]
     ipca12 = sgs(13522, "01/01/2025")[-1]
-    selic = sgs(432, "01/01/2026")[-1]
+    inicio_selic = date.today() - timedelta(days=30)
+    selic = sgs(432, f"{inicio_selic:%d/%m/%Y}")[-1]
     # juro nominal implícito: o juro que, aplicado à dívida bruta, reproduz os
     # juros efetivamente pagos em 12 meses (consistente com o modelo do simulador)
     juro_implicito = ult["juros"] / d_bruta * 100
@@ -585,7 +604,7 @@ def conj_simulador(resumo_nfsp, dbgg, ultimo_pib, divida_liquida):
     hoje = {
         "data_referencia": ult["data"],
         "divida_bruta": d_bruta,
-        "divida_liquida": divida_liquida,
+        "divida_liquida": dlsp[referencia],
         "juros_pib": ult["juros"],
         "deficit_primario": ult["deficit_primario"],
         "selic": selic[1],
@@ -626,8 +645,8 @@ def main() -> int:
             falhas.append(nome)
             return None
 
-    dbgg = rodar("divida", conj_divida)
-    resumo = rodar("nfsp/decomposicao", conj_nfsp_e_decomposicao, dbgg) if dbgg else None
+    dividas = rodar("divida", conj_divida)
+    resumo = rodar("nfsp/decomposicao", conj_nfsp_e_decomposicao, dividas[0]) if dividas else None
     a_ipca = rodar("inflacao", conj_inflacao)
     macro = rodar("macro_anual", conj_macro_anual, a_ipca) if a_ipca else None
     rodar("desemprego", conj_desemprego)
@@ -636,16 +655,16 @@ def main() -> int:
     rodar("mundo", conj_mundo)
     rodar("europa", conj_europa)
     rodar("manuais", conj_manuais)
-    if dbgg and resumo and macro:
-        dl = sgs(4513, "01/01/2025")[-1][1]
-        hoje = rodar("hoje", conj_simulador, resumo, dbgg, macro[1], dl)
+    if dividas and resumo and macro:
+        dbgg, dlsp = dividas
+        hoje = rodar("hoje", conj_simulador, resumo, dbgg, macro[1], dlsp)
         if hoje:
             print(json.dumps(hoje, ensure_ascii=False, indent=1))
         print("resumo juros x primário:", {k: v for k, v in resumo.items() if k != "ultimo"})
         print("correlações:", json.dumps(macro[0], ensure_ascii=False))
 
     if falhas:
-        print(f"\nFalharam: {', '.join(falhas)} (arquivos anteriores mantidos)", file=sys.stderr)
+        print(f"\nAtualização incompleta. Falharam: {', '.join(falhas)}", file=sys.stderr)
         return 1
     print("\nTudo atualizado.")
     return 0

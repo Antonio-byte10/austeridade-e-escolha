@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import macroAnual from '../../public/data/macro_anual.json';
 ---
 <Base titulo="Como calculamos — Austeridade é Escolha">
   <section class="capitulo" style="--cor:var(--turquesa)">
@@ -35,18 +36,15 @@ import Base from '../layouts/Base.astro';
       <ul>
         <li><strong>Dívida bruta do governo geral (DBGG):</strong> metodologia do Banco Central (SGS 13762). O FMI usa outra metodologia, que inclui todos os títulos na carteira do BC e dá números maiores.</li>
         <li><strong>NFSP:</strong> necessidades de financiamento do setor público consolidado (governo federal, estados, municípios e estatais), acumuladas em 12 meses, em % do PIB. Positivo = déficit. Nominal (SGS 5727) inclui juros; primário (SGS 5793) não. <strong>Juros = nominal − primário.</strong></li>
-        <li><strong>Gasto do governo nas correlações:</strong> “despesa de consumo da administração pública” das Contas Nacionais (IBGE, tabela 5932), em volume. Não inclui transferências (aposentadorias, Bolsa Família) nem juros. Usamos esse conceito porque tem série longa, oficial e reproduzível. A Nota nº 26 usa o gasto total do governo central e chega a números diferentes, mas com o mesmo sinal.</li>
+        <li><strong>Gasto do governo nas correlações:</strong> “despesa de consumo da administração pública” das Contas Nacionais (IBGE, tabela 5932), em volume. Exclui transferências (aposentadorias, Bolsa Família) e juros. Usamos esse conceito porque tem série longa, oficial e reproduzível. A Nota nº 26 usa o gasto total do governo central.</li>
         <li><strong>Investimento:</strong> formação bruta de capital fixo (máquinas, equipamentos e construções), pública e privada.</li>
       </ul>
 
       <h3>Correlações</h3>
       <p>
-        Coeficiente de Pearson entre taxas anuais, 2001-2025, excluindo 2020 e 2021 (a pandemia
-        produziu movimentos extremos e simultâneos em quase tudo). <strong>Correlação não é
-        causalidade</strong>: o que mostramos é que os dados não exibem a relação forte que os mitos
-        afirmam. Com cerca de 23 observações, correlações abaixo de ~0,4 em módulo não são
-        estatisticamente significativas a 5% — por isso tratamos a correlação gasto × inflação como
-        “nenhuma relação”, e não como prova de efeito contrário.
+        Calculamos o coeficiente de Pearson entre taxas anuais ({macroAnual.dados.correlacoes.periodo}).
+        Cada gráfico mostra o número de observações disponíveis para seu par de séries.
+        O coeficiente mede associação linear e, sozinho, não permite inferir causalidade.
       </p>
 
       <h3>Decomposição da dívida</h3>

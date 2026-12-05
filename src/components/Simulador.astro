@@ -1,7 +1,21 @@
 ---
 // Laboratório da Dívida: o leitor mexe nos juros, no crescimento e no gasto.
+import dadosHoje from '../../public/data/hoje.json';
+import { dataBR, num } from '../lib/dados';
+import type { Parametros } from '../lib/divida';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dados = dadosHoje.dados;
+const parametros: Parametros = {
+  divida: dados.divida_bruta,
+  juroReal: dados.juro_real_implicito,
+  crescimento: dados.crescimento_pib,
+  superavit: -dados.deficit_primario,
+  corte: 0,
+  multiplicador: 1,
+};
 ---
-<div class="lab revela" id="lab">
+<div class="lab revela" id="lab" data-parametros={JSON.stringify(parametros)}>
   <div class="lab-cenarios" role="group" aria-label="Cenários prontos">
     <span class="mao">Experimente:</span>
     <button class="botao vazado" type="button" data-cenario="hoje" aria-pressed="true">Brasil hoje</button>
@@ -16,7 +30,7 @@
       <label>
         <span>Juro real da dívida <output data-saida="juroReal"></output></span>
         <input type="range" min="-2" max="14" step="0.1" data-param="juroReal" />
-        <small>O que o governo paga acima da inflação. Quem define é o Banco Central (Selic).</small>
+        <small>Estimativa do custo da dívida descontada a inflação. A Selic influencia esse custo.</small>
       </label>
       <label>
         <span>Crescimento do PIB <output data-saida="crescimento"></output></span>
@@ -25,7 +39,7 @@
       </label>
       <label>
         <span>Resultado primário <output data-saida="superavit"></output></span>
-        <input type="range" min="-4" max="4" step="0.1" data-param="superavit" />
+        <input type="range" min="-4" max="4" step="0.01" data-param="superavit" />
         <small>Receitas menos gastos, sem contar juros. Negativo = déficit.</small>
       </label>
       <fieldset>
@@ -46,7 +60,7 @@
       <div class="lab-placar">
         <div>
           <span class="rot">Dívida hoje</span>
-          <strong data-r="inicio">–</strong>
+          <strong data-r="inicio">{num(parametros.divida, 2)}%</strong>
         </div>
         <div class="seta" aria-hidden="true">→</div>
         <div>
@@ -60,14 +74,14 @@
   </div>
   <p class="lab-aviso">
     <strong>Modelo didático, não previsão.</strong> Fórmula: dívida do ano seguinte = dívida × (1 + juro real) ÷ (1 + crescimento) − resultado primário.
-    O cenário “Brasil hoje” usa os dados mais recentes do Banco Central e do IBGE (<span data-valor="hoje:data_referencia">09/2026</span>).
-    Veja <a href="#" data-link-metodo>como calculamos</a>.
+    O cenário “Brasil hoje” usa dados do Banco Central e do IBGE. A referência fiscal é {dataBR(dados.data_referencia)}.
+    Veja <a href={`${base}/metodologia/#laboratorio`}>como calculamos</a>.
   </p>
 </div>
 
 <script>
   import * as Plot from '@observablehq/plot';
-  import { carregar, num, base } from '../lib/dados';
+  import { num } from '../lib/dados';
   import { simular, superavitEstabilizador, efeitoDeUmPonto, type Parametros } from '../lib/divida';
   import { COR } from '../lib/graficos';
 
@@ -75,9 +89,8 @@
   const area = raiz.querySelector<HTMLElement>('[data-lab-grafico]')!;
   const inputs = [...raiz.querySelectorAll<HTMLInputElement>('[data-param]')];
   const botoes = [...raiz.querySelectorAll<HTMLButtonElement>('[data-cenario]')];
-  raiz.querySelector<HTMLAnchorElement>('[data-link-metodo]')!.href = `${base()}/metodologia/#laboratorio`;
 
-  let hoje: Parametros = { divida: 83, juroReal: 5.9, crescimento: 1.9, superavit: -0.5, corte: 0, multiplicador: 1 };
+  const hoje: Parametros = JSON.parse(raiz.dataset.parametros!);
   let atual: Parametros = { ...hoje };
 
   const cenarios: Record<string, () => Parametros> = {
@@ -108,7 +121,8 @@
       const k = i.dataset.param!;
       const out = raiz.querySelector(`[data-saida="${k}"]`)!;
       const v = Number(i.value);
-      out.textContent = `${k === 'superavit' && v > 0 ? '+' : ''}${num(v, k === 'multiplicador' ? 1 : 1)}${sufixo[k] ? ' ' + sufixo[k] : 'x'}`;
+      const casas = k === 'superavit' || k === 'corte' ? 2 : 1;
+      out.textContent = `${k === 'superavit' && v > 0 ? '+' : ''}${num(v, casas)}${sufixo[k] ? ' ' + sufixo[k] : 'x'}`;
     }
     const base0 = simular(hoje).map((p) => ({ ...p, cenario: 'Brasil hoje' }));
     const cen = simular(atual).map((p) => ({ ...p, cenario: 'Seu cenário' }));
@@ -126,15 +140,13 @@
     frase += gap >= 0
       ? `o juro corre ${num(gap)} pontos à frente do crescimento. Cada ponto dessa diferença soma cerca de ${num(efeito)} ponto à dívida por ano. `
       : `o crescimento corre ${num(-gap)} pontos à frente do juro. Cada ponto dessa vantagem tira cerca de ${num(efeito)} ponto da dívida por ano. `;
-    frase += estab > 0
-      ? `Só para a dívida ficar parada, seria preciso um superávit de ${num(estab)}% do PIB por ano (você está com ${num(primario)}%).`
-      : `Com o crescimento acima do juro, a dívida cai sozinha mesmo com um pequeno déficit.`;
-    if ((atual.corte ?? 0) > 0 && (atual.multiplicador ?? 0) >= 1) {
-      frase += ` Repare no primeiro ano: o corte encolhe o PIB e a dívida/PIB sobe antes de cair.`;
+    frase += ` Com essas taxas, o resultado primário que estabiliza a dívida inicial é ${num(estab, 2)}% do PIB. Neste cenário, ele é de ${num(primario, 2)}% do PIB.`;
+    if ((atual.corte ?? 0) > 0) {
+      frase += ` Ao fim do primeiro ano, a dívida fica em ${num(cen[1].divida)}% do PIB, com o efeito do multiplicador fiscal sobre o crescimento.`;
     }
     raiz.querySelector('[data-r="frase"]')!.textContent = frase;
 
-    const w = Math.max(280, area.clientWidth);
+    const w = Math.max(220, area.clientWidth);
     const todos = [...base0, ...cen];
     const fimBase = base0[base0.length - 1];
     const perto = Math.abs(fimBase.divida - fim) < 10;
@@ -142,7 +154,7 @@
       width: w,
       height: Math.max(260, Math.min(360, w * 0.6)),
       marginLeft: 44,
-      marginRight: 86,
+      marginRight: 95,
       style: { fontFamily: 'Montserrat, sans-serif', fontSize: '12px', overflow: 'visible' },
       x: { label: 'anos à frente', ticks: 10, tickFormat: (v: number) => String(v) },
       y: { label: 'dívida, % do PIB', grid: true, tickFormat: (v: number) => num(v, 0) },
@@ -163,6 +175,7 @@
   function escolher(nome: string) {
     atual = cenarios[nome]();
     aplicarNosInputs(atual);
+    atual = lerInputs();
     botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cenario === nome)));
     desenhar();
   }
@@ -175,21 +188,8 @@
       desenhar();
     }),
   );
+  escolher('hoje');
   new ResizeObserver(() => desenhar()).observe(area);
-
-  carregar('hoje')
-    .then(({ dados }) => {
-      hoje = {
-        divida: dados.divida_bruta,
-        juroReal: dados.juro_real_implicito,
-        crescimento: dados.crescimento_pib,
-        superavit: -dados.deficit_primario,
-        corte: 0,
-        multiplicador: 1,
-      };
-    })
-    .catch(() => {})
-    .finally(() => escolher('hoje'));
 </script>
 
 <style>

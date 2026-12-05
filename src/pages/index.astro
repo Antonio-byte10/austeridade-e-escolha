@@ -6,14 +6,24 @@ import Numero from '../components/Numero.astro';
 import Responder from '../components/Responder.astro';
 import Grafico from '../components/Grafico.astro';
 import Simulador from '../components/Simulador.astro';
+import { dataBR, num } from '../lib/dados';
+import dadosHoje from '../../public/data/hoje.json';
+import macroAnual from '../../public/data/macro_anual.json';
+import dadosMundo from '../../public/data/mundo.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hoje = dadosHoje.dados;
+const { correlacoes } = macroAnual.dados;
+const mundo = dadosMundo.dados;
+const valorPrimario = num(Math.abs(hoje.deficit_primario), 2);
+const rotuloPrimario = hoje.deficit_primario > 0 ? 'déficit primário'
+  : hoje.deficit_primario < 0 ? 'superávit primário' : 'resultado primário';
 
 const quiz = [
   { id: 'q1', frase: 'O governo é como uma família: não pode gastar mais do que arrecada.', certo: 'mito', cap: '#mito-1', explica: 'Um governo que emite a própria moeda não “fica sem dinheiro”. O limite real são os recursos da economia (gente, máquinas, energia) e a inflação.' },
   { id: 'q2', frase: 'Gasto público é o que causa inflação no Brasil.', certo: 'mito', cap: '#mito-2', explica: 'Os picos de inflação vieram de preços administrados (energia, combustível) e do dólar. Em 2015 o gasto caiu e a inflação subiu.' },
   { id: 'q3', frase: 'Entre 2015 e 2019 o Brasil cortou gastos e, com isso, a dívida caiu.', certo: 'mito', cap: '#mito-5', explica: 'A dívida bruta subiu de 56,3% para 74,4% do PIB. Veio a recessão mais longa da história.' },
-  { id: 'q4', frase: 'Hoje, o que mais faz a dívida crescer são os juros.', certo: 'verdade', cap: '#mito-6', explica: 'Nos últimos 12 meses o governo pagou cerca de 9% do PIB em juros. O déficit primário ficou perto de 0,5%.' },
+  { id: 'q4', frase: 'Os juros entram na conta que explica a variação da dívida pública.', certo: 'verdade', cap: '#mito-6', explica: `Nos 12 meses até ${dataBR(hoje.data_referencia)}, os juros foram de ${num(hoje.juros_pib, 2)}% do PIB e o ${rotuloPrimario} foi de ${valorPrimario}%.` },
 ];
 
 const capitulos = [
@@ -50,19 +60,19 @@ const capitulos = [
       </div>
 
       <div class="painel-hoje revela" aria-label="Retrato das contas públicas hoje">
-        <p class="painel-titulo mao">Brasil, agora <small>(dado mais recente: <span data-valor="hoje:data_referencia">09/2026</span>)</small></p>
+        <p class="painel-titulo mao">Brasil, agora <small>(dados fiscais de {dataBR(hoje.data_referencia)})</small></p>
         <div class="painel-grade">
-          <div style="--c:var(--azul)"><strong><span data-valor="hoje:divida_bruta" data-casas="2">82,95</span>%</strong><span>dívida bruta do governo (% do PIB)</span></div>
-          <div style="--c:var(--vermelho)"><strong><span data-valor="hoje:juros_pib">9,0</span>%</strong><span>do PIB pagos em <b>juros</b> em 12 meses</span></div>
-          <div style="--c:var(--verde)"><strong><span data-valor="hoje:deficit_primario">0,5</span>%</strong><span>do PIB de déficit primário (tudo, menos os juros)</span></div>
-          <div style="--c:var(--roxo)"><strong><span data-valor="hoje:selic" data-casas="2">13,75</span>%</strong><span>Selic, com inflação de <span data-valor="hoje:ipca_12m" data-casas="2">4,63</span>% em 12 meses</span></div>
+          <div style="--c:var(--azul)"><strong>{num(hoje.divida_bruta, 2)}%</strong><span>dívida bruta do governo (% do PIB)</span></div>
+          <div style="--c:var(--vermelho)"><strong>{num(hoje.juros_pib, 2)}%</strong><span>do PIB pagos em <b>juros</b> em 12 meses</span></div>
+          <div style="--c:var(--verde)"><strong>{valorPrimario}%</strong><span>do PIB de {rotuloPrimario} (saldo antes dos juros)</span></div>
+          <div style="--c:var(--roxo)"><strong>{num(hoje.selic, 2)}%</strong><span>Selic, com inflação de {num(hoje.ipca_12m, 2)}% em 12 meses</span></div>
         </div>
       </div>
     </div>
     <svg class="seta-capa" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 6 C30 40 90 60 58 96 C40 116 64 130 60 150 M40 128 L60 152 L82 130" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </section>
 
-  <div class="fita" aria-hidden="true"></div>
+  <div class="fita-limite" aria-hidden="true"><div class="fita"></div></div>
 
   <!-- ============================================================ PRÓLOGO / QUIZ -->
   <Capitulo id="prologo" rotulo="Antes de começar" titulo="Verdade ou mito?" cor="var(--azul)">
@@ -178,15 +188,15 @@ const capitulos = [
     <Grafico
       grafico="gasto-inflacao"
       titulo="Ano a ano: crescimento do gasto do governo × inflação"
-      sub="Cada ponto é um ano (2001-2025). Círculos tracejados: 2020-21, fora do cálculo por causa da pandemia."
+      sub="Cada ponto é um ano. Círculos tracejados: 2020-21, fora do cálculo por causa da pandemia."
       fonte="IBGE — Contas Nacionais (tabela 5932) e IPCA. Correlação calculada por nós."
     >
-      <p>Eixo horizontal: crescimento real do “consumo da administração pública” (o gasto do governo com serviços como saúde, educação e segurança — não inclui transferências como aposentadorias). Eixo vertical: IPCA do ano. Correlação de Pearson, 2001-2025, sem 2020-21. A Nota nº 26 do Transforma, usando o gasto total do governo central, encontra −0,18. <strong>Correlação não prova causalidade</strong> — mas, se o gasto fosse o grande motor da inflação, a relação deveria ser claramente positiva.</p>
+      <p>Eixo horizontal: crescimento real do “consumo da administração pública” (o gasto do governo com serviços como saúde, educação e segurança — não inclui transferências como aposentadorias). Eixo vertical: IPCA do ano. Correlação de Pearson. A Nota nº 26 do Transforma, usando o gasto total do governo central, encontra −0,18. <strong>Correlação não prova causalidade.</strong></p>
     </Grafico>
 
-    <Numero valor="0,01" campo="macro_anual:correlacoes.gasto_x_inflacao.r" casas={2}>
-      é a correlação entre o crescimento do gasto do governo e a inflação em 23 anos. Na prática,
-      <strong>nenhuma relação</strong>. Hoje o IPCA está em <span data-valor="hoje:ipca_12m" data-casas="2">4,63</span>% em 12 meses.
+    <Numero valor={num(correlacoes.gasto_x_inflacao.r, 2)}>
+      é a correlação entre o crescimento do gasto do governo e a inflação em {correlacoes.gasto_x_inflacao.n} anos.
+      O IPCA mais recente está em {num(hoje.ipca_12m, 2)}% em 12 meses.
     </Numero>
 
     <Responder
@@ -216,11 +226,10 @@ const capitulos = [
       sub="Cada ponto é um ano. Valores positivos no eixo vertical = real se desvalorizou."
       fonte="IBGE (tabela 5932) e Banco Central (câmbio médio, SGS 3698). Correlação calculada por nós."
     >
-      <p>Variação da média anual da taxa de câmbio R$/US$ (venda). 2001-2025, sem 2020-21. A Nota nº 26 encontra −0,46 com o gasto do governo central; nós encontramos um valor negativo parecido usando as Contas Nacionais.</p>
+      <p>Variação da média anual da taxa de câmbio R$/US$ (venda). A Nota nº 26 encontra −0,46 com o gasto do governo central.</p>
     </Grafico>
-    <Numero valor="−0,38" campo="macro_anual:correlacoes.gasto_x_cambio.r" casas={2}>
-      é a correlação entre o crescimento do gasto e a alta do dólar. É <strong>negativa</strong>:
-      gasto maior andou junto com real mais forte.
+    <Numero valor={num(correlacoes.gasto_x_cambio.r, 2)}>
+      é a correlação entre o crescimento do gasto e a alta do dólar nos {correlacoes.gasto_x_cambio.n} anos analisados.
     </Numero>
     <Responder
       resposta="Quando os juros americanos sobem ou o mundo fica com medo, o real cai — independentemente do orçamento brasileiro."
@@ -250,7 +259,7 @@ const capitulos = [
         sub="Cada ponto é um ano. Investimento = formação bruta de capital fixo."
         fonte="IBGE — Contas Nacionais (tabela 5932). Correlação calculada por nós."
       >
-        <p>Crescimento real anual do consumo do governo × crescimento real da formação bruta de capital fixo (máquinas, construções, equipamentos). 2001-2025, sem 2020-21. A Nota nº 26 encontra +0,39.</p>
+        <p>Crescimento real anual do consumo do governo × crescimento real da formação bruta de capital fixo (máquinas, construções, equipamentos). A Nota nº 26 encontra +0,39.</p>
       </Grafico>
       <Grafico
         grafico="investimento"
@@ -259,9 +268,8 @@ const capitulos = [
         fonte="Banco Mundial — NE.GDI.TOTL.ZS."
       />
     </div>
-    <Numero valor="+0,57" campo="macro_anual:correlacoes.gasto_x_investimento.r" casas={2}>
-      é a correlação entre o crescimento do gasto do governo e o do investimento. Positiva:
-      <strong>o gasto puxa o investimento</strong>, em vez de expulsá-lo.
+    <Numero valor={num(correlacoes.gasto_x_investimento.r, 2)}>
+      é a correlação entre o crescimento do gasto do governo e o do investimento total nos {correlacoes.gasto_x_investimento.n} anos analisados.
     </Numero>
     <Responder
       resposta="Quando a austeridade cortou o gasto público, o investimento privado caiu junto. Empresa investe quando tem para quem vender."
@@ -306,7 +314,7 @@ const capitulos = [
           <p><strong>2020-2022: o teto é furado.</strong> Na pandemia, o governo gastou muito mais — e a dívida, depois do susto, <span class="marca">caiu</span> com a retomada do crescimento e a inflação.</p>
         </div>
         <div class="passo" data-foco="tudo">
-          <p><strong>Hoje</strong> a dívida está em <strong><span data-valor="hoje:divida_bruta" data-casas="2">82,95</span>% do PIB</strong> — e o motor, como vamos ver no próximo capítulo, são os juros.</p>
+          <p><strong>Hoje</strong> a dívida está em <strong>{num(hoje.divida_bruta, 2)}% do PIB</strong> — e o motor, como vamos ver no próximo capítulo, são os juros.</p>
         </div>
       </div>
     </div>
@@ -375,11 +383,9 @@ const capitulos = [
         Se o juro corre mais rápido, a dívida sobe — mesmo com as contas do dia a dia equilibradas.
       </p>
       <p>
-        E é exatamente isso que está acontecendo agora. Nos últimos 12 meses o governo pagou
-        <strong><span data-valor="hoje:juros_pib">9,0</span>% do PIB em juros</strong>, enquanto o déficit
-        primário — todo o resto: saúde, educação, previdência, obras — foi de só
-        <strong><span data-valor="hoje:deficit_primario">0,5</span>% do PIB</strong>.
-        <span class="marca">O problema são os juros.</span>
+        Nos 12 meses até {dataBR(hoje.data_referencia)}, os juros foram de
+        <strong>{num(hoje.juros_pib, 2)}% do PIB</strong>. No mesmo período, o {rotuloPrimario},
+        que mede o saldo de receitas e despesas antes dos juros, foi de <strong>{valorPrimario}% do PIB</strong>.
       </p>
     </div>
 
@@ -437,7 +443,7 @@ const capitulos = [
       fonte="Banco Mundial (WDI, despesa do governo, % do PIB) e PNUD (IDH), via Our World in Data."
       altura={420}
     >
-      <p>Correlação entre gasto e IDH em <span data-valor="mundo:n" data-casas="0">149</span> países: <span data-valor="mundo:correlacao" data-casas="2">0,36</span>. <strong>Cuidado com a leitura:</strong> isto é correlação, não causalidade. A relação corre nos dois sentidos — países mais ricos também arrecadam mais e por isso podem gastar mais. O ponto é mais modesto e mais firme: não existe exemplo de país desenvolvido com Estado mínimo. A despesa inclui juros.</p>
+      <p>Correlação entre gasto e IDH em {num(mundo.n, 0)} países: {num(mundo.correlacao, 2)}. <strong>Cuidado com a leitura:</strong> isto é correlação, não causalidade. A relação corre nos dois sentidos — países mais ricos também arrecadam mais e por isso podem gastar mais. O ponto é mais modesto e mais firme: não existe exemplo de país desenvolvido com Estado mínimo. A despesa inclui juros.</p>
     </Grafico>
 
     <div class="texto revela">
@@ -468,7 +474,7 @@ const capitulos = [
     <div class="saidas">
       <article class="saida revela" style="--c:var(--vermelho)">
         <h3>1. Juros menores</h3>
-        <p>A dívida cresce sobretudo por causa dos juros. Com a Selic em <span data-valor="hoje:selic" data-casas="2">13,75</span>% e a inflação em <span data-valor="hoje:ipca_12m" data-casas="2">4,63</span>%, o juro real está entre os mais altos do mundo. Baixá-lo é a forma mais rápida de conter a dívida — e de liberar o investimento.</p>
+        <p>A Selic está em {num(hoje.selic, 2)}% e a inflação em {num(hoje.ipca_12m, 2)}% em 12 meses. No Laboratório da Dívida, veja como juros menores afetam a dívida em relação ao PIB.</p>
       </article>
       <article class="saida revela" style="--c:var(--verde)">
         <h3>2. Crescer: o denominador importa</h3>

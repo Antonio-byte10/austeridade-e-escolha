@@ -23,10 +23,9 @@ alterar cada coisa. O plano original está em [PLANO.md](PLANO.md).
 | Imagem de compartilhamento (WhatsApp/redes) | `src/pages/og.astro` → gera `public/img/og.png` (ver seção 7) |
 | Endereço do site / nome do repositório | `astro.config.mjs` (`site` e `base`) |
 
-**Números que se atualizam sozinhos:** qualquer elemento com `data-valor="arquivo:campo"` é
-preenchido com o JSON mais recente (ex.: `data-valor="hoje:juros_pib"`). O painel "Brasil, agora",
-o Laboratório e as correlações usam isso. **Textos históricos** (56,3% → 74,4%, 33 meses de
-recessão, 2015 com 10,7% de inflação) são fixos de propósito.
+**Números atualizados no build:** o painel "Brasil, agora", o Laboratório, o quiz e os valores de
+correlação são preenchidos a partir dos arquivos em `public/data/`. Os textos históricos
+registram os valores do período a que se referem.
 
 ---
 
@@ -116,7 +115,7 @@ Fontes (Google Fonts): **Anton** (títulos), **Permanent Marker** (anotações �
 
 ## 5. Stack
 
-- **Astro 5** (site estático) + TypeScript
+- **Astro** (site estático) + TypeScript
 - **Observable Plot** (gráficos) e **Scrollama** (scrollytelling do capítulo 5)
 - **Python 3** só com biblioteca padrão para o pipeline de dados
 - **Vitest** (modelo da dívida) e **pytest** (contas do pipeline)

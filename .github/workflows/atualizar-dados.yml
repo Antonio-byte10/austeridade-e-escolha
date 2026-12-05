@@ -1,7 +1,6 @@
 name: Atualizar dados
 
-# Todo dia 5, às 9h (UTC), baixa os dados oficiais de novo e abre um pull request
-# para revisão. Nada vai para o ar sem alguém conferir e aceitar o PR.
+# No dia 5, às 9h UTC, propõe os dados novos para revisão.
 on:
   schedule:
     - cron: '0 9 5 * *'
@@ -11,8 +10,13 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
 jobs:
   atualizar:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,9 +24,16 @@ jobs:
         with:
           python-version: '3.12'
       - name: Baixar dados
-        id: dados
-        run: python scripts/atualizar_dados.py | tee resumo.txt
-        continue-on-error: true
+        run: python -u scripts/atualizar_dados.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
       - name: Abrir pull request
         uses: peter-evans/create-pull-request@v7
         with:
@@ -30,11 +41,8 @@ jobs:
           commit-message: 'dados: atualização automática mensal'
           title: 'Atualização mensal dos dados'
           body: |
-            Dados oficiais baixados de novo pelo `scripts/atualizar_dados.py`.
+            O pipeline de dados, os testes e o build do site passaram na execução [${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
 
-            **Antes de aceitar:** confira se os números novos continuam coerentes com o texto do site
-            (painel "Brasil, agora", capítulos 5 e 6 e o Laboratório se atualizam sozinhos; os textos fixos não).
-
-            Resultado do script: ${{ steps.dados.outcome }}
+            **Antes de aceitar:** revise os dados novos e confira se os textos do site continuam coerentes com os indicadores.
           add-paths: public/data/*
           delete-branch: true

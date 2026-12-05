@@ -68,7 +68,6 @@ body {
   font-size: clamp(16px, 1.05rem + 0.15vw, 19px);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 img, svg { max-width: 100%; }
@@ -134,6 +133,7 @@ strong { font-weight: 800; }
 .mao { font-family: var(--f-mao); font-weight: 400; letter-spacing: 0.01em; }
 
 /* fita zebrada (divisória) */
+.fita-limite { overflow-x: clip; }
 .fita {
   height: 26px;
   background: repeating-linear-gradient(-45deg, var(--tinta) 0 22px, var(--amarelo) 22px 44px);
@@ -302,9 +302,9 @@ strong { font-weight: 800; }
 .dupla { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 
 /* aparecer ao rolar */
-.revela { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s cubic-bezier(.2,.7,.2,1); }
-.revela.visivel { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .revela { opacity: 1; transform: none; } }
+.animar-rolagem .revela { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s cubic-bezier(.2,.7,.2,1); }
+.animar-rolagem .revela.visivel { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .animar-rolagem .revela { opacity: 1; transform: none; } }
 
 /* aviso / caixa de honestidade */
 .aviso {
