@@ -1,9 +1,9 @@
 name: Atualizar dados
 
-# No dia 5, às 9h UTC, propõe os dados novos para revisão.
+# No dia 5, às 9h17 UTC, propõe os dados novos para revisão.
 on:
   schedule:
-    - cron: '0 9 5 * *'
+    - cron: '17 9 5 * *'
   workflow_dispatch:
 
 permissions:

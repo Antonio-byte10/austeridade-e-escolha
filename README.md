@@ -54,7 +54,7 @@ docs/                        plano original e referências do que foi feito
 
 ## Atualização automática
 
-No dia 5 de cada mês, às 6h de Brasília (9h UTC), o GitHub Action **Atualizar dados** roda a
+No dia 5 de cada mês, às 6h17 de Brasília (9h17 UTC), o GitHub Action **Atualizar dados** roda a
 coleta, os testes e o build. Se houver mudança nos dados ou nas fontes, ele abre ou atualiza um
 *pull request* para revisão. O painel, o laboratório e o quiz leem os dados da versão publicada.
 Ao integrar o PR na `main`, o site é publicado novamente pelo GitHub Pages.
