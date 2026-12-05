@@ -23,10 +23,9 @@ alterar cada coisa. O plano original está em [PLANO.md](PLANO.md).
 | Imagem de compartilhamento (WhatsApp/redes) | `src/pages/og.astro` → gera `public/img/og.png` (ver seção 7) |
 | Endereço do site / nome do repositório | `astro.config.mjs` (`site` e `base`) |
 
-**Números que se atualizam sozinhos:** qualquer elemento com `data-valor="arquivo:campo"` é
-preenchido com o JSON mais recente (ex.: `data-valor="hoje:juros_pib"`). O painel "Brasil, agora",
-o Laboratório e as correlações usam isso. **Textos históricos** (56,3% → 74,4%, 33 meses de
-recessão, 2015 com 10,7% de inflação) são fixos de propósito.
+**Números atualizados no build:** o painel "Brasil, agora", o Laboratório, o quiz e os valores de
+correlação são preenchidos a partir dos arquivos em `public/data/`. Os textos históricos
+registram os valores do período a que se referem.
 
 ---
 
@@ -71,7 +70,7 @@ Retrato usado no site (coleta de 29/11/2026): dívida bruta **82,95%** do PIB (s
 
 A diferença vem do conceito de gasto: usamos o **consumo da administração pública** das Contas
 Nacionais (IBGE 5932), que tem série oficial longa e reproduzível; a Nota usa o gasto total do
-governo central. Os sinais são os mesmos.
+governo central.
 
 ### Decomposição da dívida (nossa)
 Juros somados 2017-2019: **16,5 pontos do PIB** × déficit primário **4,1** (a Nota, com outra
@@ -116,7 +115,7 @@ Fontes (Google Fonts): **Anton** (títulos), **Permanent Marker** (anotações �
 
 ## 5. Stack
 
-- **Astro 5** (site estático) + TypeScript
+- **Astro** (site estático) + TypeScript
 - **Observable Plot** (gráficos) e **Scrollama** (scrollytelling do capítulo 5)
 - **Python 3** só com biblioteca padrão para o pipeline de dados
 - **Vitest** (modelo da dívida) e **pytest** (contas do pipeline)
@@ -127,15 +126,12 @@ Fontes (Google Fonts): **Anton** (títulos), **Permanent Marker** (anotações �
 
 ## 6. Verificações feitas
 
-- Build de produção sem erros; os 18 gráficos + o laboratório renderizam (checado no navegador).
+- Build de produção sem erros. Os 17 gráficos e o laboratório renderizam no navegador.
 - Sem rolagem horizontal no celular (375 px).
 - 5 testes JS (modelo da dívida) e 5 testes Python (pipeline) passando.
 - Valores-chave conferidos contra a Nota nº 26 (dívida 2014/2019 batem exatamente).
 
 **Não verificado / limitações conhecidas:**
-- Os textos sobre a reforma do IR de 2025 e "gastos tributários acima de 4% do PIB" vêm de
-  conhecimento geral, não de série baixada — vale conferir a lei e o DGT da Receita antes de
-  apresentar.
 - A API do FMI bloqueia scripts; por isso o gráfico mundial usa Banco Mundial (via OWID).
 - Nomes de países no gráfico mundial aparecem em inglês, exceto os destacados.
 

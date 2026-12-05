@@ -1,10 +1,10 @@
 ---
-interface Props { valor: string; campo?: string; casas?: number; sufixo?: string; prefixo?: string }
-const { valor, campo, casas = 1, sufixo = '', prefixo = '' } = Astro.props;
+interface Props { valor: string; sufixo?: string; prefixo?: string }
+const { valor, sufixo = '', prefixo = '' } = Astro.props;
 ---
 <div class="numero revela">
   <div class="valor">
-    {prefixo}<span data-valor={campo} data-casas={casas}>{valor}</span>{sufixo}
+    {prefixo}<span>{valor}</span>{sufixo}
   </div>
   <div class="legenda"><slot /></div>
 </div>

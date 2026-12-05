@@ -16,14 +16,14 @@ transformação social* (Furno e Rossi, 2023).
 - **Painel "Brasil, agora"** com dívida, juros, déficit primário e Selic — atualizado sozinho.
 - **Quiz** de verdade ou mito no começo, com o resultado no fim.
 - **Seis capítulos**, um por mito: *o que dizem → o que os dados mostram → número para lembrar → como responder em uma frase*.
-- **18 gráficos** com fonte, método e dados para baixar.
+- **17 gráficos** com fontes e dados para baixar.
 - **Laboratório da Dívida:** simulador em que você mexe nos juros, no crescimento e no gasto e vê a dívida dos próximos 10 anos.
 - **O Brasil e o mundo** (gasto × IDH em 149 países; Grécia × Portugal), **as alternativas** e **o outro lado** (os melhores contra-argumentos e as respostas).
 - Páginas de [metodologia](https://antonio-byte10.github.io/austeridade-e-escolha/metodologia/) e de [dados](https://antonio-byte10.github.io/austeridade-e-escolha/dados/).
 
 ## Rodar no seu computador
 
-Precisa de [Node.js](https://nodejs.org) 20+ e Python 3.10+.
+Precisa de [Node.js](https://nodejs.org) 24+ e Python 3.10+.
 
 ```bash
 npm install          # instala as dependências
@@ -44,7 +44,7 @@ public/data/                 dados que o site lê (gerados; também servem para 
 src/pages/index.astro        a história inteira: textos de todos os capítulos
 src/pages/metodologia.astro  como calculamos
 src/pages/dados.astro        lista de dados para baixar
-src/lib/graficos.ts          os 18 gráficos (Observable Plot)
+src/lib/graficos.ts          os 17 gráficos (Observable Plot)
 src/lib/divida.ts            o modelo do Laboratório da Dívida (+ divida.test.ts)
 src/components/              Capítulo, Balão, Número, Responder, Gráfico, Simulador
 src/styles/global.css        identidade visual: cores, fontes, pinceladas, fita zebrada
@@ -54,9 +54,10 @@ docs/                        plano original e referências do que foi feito
 
 ## Atualização automática
 
-Todo dia 5 o GitHub Action **Atualizar dados** roda o script e abre um *pull request* com os
-números novos. O painel, o laboratório e vários números do texto se atualizam sozinhos; os textos
-fixos não — por isso alguém revisa o PR antes de aceitar. Ao aceitar, o site é publicado de novo.
+No dia 5 de cada mês, às 6h de Brasília (9h UTC), o GitHub Action **Atualizar dados** roda a
+coleta, os testes e o build. Se houver mudança nos dados ou nas fontes, ele abre ou atualiza um
+*pull request* para revisão. O painel, o laboratório e o quiz leem os dados da versão publicada.
+Ao integrar o PR na `main`, o site é publicado novamente pelo GitHub Pages.
 
 ## Licença
 
