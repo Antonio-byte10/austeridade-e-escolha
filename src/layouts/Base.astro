@@ -40,12 +40,12 @@ const og = new URL(`${base}/img/og.png`, Astro.site);
     <script is:inline define:vars={{ base }}>window.__BASE__ = base;</script>
   </head>
   <body>
-    <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
     <header class="topo">
       <div class="container topo-in">
         <a class="logo" href={`${base}/`} aria-label="Austeridade é Escolha — início">
-          <span class="logo-a">Austeridade</span>
-          <span class="logo-b">é <span class="caixa" aria-hidden="true">✓</span>escolha</span>
+          <span class="caixa" aria-hidden="true">✓</span>
+          <span class="logo-nome">Austeridade <span>é escolha</span></span>
         </a>
         <nav aria-label="Principal">
           <a href={`${base}/#capitulos`}>Mitos</a>
@@ -91,20 +91,53 @@ const og = new URL(`${base}/img/og.png`, Astro.site);
 
 <style>
   .topo {
-    position: sticky; top: 0; z-index: 40;
-    background: color-mix(in srgb, var(--papel) 92%, transparent);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--papel) 96%, transparent);
     backdrop-filter: blur(8px);
-    border-bottom: 2px solid var(--tinta);
+    border-bottom: 1px solid var(--linha);
   }
-  .topo-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.55rem; }
-  .logo { text-decoration: none; display: flex; flex-direction: column; line-height: 0.95; font-family: var(--f-titulo); text-transform: uppercase; }
-  .logo-a { font-size: 1.05rem; letter-spacing: 0.02em; }
-  .logo-b { font-size: 1.05rem; color: var(--vermelho); display: inline-flex; align-items: center; gap: 0.2em; }
-  .caixa { display: inline-grid; place-items: center; width: 1em; height: 1em; border: 2px solid var(--tinta); border-radius: 3px; font-size: 0.75em; color: var(--verde); background: var(--amarelo); font-family: var(--f-texto); font-weight: 800; }
-  nav { display: flex; gap: clamp(0.6rem, 2.5vw, 1.6rem); font-weight: 700; font-size: 0.9rem; }
-  nav a { text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
-  @media (max-width: 520px) { nav a:nth-child(3) { display: none; } nav { font-size: 0.82rem; } }
+  .topo-in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 0.625rem; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--tinta);
+  }
+  .logo-nome {
+    font: 400 clamp(1.125rem, 1rem + 0.35vw, 1.375rem)/1.1 var(--f-titulo);
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: 0.035em;
+  }
+  .logo-nome span { color: color-mix(in srgb, var(--vermelho) 76%, var(--tinta)); }
+  .caixa {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--tinta);
+    border-radius: 6px;
+    box-shadow: 2px 2px 0 var(--tinta);
+    background: var(--amarelo);
+    font: 800 1.15rem/1 var(--f-texto);
+    transform: rotate(-5deg);
+  }
+  nav { display: flex; align-items: center; gap: clamp(0.25rem, 1.2vw, 1rem); font-weight: 700; font-size: 0.9rem; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px; padding-inline: 0.625rem; text-decoration: none; }
+  nav a:hover { background: var(--linha); color: var(--tinta); }
+  @media (max-width: 640px) {
+    .topo-in { display: grid; justify-content: stretch; gap: 0; padding-block: 0.375rem 0.25rem; }
+    .logo { justify-self: start; }
+    nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0; font-size: 0.82rem; }
+    nav a { padding-inline: 0.375rem; }
+    nav a:first-child { margin-inline-start: -0.375rem; }
+    nav a:last-child { margin-inline-end: -0.375rem; }
+  }
 
   .rodape-site { background: var(--tinta); color: #eee; margin-top: 4rem; }
   .rodape-site .fita { transform: translateY(-13px) rotate(-1deg) scaleX(1.04); }

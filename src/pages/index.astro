@@ -79,7 +79,7 @@ const capitulos = [
     <p class="texto revela">Responda rápido, sem pensar muito. No final a gente volta aqui.</p>
     <div class="quiz">
       {quiz.map((q, i) => (
-        <div class="quiz-card revela" data-quiz={q.id} data-certo={q.certo} style={`--rot:${[-1.5, 1, -0.5, 1.5][i]}deg`}>
+        <div class="quiz-card revela" data-quiz={q.id} data-certo={q.certo}>
           <span class="quiz-n">{i + 1}</span>
           <p class="quiz-frase">{q.frase}</p>
           <div class="quiz-botoes">
@@ -617,36 +617,55 @@ const capitulos = [
   .painel-hoje { background: var(--tinta); color: #fff; border-radius: 22px; padding: 1.2rem clamp(1rem, 3vw, 1.8rem) 1.4rem; position: relative; box-shadow: 8px 8px 0 var(--amarelo); }
   .painel-titulo { color: var(--amarelo); font-size: 1.15rem; margin-bottom: 0.8rem; }
   .painel-titulo small { font-family: var(--f-texto); font-size: 0.72rem; color: #bbb; }
-  .painel-grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .painel-grade { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 850px) {
+    .painel-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .painel-titulo small { display: block; margin-top: 0.25rem; }
+  }
   .painel-grade div { border-top: 5px solid var(--c); padding-top: 0.5rem; }
   .painel-grade strong { display: block; font-family: var(--f-titulo); font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05; }
   .painel-grade > div > span { font-size: 0.82rem; color: #ddd; line-height: 1.35; display: block; }
 
-  .quiz { display: grid; gap: 1.6rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); max-width: 900px; }
-  .quiz-card { background: var(--branco); border: 3px solid var(--tinta); border-radius: var(--raio); padding: 1.2rem; position: relative; transform: rotate(var(--rot)); box-shadow: 6px 6px 0 var(--azul); transition: box-shadow 0.2s; }
-  .quiz-card.revela.visivel { transform: rotate(var(--rot)); }
-  .quiz-card.acertou { box-shadow: 6px 6px 0 var(--verde); }
-  .quiz-card.errou { box-shadow: 6px 6px 0 var(--vermelho); }
-  .quiz-n { position: absolute; top: -18px; left: -12px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--amarelo); border: 3px solid var(--tinta); font-family: var(--f-titulo); font-size: 1.2rem; }
-  .quiz-frase { font-weight: 800; font-size: 1.05rem; line-height: 1.4; }
-  .quiz-botoes { display: flex; gap: 0.5rem; }
-  .quiz-botoes .botao { padding: 0.6em 1.1em; font-size: 0.85rem; }
+  :global(#prologo > .container) { max-width: 64rem; }
+  :global(#prologo .cap-topo) { margin-bottom: 0.875rem; }
+  :global(#prologo .cap-topo h2) { margin-bottom: 0; }
+  .quiz { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .quiz { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .quiz-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(0.625rem, 1.6vw, 1rem);
+    row-gap: 0.875rem;
+    align-items: start;
+    padding: clamp(0.875rem, 2.3vw, 1.375rem);
+    background: var(--branco);
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio);
+    box-shadow: 4px 4px 0 var(--azul);
+  }
+  .quiz-card.acertou { box-shadow: 4px 4px 0 var(--verde); }
+  .quiz-card.errou { box-shadow: 4px 4px 0 var(--vermelho); }
+  .quiz-n { width: 2rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--amarelo); border: 2px solid var(--tinta); font: 400 1rem/1 var(--f-titulo); }
+  .quiz-frase { margin: 0; font-weight: 800; font-size: 1.05rem; line-height: 1.45; }
+  .quiz-botoes { grid-column: 2; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .quiz-botoes .botao { min-height: 44px; padding: 0.6em 1em; font-size: 0.85rem; }
   .quiz-botoes .botao:disabled { cursor: default; opacity: 0.55; }
   .quiz-botoes .botao[aria-pressed='true'] { opacity: 1; }
-  .quiz-resposta { font-size: 0.9rem; margin-top: 0.8rem; border-top: 2px dashed var(--linha); padding-top: 0.6rem; }
+  .quiz-resposta { grid-column: 2; font-size: 0.9rem; border-top: 2px dashed var(--linha); padding-top: 0.75rem; }
   .quiz-resposta p { margin-bottom: 0.3rem; }
 
   .indice { background: var(--tinta); color: #fff; padding: clamp(56px, 8vw, 96px) 0; }
   .indice h2 { color: #fff; }
   .indice-lista { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-  .indice-lista a { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; background: var(--cor); color: #fff; border-radius: 14px; padding: 0.9rem 1rem; font-weight: 800; border: 2px solid #fff; transition: transform 0.15s; }
+  .indice-lista a { display: flex; align-items: center; gap: 0.8rem; height: 100%; text-decoration: none; background: var(--cor); color: #fff; border-radius: 14px; padding: 0.9rem 1rem; font-weight: 800; border: 2px solid #fff; transition: transform 0.15s; }
   .indice-lista li:nth-child(8) a { color: var(--tinta); }
   .indice-lista li:nth-child(9) a { background: #fff; color: var(--tinta); }
   .indice-lista a:hover { transform: translateY(-3px) rotate(-1deg); }
   .indice-n { font-family: var(--f-titulo); font-size: 2rem; line-height: 1; }
 
   .scrolly { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin: 2rem 0; }
-  .scrolly-grafico { position: sticky; top: 80px; }
+  .scrolly-grafico { position: sticky; top: var(--topo-offset); }
   .scrolly-grafico :global(.grafico) { margin: 0; }
   .scrolly-passos { padding: 10vh 0 30vh; }
   .passo { background: var(--branco); border: 2.5px solid var(--tinta); border-radius: var(--raio); padding: 1.1rem 1.2rem; margin-bottom: 55vh; opacity: 0.45; transition: opacity 0.3s, box-shadow 0.3s; }
@@ -655,9 +674,9 @@ const capitulos = [
   .passo p { margin: 0; }
   @media (max-width: 820px) {
     .scrolly { grid-template-columns: 1fr; }
-    .scrolly-grafico { top: 64px; z-index: 2; }
+    .scrolly-grafico { z-index: 2; }
     .scrolly-passos { padding-top: 0; position: relative; z-index: 3; }
-    .passo { margin-bottom: 70vh; }
+    .passo { margin-bottom: clamp(8rem, 35svh, 17rem); }
   }
 
   .lab-intro { margin-top: 3rem; }
