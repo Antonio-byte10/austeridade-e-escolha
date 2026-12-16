@@ -60,10 +60,11 @@ import macroAnual from '../../public/data/macro_anual.json';
       <p>Fórmula anual:</p>
       <p class="formula">dívida<sub>t+1</sub> = dívida<sub>t</sub> × (1 + r) ÷ (1 + g) − s</p>
       <ul>
-        <li><strong>r</strong> — juro real implícito: juros nominais pagos em 12 meses ÷ dívida bruta, descontado o IPCA de 12 meses. É o juro que, aplicado à dívida bruta, reproduz os juros efetivamente pagos.</li>
+        <li><strong>r</strong> — juro real implícito: os juros nominais pagos em 12 meses, divididos pela dívida bruta, dão a taxa nominal usada pelo modelo. Para obter a taxa real, descontamos o IPCA acumulado em 12 meses até a mesma referência fiscal.</li>
         <li><strong>g</strong> — crescimento real do PIB acumulado em 4 trimestres (IBGE).</li>
         <li><strong>s</strong> — resultado primário (% do PIB; negativo = déficit).</li>
         <li><strong>Corte de gastos e multiplicador:</strong> o corte aumenta o resultado primário todo ano, mas reduz o crescimento do primeiro ano em (multiplicador × corte). Estudos do próprio FMI (Blanchard e Leigh, 2013) estimam multiplicadores acima de 1 em recessões.</li>
+        <li><strong>Quitação:</strong> quando o saldo primário quita a dívida projetada, a dívida bruta fica em zero. O modelo não acumula ativos.</li>
       </ul>
       <p>
         Limites: o modelo supõe juros e crescimento constantes, não tem câmbio, não tem efeitos de

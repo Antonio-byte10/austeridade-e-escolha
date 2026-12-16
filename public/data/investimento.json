@@ -1,9 +1,9 @@
 {
- "coletado_em": "2026-12-02",
+ "coletado_em": "2026-12-16",
  "fontes": [
   {
    "nome": "Banco Mundial — NE.GDI.TOTL.ZS: formação bruta de capital (% do PIB)",
-   "url": "https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=BR"
+   "url": "https://api.worldbank.org/v2/country/BRA/indicator/NE.GDI.TOTL.ZS?format=json&per_page=200&date=2000:2026"
   }
  ],
  "notas": "Investimento total da economia (público + privado), % do PIB.",

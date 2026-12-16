@@ -25,7 +25,7 @@ const PERIODOS = [
   { nome: 'Pandemia', x1: new Date('2020-03-01'), x2: new Date('2022-12-31'), cor: COR.turquesa },
 ];
 
-const d = (iso: string) => new Date(iso + 'T00:00:00');
+const d = (iso: string) => new Date(iso + 'T00:00:00Z');
 const pct = (casas = 0) => (v: number) => `${num(v, casas)}%`;
 const fmt = (casas = 1) => (v: number) => num(v, casas);
 const ano = (v: Date | number) => (v instanceof Date ? String(v.getFullYear()) : String(v));
@@ -353,7 +353,8 @@ const GRAFICOS: Record<string, Desenho> = {
       },
       marks: [
         Plot.linearRegressionY(paises, { x: 'gasto', y: 'idh', stroke: COR.tinta, strokeDasharray: '5,4', ci: 0 }),
-        Plot.dot(paises, { x: 'gasto', y: 'idh', fill: 'reg', r: 4.5, fillOpacity: 0.75, stroke: '#fff', strokeWidth: 0.8, tip: true, channels: { País: 'pais', Ano: 'ano_gasto' } }),
+        Plot.dot(paises, { x: 'gasto', y: 'idh', fill: 'reg', r: 4.5, fillOpacity: 0.75, stroke: '#fff', strokeWidth: 0.8, tip: true,
+          channels: { País: 'pais', 'Ano da despesa': 'ano_gasto', 'Ano do IDH': 'ano_idh' } }),
         Plot.dot(brasil, { x: 'gasto', y: 'idh', r: 9, fill: COR.amarelo, stroke: COR.verde, strokeWidth: 3 }),
         Plot.text(rotulos, { x: 'gasto', y: 'idh', text: 'nome', dy: -11, fontWeight: 800, fontSize: 11, stroke: '#fff', strokeWidth: 3, fill: COR.tinta }),
       ],
@@ -431,19 +432,37 @@ async function dispersao(w: number, campo: string, rotuloY: string, chave: strin
 
 // ------------------------------------------------------------------ ciclo de vida
 const larguras = new WeakMap<Element, number>();
+const renders = new WeakMap<Element, symbol>();
 
-export async function desenhar(el: HTMLElement, opcoes?: any) {
+export async function desenhar(el: HTMLElement) {
   const nome = el.dataset.grafico!;
   const f = GRAFICOS[nome];
   if (!f) return;
-  const w = Math.max(280, Math.floor(el.clientWidth));
+  const w = el.clientWidth;
+  if (w === 0) return;
+  const render = Symbol();
+  renders.set(el, render);
   larguras.set(el, w);
   try {
-    const svg = await f(w, opcoes ?? (el.dataset.foco ? { foco: el.dataset.foco } : undefined));
-    el.replaceChildren(svg);
+    const svg = await f(w, { foco: el.dataset.foco });
+    if (renders.get(el) === render) el.replaceChildren(svg);
   } catch (e) {
+    if (renders.get(el) !== render) return;
     console.error(nome, e);
-    el.innerHTML = '<p class="carregando">Não foi possível carregar este gráfico agora.</p>';
+    const aviso = document.createElement('p');
+    aviso.className = 'carregando';
+    aviso.setAttribute('role', 'status');
+    aviso.textContent = 'Não foi possível carregar este gráfico.';
+    const tentar = document.createElement('button');
+    tentar.type = 'button';
+    tentar.className = 'botao vazado';
+    tentar.textContent = 'Tentar novamente';
+    tentar.addEventListener('click', () => {
+      tentar.disabled = true;
+      aviso.textContent = 'Carregando o gráfico…';
+      desenhar(el);
+    });
+    el.replaceChildren(aviso, tentar);
   }
 }
 
@@ -463,14 +482,17 @@ export function iniciarGraficos() {
   els.forEach((el) => io.observe(el));
 
   let t: number | undefined;
+  const paraRedesenhar = new Set<HTMLElement>();
   const ro = new ResizeObserver((entradas) => {
+    for (const { target } of entradas) {
+      if (larguras.has(target)) paraRedesenhar.add(target as HTMLElement);
+    }
     clearTimeout(t);
     t = window.setTimeout(() => {
-      for (const e of entradas) {
-        const el = e.target as HTMLElement;
-        const antes = larguras.get(el);
-        if (antes && Math.abs(antes - el.clientWidth) > 24) desenhar(el);
+      for (const el of paraRedesenhar) {
+        if (larguras.get(el) !== el.clientWidth) desenhar(el);
       }
+      paraRedesenhar.clear();
     }, 200);
   });
   els.forEach((el) => ro.observe(el));
@@ -479,10 +501,12 @@ export function iniciarGraficos() {
   // (quem pula direto para um capítulo pelo índice não encontra gráfico vazio).
   const pendentes = () => els.filter((el) => !larguras.has(el));
   const proximo = () => {
-    const el = pendentes()[0];
+    const el = pendentes().find((grafico) => grafico.clientWidth > 0);
     if (!el) return;
     io.unobserve(el);
     desenhar(el).then(() => setTimeout(proximo, 60));
   };
-  window.addEventListener('load', () => setTimeout(proximo, 1500), { once: true });
+  const agendar = () => setTimeout(proximo, 1500);
+  if (document.readyState === 'complete') agendar();
+  else window.addEventListener('load', agendar, { once: true });
 }

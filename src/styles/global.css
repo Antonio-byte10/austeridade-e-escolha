@@ -313,7 +313,8 @@ strong { font-weight: 800; }
 
 /* aparecer ao rolar */
 .animar-rolagem .revela { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s cubic-bezier(.2,.7,.2,1); }
-.animar-rolagem .revela.visivel { opacity: 1; transform: none; }
+.animar-rolagem .revela.visivel,
+.animar-rolagem .revela:focus-within { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .animar-rolagem .revela { opacity: 1; transform: none; } }
 
 /* aviso / caixa de honestidade */

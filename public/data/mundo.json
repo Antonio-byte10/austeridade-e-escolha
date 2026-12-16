@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-02",
+ "coletado_em": "2026-12-16",
  "fontes": [
   {
    "nome": "Banco Mundial (WDI) GC.XPN.TOTL.GD.ZS — despesa do governo (% do PIB), via Our World in Data",
@@ -19,8 +19,8 @@
     "regiao": "Asia",
     "gasto": 3.8,
     "ano_gasto": 2023,
-    "idh": 0.94,
-    "ano_idh": 2023
+    "idh": 0.95,
+    "ano_idh": 2025
    },
    {
     "codigo": "ETH",
@@ -28,8 +28,8 @@
     "regiao": "Africa",
     "gasto": 6.1,
     "ano_gasto": 2023,
-    "idh": 0.497,
-    "ano_idh": 2023
+    "idh": 0.533,
+    "ano_idh": 2025
    },
    {
     "codigo": "LBN",
@@ -37,8 +37,8 @@
     "regiao": "Asia",
     "gasto": 6.3,
     "ano_gasto": 2021,
-    "idh": 0.752,
-    "ano_idh": 2023
+    "idh": 0.739,
+    "ano_idh": 2025
    },
    {
     "codigo": "SOM",
@@ -46,8 +46,8 @@
     "regiao": "Africa",
     "gasto": 6.3,
     "ano_gasto": 2023,
-    "idh": 0.404,
-    "ano_idh": 2023
+    "idh": 0.416,
+    "ano_idh": 2025
    },
    {
     "codigo": "BGD",
@@ -55,8 +55,8 @@
     "regiao": "Asia",
     "gasto": 8.3,
     "ano_gasto": 2021,
-    "idh": 0.685,
-    "ano_idh": 2023
+    "idh": 0.681,
+    "ano_idh": 2025
    },
    {
     "codigo": "SDN",
@@ -64,8 +64,8 @@
     "regiao": "Africa",
     "gasto": 9.7,
     "ano_gasto": 2016,
-    "idh": 0.511,
-    "ano_idh": 2023
+    "idh": 0.489,
+    "ano_idh": 2025
    },
    {
     "codigo": "LAO",
@@ -73,8 +73,8 @@
     "regiao": "Asia",
     "gasto": 10.3,
     "ano_gasto": 2022,
-    "idh": 0.617,
-    "ano_idh": 2023
+    "idh": 0.616,
+    "ano_idh": 2025
    },
    {
     "codigo": "GNQ",
@@ -82,8 +82,8 @@
     "regiao": "Africa",
     "gasto": 11.0,
     "ano_gasto": 2022,
-    "idh": 0.674,
-    "ano_idh": 2023
+    "idh": 0.668,
+    "ano_idh": 2025
    },
    {
     "codigo": "MDG",
@@ -91,8 +91,8 @@
     "regiao": "Africa",
     "gasto": 11.0,
     "ano_gasto": 2023,
-    "idh": 0.487,
-    "ano_idh": 2023
+    "idh": 0.48,
+    "ano_idh": 2025
    },
    {
     "codigo": "TJK",
@@ -100,8 +100,8 @@
     "regiao": "Asia",
     "gasto": 11.0,
     "ano_gasto": 2023,
-    "idh": 0.691,
-    "ano_idh": 2023
+    "idh": 0.735,
+    "ano_idh": 2025
    },
    {
     "codigo": "ZWE",
@@ -109,8 +109,8 @@
     "regiao": "Africa",
     "gasto": 11.0,
     "ano_gasto": 2018,
-    "idh": 0.598,
-    "ano_idh": 2023
+    "idh": 0.626,
+    "ano_idh": 2025
    },
    {
     "codigo": "CAF",
@@ -118,8 +118,8 @@
     "regiao": "Africa",
     "gasto": 11.7,
     "ano_gasto": 2021,
-    "idh": 0.414,
-    "ano_idh": 2023
+    "idh": 0.432,
+    "ano_idh": 2025
    },
    {
     "codigo": "MLI",
@@ -127,8 +127,8 @@
     "regiao": "Africa",
     "gasto": 12.2,
     "ano_gasto": 2020,
-    "idh": 0.419,
-    "ano_idh": 2023
+    "idh": 0.427,
+    "ano_idh": 2025
    },
    {
     "codigo": "BDI",
@@ -136,8 +136,8 @@
     "regiao": "Africa",
     "gasto": 12.3,
     "ano_gasto": 2021,
-    "idh": 0.439,
-    "ano_idh": 2023
+    "idh": 0.443,
+    "ano_idh": 2025
    },
    {
     "codigo": "CMR",
@@ -145,8 +145,8 @@
     "regiao": "Africa",
     "gasto": 12.4,
     "ano_gasto": 2021,
-    "idh": 0.588,
-    "ano_idh": 2023
+    "idh": 0.595,
+    "ano_idh": 2025
    },
    {
     "codigo": "COD",
@@ -154,8 +154,8 @@
     "regiao": "Africa",
     "gasto": 12.4,
     "ano_gasto": 2022,
-    "idh": 0.522,
-    "ano_idh": 2023
+    "idh": 0.534,
+    "ano_idh": 2025
    },
    {
     "codigo": "KHM",
@@ -163,8 +163,8 @@
     "regiao": "Asia",
     "gasto": 12.9,
     "ano_gasto": 2023,
-    "idh": 0.606,
-    "ano_idh": 2023
+    "idh": 0.629,
+    "ano_idh": 2025
    },
    {
     "codigo": "GTM",
@@ -172,8 +172,8 @@
     "regiao": "North America",
     "gasto": 13.5,
     "ano_gasto": 2023,
-    "idh": 0.662,
-    "ano_idh": 2023
+    "idh": 0.666,
+    "ano_idh": 2025
    },
    {
     "codigo": "IND",
@@ -181,8 +181,8 @@
     "regiao": "Asia",
     "gasto": 13.7,
     "ano_gasto": 2022,
-    "idh": 0.685,
-    "ano_idh": 2023
+    "idh": 0.7,
+    "ano_idh": 2025
    },
    {
     "codigo": "MMR",
@@ -190,8 +190,8 @@
     "regiao": "Asia",
     "gasto": 13.8,
     "ano_gasto": 2019,
-    "idh": 0.609,
-    "ano_idh": 2023
+    "idh": 0.614,
+    "ano_idh": 2025
    },
    {
     "codigo": "GAB",
@@ -199,8 +199,8 @@
     "regiao": "Africa",
     "gasto": 14.1,
     "ano_gasto": 2021,
-    "idh": 0.733,
-    "ano_idh": 2023
+    "idh": 0.746,
+    "ano_idh": 2025
    },
    {
     "codigo": "AGO",
@@ -208,8 +208,8 @@
     "regiao": "Africa",
     "gasto": 14.6,
     "ano_gasto": 2019,
-    "idh": 0.616,
-    "ano_idh": 2023
+    "idh": 0.624,
+    "ano_idh": 2025
    },
    {
     "codigo": "GNB",
@@ -217,8 +217,8 @@
     "regiao": "Africa",
     "gasto": 15.5,
     "ano_gasto": 2023,
-    "idh": 0.514,
-    "ano_idh": 2023
+    "idh": 0.526,
+    "ano_idh": 2025
    },
    {
     "codigo": "TGO",
@@ -226,8 +226,8 @@
     "regiao": "Africa",
     "gasto": 16.0,
     "ano_gasto": 2023,
-    "idh": 0.571,
-    "ano_idh": 2023
+    "idh": 0.582,
+    "ano_idh": 2025
    },
    {
     "codigo": "COG",
@@ -235,8 +235,8 @@
     "regiao": "Africa",
     "gasto": 16.1,
     "ano_gasto": 2021,
-    "idh": 0.649,
-    "ano_idh": 2023
+    "idh": 0.655,
+    "ano_idh": 2025
    },
    {
     "codigo": "CHE",
@@ -244,8 +244,8 @@
     "regiao": "Europe",
     "gasto": 16.1,
     "ano_gasto": 2023,
-    "idh": 0.97,
-    "ano_idh": 2023
+    "idh": 0.971,
+    "ano_idh": 2025
    },
    {
     "codigo": "NIC",
@@ -253,8 +253,8 @@
     "regiao": "North America",
     "gasto": 16.3,
     "ano_gasto": 2023,
-    "idh": 0.706,
-    "ano_idh": 2023
+    "idh": 0.691,
+    "ano_idh": 2025
    },
    {
     "codigo": "TZA",
@@ -262,8 +262,8 @@
     "regiao": "Africa",
     "gasto": 16.3,
     "ano_gasto": 2024,
-    "idh": 0.555,
-    "ano_idh": 2023
+    "idh": 0.57,
+    "ano_idh": 2025
    },
    {
     "codigo": "UGA",
@@ -271,8 +271,8 @@
     "regiao": "Africa",
     "gasto": 16.6,
     "ano_gasto": 2023,
-    "idh": 0.582,
-    "ano_idh": 2023
+    "idh": 0.585,
+    "ano_idh": 2025
    },
    {
     "codigo": "PHL",
@@ -280,8 +280,8 @@
     "regiao": "Asia",
     "gasto": 16.9,
     "ano_gasto": 2023,
-    "idh": 0.72,
-    "ano_idh": 2023
+    "idh": 0.723,
+    "ano_idh": 2025
    },
    {
     "codigo": "MYS",
@@ -290,7 +290,7 @@
     "gasto": 17.0,
     "ano_gasto": 2023,
     "idh": 0.819,
-    "ano_idh": 2023
+    "ano_idh": 2025
    },
    {
     "codigo": "PAN",
@@ -298,8 +298,8 @@
     "regiao": "North America",
     "gasto": 17.1,
     "ano_gasto": 2021,
-    "idh": 0.839,
-    "ano_idh": 2023
+    "idh": 0.842,
+    "ano_idh": 2025
    },
    {
     "codigo": "SGP",
@@ -307,8 +307,8 @@
     "regiao": "Asia",
     "gasto": 17.1,
     "ano_gasto": 2023,
-    "idh": 0.946,
-    "ano_idh": 2023
+    "idh": 0.949,
+    "ano_idh": 2025
    },
    {
     "codigo": "KAZ",
@@ -316,8 +316,8 @@
     "regiao": "Asia",
     "gasto": 17.4,
     "ano_gasto": 2023,
-    "idh": 0.837,
-    "ano_idh": 2023
+    "idh": 0.863,
+    "ano_idh": 2025
    },
    {
     "codigo": "LCA",
@@ -325,8 +325,8 @@
     "regiao": "North America",
     "gasto": 17.6,
     "ano_gasto": 2017,
-    "idh": 0.748,
-    "ano_idh": 2023
+    "idh": 0.753,
+    "ano_idh": 2025
    },
    {
     "codigo": "CIV",
@@ -334,8 +334,8 @@
     "regiao": "Africa",
     "gasto": 17.9,
     "ano_gasto": 2023,
-    "idh": 0.582,
-    "ano_idh": 2023
+    "idh": 0.59,
+    "ano_idh": 2025
    },
    {
     "codigo": "RWA",
@@ -343,8 +343,8 @@
     "regiao": "Africa",
     "gasto": 18.0,
     "ano_gasto": 2023,
-    "idh": 0.578,
-    "ano_idh": 2023
+    "idh": 0.593,
+    "ano_idh": 2025
    },
    {
     "codigo": "LKA",
@@ -352,8 +352,8 @@
     "regiao": "Asia",
     "gasto": 18.0,
     "ano_gasto": 2023,
-    "idh": 0.776,
-    "ano_idh": 2023
+    "idh": 0.779,
+    "ano_idh": 2025
    },
    {
     "codigo": "DOM",
@@ -361,8 +361,8 @@
     "regiao": "North America",
     "gasto": 18.1,
     "ano_gasto": 2023,
-    "idh": 0.776,
-    "ano_idh": 2023
+    "idh": 0.789,
+    "ano_idh": 2025
    },
    {
     "codigo": "PRY",
@@ -370,8 +370,8 @@
     "regiao": "South America",
     "gasto": 18.9,
     "ano_gasto": 2023,
-    "idh": 0.756,
-    "ano_idh": 2023
+    "idh": 0.767,
+    "ano_idh": 2025
    },
    {
     "codigo": "CAN",
@@ -379,8 +379,8 @@
     "regiao": "North America",
     "gasto": 19.1,
     "ano_gasto": 2023,
-    "idh": 0.939,
-    "ano_idh": 2023
+    "idh": 0.938,
+    "ano_idh": 2025
    },
    {
     "codigo": "IRL",
@@ -388,8 +388,8 @@
     "regiao": "Europe",
     "gasto": 19.2,
     "ano_gasto": 2022,
-    "idh": 0.949,
-    "ano_idh": 2023
+    "idh": 0.956,
+    "ano_idh": 2025
    },
    {
     "codigo": "NPL",
@@ -397,8 +397,8 @@
     "regiao": "Asia",
     "gasto": 19.4,
     "ano_gasto": 2021,
-    "idh": 0.622,
-    "ano_idh": 2023
+    "idh": 0.633,
+    "ano_idh": 2025
    },
    {
     "codigo": "BFA",
@@ -406,8 +406,8 @@
     "regiao": "Africa",
     "gasto": 19.6,
     "ano_gasto": 2023,
-    "idh": 0.459,
-    "ano_idh": 2023
+    "idh": 0.464,
+    "ano_idh": 2025
    },
    {
     "codigo": "JPN",
@@ -415,8 +415,8 @@
     "regiao": "Asia",
     "gasto": 20.1,
     "ano_gasto": 2022,
-    "idh": 0.925,
-    "ano_idh": 2023
+    "idh": 0.93,
+    "ano_idh": 2025
    },
    {
     "codigo": "MWI",
@@ -424,8 +424,8 @@
     "regiao": "Africa",
     "gasto": 20.2,
     "ano_gasto": 2022,
-    "idh": 0.517,
-    "ano_idh": 2023
+    "idh": 0.516,
+    "ano_idh": 2025
    },
    {
     "codigo": "BHS",
@@ -433,8 +433,8 @@
     "regiao": "North America",
     "gasto": 20.3,
     "ano_gasto": 2023,
-    "idh": 0.82,
-    "ano_idh": 2023
+    "idh": 0.848,
+    "ano_idh": 2025
    },
    {
     "codigo": "PNG",
@@ -442,8 +442,8 @@
     "regiao": "Oceania",
     "gasto": 20.3,
     "ano_gasto": 2023,
-    "idh": 0.576,
-    "ano_idh": 2023
+    "idh": 0.59,
+    "ano_idh": 2025
    },
    {
     "codigo": "THA",
@@ -451,8 +451,8 @@
     "regiao": "Asia",
     "gasto": 20.7,
     "ano_gasto": 2023,
-    "idh": 0.798,
-    "ano_idh": 2023
+    "idh": 0.796,
+    "ano_idh": 2025
    },
    {
     "codigo": "ARM",
@@ -461,7 +461,7 @@
     "gasto": 20.9,
     "ano_gasto": 2023,
     "idh": 0.811,
-    "ano_idh": 2023
+    "ano_idh": 2025
    },
    {
     "codigo": "ARG",
@@ -469,8 +469,8 @@
     "regiao": "South America",
     "gasto": 21.0,
     "ano_gasto": 2023,
-    "idh": 0.865,
-    "ano_idh": 2023
+    "idh": 0.861,
+    "ano_idh": 2025
    },
    {
     "codigo": "BLZ",
@@ -479,7 +479,7 @@
     "gasto": 22.3,
     "ano_gasto": 2017,
     "idh": 0.721,
-    "ano_idh": 2023
+    "ano_idh": 2025
    },
    {
     "codigo": "UZB",
@@ -487,8 +487,8 @@
     "regiao": "Asia",
     "gasto": 22.3,
     "ano_gasto": 2023,
-    "idh": 0.74,
-    "ano_idh": 2023
+    "idh": 0.766,
+    "ano_idh": 2025
    },
    {
     "codigo": "MEX",
@@ -496,8 +496,8 @@
     "regiao": "North America",
     "gasto": 22.5,
     "ano_gasto": 2023,
-    "idh": 0.789,
-    "ano_idh": 2023
+    "idh": 0.802,
+    "ano_idh": 2025
    },
    {
     "codigo": "GHA",
@@ -505,8 +505,8 @@
     "regiao": "Africa",
     "gasto": 22.7,
     "ano_gasto": 2022,
-    "idh": 0.628,
-    "ano_idh": 2023
+    "idh": 0.64,
+    "ano_idh": 2025
    },
    {
     "codigo": "PER",
@@ -514,8 +514,8 @@
     "regiao": "South America",
     "gasto": 22.8,
     "ano_gasto": 2021,
-    "idh": 0.794,
-    "ano_idh": 2023
+    "idh": 0.802,
+    "ano_idh": 2025
    },
    {
     "codigo": "AZE",
@@ -523,8 +523,8 @@
     "regiao": "Asia",
     "gasto": 23.0,
     "ano_gasto": 2022,
-    "idh": 0.789,
-    "ano_idh": 2023
+    "idh": 0.798,
+    "ano_idh": 2025
    },
    {
     "codigo": "FSM",
@@ -532,8 +532,8 @@
     "regiao": "Oceania",
     "gasto": 23.4,
     "ano_gasto": 2020,
-    "idh": 0.615,
-    "ano_idh": 2023
+    "idh": 0.619,
+    "ano_idh": 2025
    },
    {
     "codigo": "SEN",
@@ -541,8 +541,8 @@
     "regiao": "Africa",
     "gasto": 23.6,
     "ano_gasto": 2023,
-    "idh": 0.53,
-    "ano_idh": 2023
+    "idh": 0.543,
+    "ano_idh": 2025
    },
    {
     "codigo": "KGZ",
@@ -550,8 +550,8 @@
     "regiao": "Asia",
     "gasto": 23.7,
     "ano_gasto": 2023,
-    "idh": 0.72,
-    "ano_idh": 2023
+    "idh": 0.745,
+    "ano_idh": 2025
    },
    {
     "codigo": "BTN",
@@ -559,8 +559,8 @@
     "regiao": "Asia",
     "gasto": 24.1,
     "ano_gasto": 2020,
-    "idh": 0.698,
-    "ano_idh": 2023
+    "idh": 0.71,
+    "ano_idh": 2025
    },
    {
     "codigo": "SAU",
@@ -568,8 +568,8 @@
     "regiao": "Asia",
     "gasto": 24.2,
     "ano_gasto": 2023,
-    "idh": 0.9,
-    "ano_idh": 2023
+    "idh": 0.922,
+    "ano_idh": 2025
    },
    {
     "codigo": "HND",
@@ -577,8 +577,8 @@
     "regiao": "North America",
     "gasto": 24.4,
     "ano_gasto": 2020,
-    "idh": 0.645,
-    "ano_idh": 2023
+    "idh": 0.632,
+    "ano_idh": 2025
    },
    {
     "codigo": "USA",
@@ -586,8 +586,8 @@
     "regiao": "North America",
     "gasto": 24.4,
     "ano_gasto": 2023,
-    "idh": 0.938,
-    "ano_idh": 2023
+    "idh": 0.94,
+    "ano_idh": 2025
    },
    {
     "codigo": "CHL",
@@ -595,8 +595,8 @@
     "regiao": "South America",
     "gasto": 24.6,
     "ano_gasto": 2023,
-    "idh": 0.878,
-    "ano_idh": 2023
+    "idh": 0.897,
+    "ano_idh": 2025
    },
    {
     "codigo": "SWZ",
@@ -604,8 +604,8 @@
     "regiao": "Africa",
     "gasto": 24.6,
     "ano_gasto": 2021,
-    "idh": 0.695,
-    "ano_idh": 2023
+    "idh": 0.686,
+    "ano_idh": 2025
    },
    {
     "codigo": "VCT",
@@ -613,8 +613,8 @@
     "regiao": "North America",
     "gasto": 24.7,
     "ano_gasto": 2017,
-    "idh": 0.798,
-    "ano_idh": 2023
+    "idh": 0.807,
+    "ano_idh": 2025
    },
    {
     "codigo": "ZMB",
@@ -622,8 +622,8 @@
     "regiao": "Africa",
     "gasto": 25.1,
     "ano_gasto": 2021,
-    "idh": 0.595,
-    "ano_idh": 2023
+    "idh": 0.6,
+    "ano_idh": 2025
    },
    {
     "codigo": "GEO",
@@ -631,8 +631,8 @@
     "regiao": "Asia",
     "gasto": 25.2,
     "ano_gasto": 2023,
-    "idh": 0.844,
-    "ano_idh": 2023
+    "idh": 0.854,
+    "ano_idh": 2025
    },
    {
     "codigo": "ALB",
@@ -640,8 +640,8 @@
     "regiao": "Europe",
     "gasto": 25.4,
     "ano_gasto": 2023,
-    "idh": 0.81,
-    "ano_idh": 2023
+    "idh": 0.864,
+    "ano_idh": 2025
    },
    {
     "codigo": "JOR",
@@ -649,8 +649,8 @@
     "regiao": "Asia",
     "gasto": 25.9,
     "ano_gasto": 2023,
-    "idh": 0.754,
-    "ano_idh": 2023
+    "idh": 0.76,
+    "ano_idh": 2025
    },
    {
     "codigo": "MOZ",
@@ -658,8 +658,8 @@
     "regiao": "Africa",
     "gasto": 26.0,
     "ano_gasto": 2022,
-    "idh": 0.493,
-    "ano_idh": 2023
+    "idh": 0.503,
+    "ano_idh": 2025
    },
    {
     "codigo": "BHR",
@@ -667,8 +667,8 @@
     "regiao": "Asia",
     "gasto": 26.1,
     "ano_gasto": 2020,
-    "idh": 0.899,
-    "ano_idh": 2023
+    "idh": 0.911,
+    "ano_idh": 2025
    },
    {
     "codigo": "PSE",
@@ -676,8 +676,8 @@
     "regiao": "Asia",
     "gasto": 26.2,
     "ano_gasto": 2021,
-    "idh": 0.674,
-    "ano_idh": 2023
+    "idh": 0.688,
+    "ano_idh": 2025
    },
    {
     "codigo": "BWA",
@@ -685,8 +685,8 @@
     "regiao": "Africa",
     "gasto": 26.5,
     "ano_gasto": 2024,
-    "idh": 0.731,
-    "ano_idh": 2023
+    "idh": 0.733,
+    "ano_idh": 2025
    },
    {
     "codigo": "MAR",
@@ -694,8 +694,8 @@
     "regiao": "Africa",
     "gasto": 26.6,
     "ano_gasto": 2023,
-    "idh": 0.71,
-    "ano_idh": 2023
+    "idh": 0.722,
+    "ano_idh": 2025
    },
    {
     "codigo": "VUT",
@@ -703,8 +703,8 @@
     "regiao": "Oceania",
     "gasto": 26.6,
     "ano_gasto": 2023,
-    "idh": 0.621,
-    "ano_idh": 2023
+    "idh": 0.617,
+    "ano_idh": 2025
    },
    {
     "codigo": "KNA",
@@ -712,8 +712,8 @@
     "regiao": "North America",
     "gasto": 26.7,
     "ano_gasto": 2020,
-    "idh": 0.84,
-    "ano_idh": 2023
+    "idh": 0.844,
+    "ano_idh": 2025
    },
    {
     "codigo": "WSM",
@@ -721,8 +721,8 @@
     "regiao": "Oceania",
     "gasto": 26.7,
     "ano_gasto": 2023,
-    "idh": 0.708,
-    "ano_idh": 2023
+    "idh": 0.73,
+    "ano_idh": 2025
    },
    {
     "codigo": "JAM",
@@ -730,8 +730,8 @@
     "regiao": "North America",
     "gasto": 27.5,
     "ano_gasto": 2020,
-    "idh": 0.72,
-    "ano_idh": 2023
+    "idh": 0.73,
+    "ano_idh": 2025
    },
    {
     "codigo": "AUS",
@@ -739,8 +739,8 @@
     "regiao": "Oceania",
     "gasto": 27.6,
     "ano_gasto": 2022,
-    "idh": 0.958,
-    "ano_idh": 2023
+    "idh": 0.961,
+    "ano_idh": 2025
    },
    {
     "codigo": "IRQ",
@@ -748,8 +748,8 @@
     "regiao": "Asia",
     "gasto": 27.6,
     "ano_gasto": 2019,
-    "idh": 0.695,
-    "ano_idh": 2023
+    "idh": 0.696,
+    "ano_idh": 2025
    },
    {
     "codigo": "FJI",
@@ -757,8 +757,8 @@
     "regiao": "Oceania",
     "gasto": 27.8,
     "ano_gasto": 2023,
-    "idh": 0.731,
-    "ano_idh": 2023
+    "idh": 0.764,
+    "ano_idh": 2025
    },
    {
     "codigo": "KEN",
@@ -766,8 +766,8 @@
     "regiao": "Africa",
     "gasto": 27.8,
     "ano_gasto": 2023,
-    "idh": 0.628,
-    "ano_idh": 2023
+    "idh": 0.635,
+    "ano_idh": 2025
    },
    {
     "codigo": "SLV",
@@ -775,8 +775,8 @@
     "regiao": "North America",
     "gasto": 27.9,
     "ano_gasto": 2023,
-    "idh": 0.678,
-    "ano_idh": 2023
+    "idh": 0.681,
+    "ano_idh": 2025
    },
    {
     "codigo": "KOR",
@@ -784,8 +784,8 @@
     "regiao": "Asia",
     "gasto": 28.3,
     "ano_gasto": 2023,
-    "idh": 0.937,
-    "ano_idh": 2023
+    "idh": 0.948,
+    "ano_idh": 2025
    },
    {
     "codigo": "BLR",
@@ -793,8 +793,8 @@
     "regiao": "Europe",
     "gasto": 28.5,
     "ano_gasto": 2023,
-    "idh": 0.824,
-    "ano_idh": 2023
+    "idh": 0.836,
+    "ano_idh": 2025
    },
    {
     "codigo": "CRI",
@@ -802,8 +802,8 @@
     "regiao": "North America",
     "gasto": 28.6,
     "ano_gasto": 2023,
-    "idh": 0.833,
-    "ano_idh": 2023
+    "idh": 0.838,
+    "ano_idh": 2025
    },
    {
     "codigo": "BRB",
@@ -811,8 +811,8 @@
     "regiao": "North America",
     "gasto": 28.8,
     "ano_gasto": 2016,
-    "idh": 0.811,
-    "ano_idh": 2023
+    "idh": 0.794,
+    "ano_idh": 2025
    },
    {
     "codigo": "SLB",
@@ -820,8 +820,8 @@
     "regiao": "Oceania",
     "gasto": 28.9,
     "ano_gasto": 2022,
-    "idh": 0.584,
-    "ano_idh": 2023
+    "idh": 0.598,
+    "ano_idh": 2025
    },
    {
     "codigo": "MUS",
@@ -829,8 +829,8 @@
     "regiao": "Africa",
     "gasto": 29.1,
     "ano_gasto": 2023,
-    "idh": 0.806,
-    "ano_idh": 2023
+    "idh": 0.822,
+    "ano_idh": 2025
    },
    {
     "codigo": "MDV",
@@ -838,8 +838,8 @@
     "regiao": "Asia",
     "gasto": 29.5,
     "ano_gasto": 2021,
-    "idh": 0.766,
-    "ano_idh": 2023
+    "idh": 0.78,
+    "ano_idh": 2025
    },
    {
     "codigo": "RUS",
@@ -847,8 +847,8 @@
     "regiao": "Europe",
     "gasto": 30.0,
     "ano_gasto": 2023,
-    "idh": 0.832,
-    "ano_idh": 2023
+    "idh": 0.853,
+    "ano_idh": 2025
    },
    {
     "codigo": "EGY",
@@ -856,8 +856,8 @@
     "regiao": "Africa",
     "gasto": 30.2,
     "ano_gasto": 2015,
-    "idh": 0.754,
-    "ano_idh": 2023
+    "idh": 0.741,
+    "ano_idh": 2025
    },
    {
     "codigo": "ECU",
@@ -865,8 +865,8 @@
     "regiao": "South America",
     "gasto": 30.4,
     "ano_gasto": 2022,
-    "idh": 0.777,
-    "ano_idh": 2023
+    "idh": 0.784,
+    "ano_idh": 2025
    },
    {
     "codigo": "CPV",
@@ -874,8 +874,8 @@
     "regiao": "Africa",
     "gasto": 30.9,
     "ano_gasto": 2020,
-    "idh": 0.668,
-    "ano_idh": 2023
+    "idh": 0.703,
+    "ano_idh": 2025
    },
    {
     "codigo": "DEU",
@@ -883,8 +883,8 @@
     "regiao": "Europe",
     "gasto": 31.2,
     "ano_gasto": 2022,
-    "idh": 0.959,
-    "ano_idh": 2023
+    "idh": 0.963,
+    "ano_idh": 2025
    },
    {
     "codigo": "MNG",
@@ -892,8 +892,8 @@
     "regiao": "Asia",
     "gasto": 31.7,
     "ano_gasto": 2021,
-    "idh": 0.747,
-    "ano_idh": 2023
+    "idh": 0.771,
+    "ano_idh": 2025
    },
    {
     "codigo": "ISL",
@@ -901,8 +901,8 @@
     "regiao": "Europe",
     "gasto": 32.0,
     "ano_gasto": 2023,
-    "idh": 0.972,
-    "ano_idh": 2023
+    "idh": 0.975,
+    "ano_idh": 2025
    },
    {
     "codigo": "BRA",
@@ -910,8 +910,8 @@
     "regiao": "South America",
     "gasto": 32.4,
     "ano_gasto": 2023,
-    "idh": 0.786,
-    "ano_idh": 2023
+    "idh": 0.798,
+    "ano_idh": 2025
    },
    {
     "codigo": "SWE",
@@ -919,8 +919,8 @@
     "regiao": "Europe",
     "gasto": 32.5,
     "ano_gasto": 2022,
-    "idh": 0.959,
-    "ano_idh": 2023
+    "idh": 0.962,
+    "ano_idh": 2025
    },
    {
     "codigo": "TUR",
@@ -928,8 +928,8 @@
     "regiao": "Asia",
     "gasto": 33.0,
     "ano_gasto": 2023,
-    "idh": 0.853,
-    "ano_idh": 2023
+    "idh": 0.864,
+    "ano_idh": 2025
    },
    {
     "codigo": "COL",
@@ -937,8 +937,8 @@
     "regiao": "South America",
     "gasto": 33.3,
     "ano_gasto": 2023,
-    "idh": 0.788,
-    "ano_idh": 2023
+    "idh": 0.798,
+    "ano_idh": 2025
    },
    {
     "codigo": "DNK",
@@ -946,8 +946,8 @@
     "regiao": "Europe",
     "gasto": 33.3,
     "ano_gasto": 2023,
-    "idh": 0.962,
-    "ano_idh": 2023
+    "idh": 0.964,
+    "ano_idh": 2025
    },
    {
     "codigo": "TTO",
@@ -955,8 +955,8 @@
     "regiao": "North America",
     "gasto": 33.3,
     "ano_gasto": 2019,
-    "idh": 0.807,
-    "ano_idh": 2023
+    "idh": 0.816,
+    "ano_idh": 2025
    },
    {
     "codigo": "MKD",
@@ -964,8 +964,8 @@
     "regiao": "Europe",
     "gasto": 33.4,
     "ano_gasto": 2023,
-    "idh": 0.815,
-    "ano_idh": 2023
+    "idh": 0.826,
+    "ano_idh": 2025
    },
    {
     "codigo": "ZAF",
@@ -973,8 +973,8 @@
     "regiao": "Africa",
     "gasto": 33.4,
     "ano_gasto": 2022,
-    "idh": 0.741,
-    "ano_idh": 2023
+    "idh": 0.727,
+    "ano_idh": 2025
    },
    {
     "codigo": "MLT",
@@ -982,8 +982,8 @@
     "regiao": "Europe",
     "gasto": 33.7,
     "ano_gasto": 2023,
-    "idh": 0.924,
-    "ano_idh": 2023
+    "idh": 0.936,
+    "ano_idh": 2025
    },
    {
     "codigo": "LTU",
@@ -992,7 +992,7 @@
     "gasto": 33.9,
     "ano_gasto": 2023,
     "idh": 0.895,
-    "ano_idh": 2023
+    "ano_idh": 2025
    },
    {
     "codigo": "ESP",
@@ -1000,8 +1000,8 @@
     "regiao": "Europe",
     "gasto": 34.0,
     "ano_gasto": 2023,
-    "idh": 0.918,
-    "ano_idh": 2023
+    "idh": 0.926,
+    "ano_idh": 2025
    },
    {
     "codigo": "LVA",
@@ -1009,8 +1009,8 @@
     "regiao": "Europe",
     "gasto": 34.2,
     "ano_gasto": 2023,
-    "idh": 0.889,
-    "ano_idh": 2023
+    "idh": 0.887,
+    "ano_idh": 2025
    },
    {
     "codigo": "CZE",
@@ -1018,8 +1018,8 @@
     "regiao": "Europe",
     "gasto": 34.4,
     "ano_gasto": 2022,
-    "idh": 0.915,
-    "ano_idh": 2023
+    "idh": 0.91,
+    "ano_idh": 2025
    },
    {
     "codigo": "MDA",
@@ -1027,8 +1027,8 @@
     "regiao": "Europe",
     "gasto": 34.5,
     "ano_gasto": 2023,
-    "idh": 0.785,
-    "ano_idh": 2023
+    "idh": 0.81,
+    "ano_idh": 2025
    },
    {
     "codigo": "NOR",
@@ -1036,8 +1036,8 @@
     "regiao": "Europe",
     "gasto": 34.5,
     "ano_gasto": 2023,
-    "idh": 0.97,
-    "ano_idh": 2023
+    "idh": 0.973,
+    "ano_idh": 2025
    },
    {
     "codigo": "TON",
@@ -1045,8 +1045,8 @@
     "regiao": "Oceania",
     "gasto": 34.7,
     "ano_gasto": 2023,
-    "idh": 0.769,
-    "ano_idh": 2023
+    "idh": 0.775,
+    "ano_idh": 2025
    },
    {
     "codigo": "BIH",
@@ -1054,8 +1054,8 @@
     "regiao": "Europe",
     "gasto": 35.3,
     "ano_gasto": 2023,
-    "idh": 0.804,
-    "ano_idh": 2023
+    "idh": 0.822,
+    "ano_idh": 2025
    },
    {
     "codigo": "NZL",
@@ -1063,8 +1063,8 @@
     "regiao": "Oceania",
     "gasto": 35.5,
     "ano_gasto": 2022,
-    "idh": 0.938,
-    "ano_idh": 2023
+    "idh": 0.941,
+    "ano_idh": 2025
    },
    {
     "codigo": "SRB",
@@ -1072,8 +1072,8 @@
     "regiao": "Europe",
     "gasto": 35.5,
     "ano_gasto": 2022,
-    "idh": 0.833,
-    "ano_idh": 2023
+    "idh": 0.842,
+    "ano_idh": 2025
    },
    {
     "codigo": "BGR",
@@ -1081,8 +1081,8 @@
     "regiao": "Europe",
     "gasto": 35.8,
     "ano_gasto": 2023,
-    "idh": 0.845,
-    "ano_idh": 2023
+    "idh": 0.848,
+    "ano_idh": 2025
    },
    {
     "codigo": "NAM",
@@ -1090,8 +1090,8 @@
     "regiao": "Africa",
     "gasto": 36.2,
     "ano_gasto": 2023,
-    "idh": 0.665,
-    "ano_idh": 2023
+    "idh": 0.738,
+    "ano_idh": 2025
    },
    {
     "codigo": "URY",
@@ -1099,8 +1099,8 @@
     "regiao": "South America",
     "gasto": 36.5,
     "ano_gasto": 2023,
-    "idh": 0.862,
-    "ano_idh": 2023
+    "idh": 0.859,
+    "ano_idh": 2025
    },
    {
     "codigo": "PRT",
@@ -1108,8 +1108,8 @@
     "regiao": "Europe",
     "gasto": 37.2,
     "ano_gasto": 2023,
-    "idh": 0.89,
-    "ano_idh": 2023
+    "idh": 0.892,
+    "ano_idh": 2025
    },
    {
     "codigo": "ISR",
@@ -1117,8 +1117,8 @@
     "regiao": "Asia",
     "gasto": 37.3,
     "ano_gasto": 2023,
-    "idh": 0.919,
-    "ano_idh": 2023
+    "idh": 0.912,
+    "ano_idh": 2025
    },
    {
     "codigo": "ROU",
@@ -1126,8 +1126,8 @@
     "regiao": "Europe",
     "gasto": 37.3,
     "ano_gasto": 2022,
-    "idh": 0.845,
-    "ano_idh": 2023
+    "idh": 0.847,
+    "ano_idh": 2025
    },
    {
     "codigo": "EST",
@@ -1135,8 +1135,8 @@
     "regiao": "Europe",
     "gasto": 37.7,
     "ano_gasto": 2023,
-    "idh": 0.905,
-    "ano_idh": 2023
+    "idh": 0.904,
+    "ano_idh": 2025
    },
    {
     "codigo": "HRV",
@@ -1144,8 +1144,8 @@
     "regiao": "Europe",
     "gasto": 38.1,
     "ano_gasto": 2023,
-    "idh": 0.889,
-    "ano_idh": 2023
+    "idh": 0.893,
+    "ano_idh": 2025
    },
    {
     "codigo": "CYP",
@@ -1153,8 +1153,8 @@
     "regiao": "Europe",
     "gasto": 38.5,
     "ano_gasto": 2023,
-    "idh": 0.913,
-    "ano_idh": 2023
+    "idh": 0.935,
+    "ano_idh": 2025
    },
    {
     "codigo": "POL",
@@ -1162,8 +1162,8 @@
     "regiao": "Europe",
     "gasto": 39.1,
     "ano_gasto": 2023,
-    "idh": 0.906,
-    "ano_idh": 2023
+    "idh": 0.918,
+    "ano_idh": 2025
    },
    {
     "codigo": "AFG",
@@ -1171,8 +1171,8 @@
     "regiao": "Asia",
     "gasto": 39.2,
     "ano_gasto": 2017,
-    "idh": 0.496,
-    "ano_idh": 2023
+    "idh": 0.502,
+    "ano_idh": 2025
    },
    {
     "codigo": "BEL",
@@ -1180,8 +1180,8 @@
     "regiao": "Europe",
     "gasto": 39.7,
     "ano_gasto": 2022,
-    "idh": 0.951,
-    "ano_idh": 2023
+    "idh": 0.956,
+    "ano_idh": 2025
    },
    {
     "codigo": "SVK",
@@ -1189,8 +1189,8 @@
     "regiao": "Europe",
     "gasto": 39.8,
     "ano_gasto": 2022,
-    "idh": 0.88,
-    "ano_idh": 2023
+    "idh": 0.889,
+    "ano_idh": 2025
    },
    {
     "codigo": "NLD",
@@ -1198,8 +1198,8 @@
     "regiao": "Europe",
     "gasto": 40.0,
     "ano_gasto": 2023,
-    "idh": 0.955,
-    "ano_idh": 2023
+    "idh": 0.96,
+    "ano_idh": 2025
    },
    {
     "codigo": "LSO",
@@ -1207,8 +1207,8 @@
     "regiao": "Africa",
     "gasto": 40.2,
     "ano_gasto": 2022,
-    "idh": 0.55,
-    "ano_idh": 2023
+    "idh": 0.56,
+    "ano_idh": 2025
    },
    {
     "codigo": "SMR",
@@ -1216,8 +1216,8 @@
     "regiao": "Europe",
     "gasto": 40.5,
     "ano_gasto": 2023,
-    "idh": 0.915,
-    "ano_idh": 2023
+    "idh": 0.893,
+    "ano_idh": 2025
    },
    {
     "codigo": "GBR",
@@ -1225,8 +1225,8 @@
     "regiao": "Europe",
     "gasto": 41.2,
     "ano_gasto": 2023,
-    "idh": 0.946,
-    "ano_idh": 2023
+    "idh": 0.948,
+    "ano_idh": 2025
    },
    {
     "codigo": "LUX",
@@ -1234,8 +1234,8 @@
     "regiao": "Europe",
     "gasto": 42.2,
     "ano_gasto": 2023,
-    "idh": 0.922,
-    "ano_idh": 2023
+    "idh": 0.938,
+    "ano_idh": 2025
    },
    {
     "codigo": "HUN",
@@ -1243,8 +1243,8 @@
     "regiao": "Europe",
     "gasto": 42.4,
     "ano_gasto": 2022,
-    "idh": 0.87,
-    "ano_idh": 2023
+    "idh": 0.878,
+    "ano_idh": 2025
    },
    {
     "codigo": "SVN",
@@ -1252,8 +1252,8 @@
     "regiao": "Europe",
     "gasto": 42.9,
     "ano_gasto": 2023,
-    "idh": 0.931,
-    "ano_idh": 2023
+    "idh": 0.936,
+    "ano_idh": 2025
    },
    {
     "codigo": "FIN",
@@ -1261,8 +1261,8 @@
     "regiao": "Europe",
     "gasto": 44.9,
     "ano_gasto": 2023,
-    "idh": 0.948,
-    "ano_idh": 2023
+    "idh": 0.95,
+    "ano_idh": 2025
    },
    {
     "codigo": "AUT",
@@ -1270,8 +1270,8 @@
     "regiao": "Europe",
     "gasto": 46.0,
     "ano_gasto": 2023,
-    "idh": 0.93,
-    "ano_idh": 2023
+    "idh": 0.926,
+    "ano_idh": 2025
    },
    {
     "codigo": "FRA",
@@ -1279,8 +1279,8 @@
     "regiao": "Europe",
     "gasto": 47.3,
     "ano_gasto": 2023,
-    "idh": 0.92,
-    "ano_idh": 2023
+    "idh": 0.924,
+    "ano_idh": 2025
    },
    {
     "codigo": "GRC",
@@ -1288,8 +1288,8 @@
     "regiao": "Europe",
     "gasto": 47.3,
     "ano_gasto": 2023,
-    "idh": 0.908,
-    "ano_idh": 2023
+    "idh": 0.917,
+    "ano_idh": 2025
    },
    {
     "codigo": "ITA",
@@ -1297,8 +1297,8 @@
     "regiao": "Europe",
     "gasto": 47.3,
     "ano_gasto": 2023,
-    "idh": 0.915,
-    "ano_idh": 2023
+    "idh": 0.921,
+    "ano_idh": 2025
    },
    {
     "codigo": "TLS",
@@ -1306,8 +1306,8 @@
     "regiao": "Asia",
     "gasto": 52.5,
     "ano_gasto": 2022,
-    "idh": 0.634,
-    "ano_idh": 2023
+    "idh": 0.664,
+    "ano_idh": 2025
    },
    {
     "codigo": "PLW",
@@ -1315,8 +1315,8 @@
     "regiao": "Oceania",
     "gasto": 59.0,
     "ano_gasto": 2020,
-    "idh": 0.786,
-    "ano_idh": 2023
+    "idh": 0.818,
+    "ano_idh": 2025
    },
    {
     "codigo": "MHL",
@@ -1324,8 +1324,8 @@
     "regiao": "Oceania",
     "gasto": 59.4,
     "ano_gasto": 2020,
-    "idh": 0.733,
-    "ano_idh": 2023
+    "idh": 0.72,
+    "ano_idh": 2025
    },
    {
     "codigo": "UKR",
@@ -1333,8 +1333,8 @@
     "regiao": "Europe",
     "gasto": 65.6,
     "ano_gasto": 2023,
-    "idh": 0.779,
-    "ano_idh": 2023
+    "idh": 0.807,
+    "ano_idh": 2025
    },
    {
     "codigo": "KIR",
@@ -1342,8 +1342,8 @@
     "regiao": "Oceania",
     "gasto": 83.7,
     "ano_gasto": 2023,
-    "idh": 0.644,
-    "ano_idh": 2023
+    "idh": 0.672,
+    "ano_idh": 2025
    },
    {
     "codigo": "NRU",
@@ -1351,11 +1351,11 @@
     "regiao": "Oceania",
     "gasto": 103.6,
     "ano_gasto": 2020,
-    "idh": 0.703,
-    "ano_idh": 2023
+    "idh": 0.693,
+    "ano_idh": 2025
    }
   ],
-  "correlacao": 0.36,
+  "correlacao": 0.37,
   "n": 149
  }
 }

@@ -29,4 +29,10 @@ describe('modelo da dívida', () => {
   it('um ponto de r − g acrescenta ~0,8 ponto com dívida de 80%', () => {
     expect(efeitoDeUmPonto(80, 2)).toBeCloseTo(0.784, 3);
   });
+
+  it('mantém a dívida bruta em zero após quitá-la', () => {
+    const pontos = simular({ divida: 83.28, juroReal: -2, crescimento: 6, superavit: 4, corte: 4 });
+    expect(pontos[1].divida).toBeGreaterThan(0);
+    expect(pontos.slice(-2).map((p) => p.divida)).toEqual([0, 0]);
+  });
 });

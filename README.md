@@ -13,7 +13,7 @@ transformação social* (Furno e Rossi, 2023).
 
 ## O que tem no site
 
-- **Painel "Brasil, agora"** com dívida, juros, déficit primário e Selic — atualizado sozinho.
+- **Painel "Brasil, agora"** com dívida, juros, resultado primário, Selic e IPCA, atualizado após a revisão da coleta.
 - **Quiz** de verdade ou mito no começo, com o resultado no fim.
 - **Seis capítulos**, um por mito: *o que dizem → o que os dados mostram → número para lembrar → como responder em uma frase*.
 - **17 gráficos** com fontes e dados para baixar.

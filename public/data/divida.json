@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-02",
+ "coletado_em": "2026-12-16",
  "fontes": [
   {
    "nome": "Banco Central do Brasil — SGS 13762: Dívida bruta do governo geral (% PIB) — metodologia BCB",
@@ -594,7 +594,7 @@
   },
   {
    "data": "2016-08-01",
-   "bruta": 69.34,
+   "bruta": 69.33,
    "liquida": 42.81
   },
   {
@@ -1074,7 +1074,7 @@
   },
   {
    "data": "2024-08-01",
-   "bruta": 77.36,
+   "bruta": 77.35,
    "liquida": 61.08
   },
   {
@@ -1084,13 +1084,13 @@
   },
   {
    "data": "2024-10-01",
-   "bruta": 77.38,
+   "bruta": 77.39,
    "liquida": 61.12
   },
   {
    "data": "2024-11-01",
-   "bruta": 77.5,
-   "liquida": 60.99
+   "bruta": 77.51,
+   "liquida": 61.0
   },
   {
    "data": "2024-12-01",
@@ -1099,113 +1099,113 @@
   },
   {
    "data": "2025-01-01",
-   "bruta": 75.48,
-   "liquida": 60.96
+   "bruta": 75.43,
+   "liquida": 60.93
   },
   {
    "data": "2025-02-01",
-   "bruta": 75.78,
-   "liquida": 61.13
+   "bruta": 75.68,
+   "liquida": 61.05
   },
   {
    "data": "2025-03-01",
-   "bruta": 75.55,
-   "liquida": 61.3
+   "bruta": 75.4,
+   "liquida": 61.18
   },
   {
    "data": "2025-04-01",
-   "bruta": 75.62,
-   "liquida": 61.25
+   "bruta": 75.46,
+   "liquida": 61.12
   },
   {
    "data": "2025-05-01",
-   "bruta": 75.75,
-   "liquida": 61.71
+   "bruta": 75.57,
+   "liquida": 61.57
   },
   {
    "data": "2025-06-01",
-   "bruta": 76.3,
-   "liquida": 62.6
+   "bruta": 76.11,
+   "liquida": 62.44
   },
   {
    "data": "2025-07-01",
-   "bruta": 77.17,
-   "liquida": 63.41
+   "bruta": 76.94,
+   "liquida": 63.22
   },
   {
    "data": "2025-08-01",
-   "bruta": 77.31,
-   "liquida": 64.05
+   "bruta": 77.03,
+   "liquida": 63.81
   },
   {
    "data": "2025-09-01",
-   "bruta": 77.84,
-   "liquida": 64.57
+   "bruta": 77.49,
+   "liquida": 64.28
   },
   {
    "data": "2025-10-01",
-   "bruta": 78.29,
-   "liquida": 64.69
+   "bruta": 77.89,
+   "liquida": 64.35
   },
   {
    "data": "2025-11-01",
-   "bruta": 78.95,
-   "liquida": 65.18
+   "bruta": 78.5,
+   "liquida": 64.81
   },
   {
    "data": "2025-12-01",
-   "bruta": 78.64,
-   "liquida": 65.24
+   "bruta": 78.16,
+   "liquida": 64.84
   },
   {
    "data": "2026-01-01",
-   "bruta": 78.69,
-   "liquida": 64.94
+   "bruta": 78.2,
+   "liquida": 64.53
   },
   {
    "data": "2026-02-01",
-   "bruta": 79.12,
-   "liquida": 65.46
+   "bruta": 78.62,
+   "liquida": 65.04
   },
   {
    "data": "2026-03-01",
-   "bruta": 79.88,
-   "liquida": 66.67
+   "bruta": 79.36,
+   "liquida": 66.24
   },
   {
    "data": "2026-04-01",
-   "bruta": 80.1,
-   "liquida": 67.13
+   "bruta": 79.56,
+   "liquida": 66.68
   },
   {
    "data": "2026-05-01",
-   "bruta": 81.04,
-   "liquida": 67.89
+   "bruta": 80.49,
+   "liquida": 67.42
   },
   {
    "data": "2026-06-01",
-   "bruta": 81.95,
-   "liquida": 68.49
+   "bruta": 81.38,
+   "liquida": 68.01
   },
   {
    "data": "2026-07-01",
-   "bruta": 82.55,
-   "liquida": 69.11
+   "bruta": 81.97,
+   "liquida": 68.63
   },
   {
    "data": "2026-08-01",
-   "bruta": 82.93,
-   "liquida": 69.32
+   "bruta": 82.39,
+   "liquida": 68.87
   },
   {
    "data": "2026-09-01",
-   "bruta": 82.95,
-   "liquida": 70.0
+   "bruta": 82.46,
+   "liquida": 69.59
   },
   {
    "data": "2026-10-01",
-   "bruta": 83.7,
-   "liquida": 69.7
+   "bruta": 83.28,
+   "liquida": 69.34
   }
  ]
 }

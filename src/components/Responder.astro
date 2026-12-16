@@ -9,5 +9,6 @@ const { resposta, pergunta, exigir } = Astro.props;
   {exigir && <p class="pergunta"><strong>O que exigir:</strong> {exigir}</p>}
   <div class="acoes">
     <button class="botao vazado" type="button" data-copiar={resposta}>Copiar resposta</button>
+    <span role="status"></span>
   </div>
 </div>
