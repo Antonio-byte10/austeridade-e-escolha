@@ -1,5 +1,5 @@
 {
- "coletado_em": "2026-12-02",
+ "coletado_em": "2026-12-16",
  "fontes": [
   {
    "nome": "Banco Central do Brasil — SGS 5727: NFSP nominal, setor público consolidado, 12 meses (% PIB)",
@@ -948,9 +948,9 @@
   },
   {
    "data": "2015-10-01",
-   "deficit_nominal": 9.18,
+   "deficit_nominal": 9.19,
    "deficit_primario": 0.69,
-   "juros": 8.49
+   "juros": 8.5
   },
   {
    "data": "2015-11-01",
@@ -1597,8 +1597,8 @@
   {
    "data": "2024-10-01",
    "deficit_nominal": 9.36,
-   "deficit_primario": 1.91,
-   "juros": 7.45
+   "deficit_primario": 1.92,
+   "juros": 7.44
   },
   {
    "data": "2024-11-01",
@@ -1614,135 +1614,135 @@
   },
   {
    "data": "2025-01-01",
-   "deficit_nominal": 8.08,
-   "deficit_primario": 0.39,
+   "deficit_nominal": 8.07,
+   "deficit_primario": 0.38,
    "juros": 7.69
   },
   {
    "data": "2025-02-01",
-   "deficit_nominal": 7.87,
+   "deficit_nominal": 7.86,
    "deficit_primario": 0.13,
-   "juros": 7.74
+   "juros": 7.73
   },
   {
    "data": "2025-03-01",
-   "deficit_nominal": 7.88,
+   "deficit_nominal": 7.86,
    "deficit_primario": 0.11,
-   "juros": 7.77
+   "juros": 7.75
   },
   {
    "data": "2025-04-01",
-   "deficit_nominal": 7.7,
+   "deficit_nominal": 7.68,
    "deficit_primario": 0.05,
-   "juros": 7.65
+   "juros": 7.63
   },
   {
    "data": "2025-05-01",
-   "deficit_nominal": 7.54,
+   "deficit_nominal": 7.52,
    "deficit_primario": -0.2,
-   "juros": 7.74
+   "juros": 7.72
   },
   {
    "data": "2025-06-01",
-   "deficit_nominal": 7.27,
+   "deficit_nominal": 7.25,
    "deficit_primario": -0.15,
-   "juros": 7.42
+   "juros": 7.4
   },
   {
    "data": "2025-07-01",
-   "deficit_nominal": 7.82,
+   "deficit_nominal": 7.8,
    "deficit_primario": 0.22,
-   "juros": 7.6
+   "juros": 7.58
   },
   {
    "data": "2025-08-01",
-   "deficit_nominal": 7.79,
+   "deficit_nominal": 7.76,
    "deficit_primario": 0.19,
-   "juros": 7.6
+   "juros": 7.57
   },
   {
    "data": "2025-09-01",
-   "deficit_nominal": 8.13,
-   "deficit_primario": 0.27,
-   "juros": 7.86
+   "deficit_nominal": 8.09,
+   "deficit_primario": 0.26,
+   "juros": 7.83
   },
   {
    "data": "2025-10-01",
-   "deficit_nominal": 8.14,
+   "deficit_nominal": 8.1,
    "deficit_primario": 0.3,
-   "juros": 7.84
+   "juros": 7.8
   },
   {
    "data": "2025-11-01",
-   "deficit_nominal": 8.12,
+   "deficit_nominal": 8.07,
    "deficit_primario": 0.36,
-   "juros": 7.76
+   "juros": 7.71
   },
   {
    "data": "2025-12-01",
-   "deficit_nominal": 8.34,
+   "deficit_nominal": 8.29,
    "deficit_primario": 0.43,
-   "juros": 7.91
+   "juros": 7.86
   },
   {
    "data": "2026-01-01",
-   "deficit_nominal": 8.48,
+   "deficit_nominal": 8.43,
    "deficit_primario": 0.43,
-   "juros": 8.05
+   "juros": 8.0
   },
   {
    "data": "2026-02-01",
-   "deficit_nominal": 8.47,
+   "deficit_nominal": 8.42,
    "deficit_primario": 0.41,
-   "juros": 8.06
+   "juros": 8.01
   },
   {
    "data": "2026-03-01",
-   "deficit_nominal": 9.39,
-   "deficit_primario": 1.06,
-   "juros": 8.33
+   "deficit_nominal": 9.33,
+   "deficit_primario": 1.05,
+   "juros": 8.28
   },
   {
    "data": "2026-04-01",
-   "deficit_nominal": 9.37,
-   "deficit_primario": 0.97,
-   "juros": 8.4
+   "deficit_nominal": 9.31,
+   "deficit_primario": 0.96,
+   "juros": 8.35
   },
   {
    "data": "2026-05-01",
-   "deficit_nominal": 9.61,
-   "deficit_primario": 1.14,
-   "juros": 8.47
+   "deficit_nominal": 9.55,
+   "deficit_primario": 1.13,
+   "juros": 8.42
   },
   {
    "data": "2026-06-01",
-   "deficit_nominal": 9.99,
-   "deficit_primario": 1.19,
-   "juros": 8.8
+   "deficit_nominal": 9.92,
+   "deficit_primario": 1.18,
+   "juros": 8.74
   },
   {
    "data": "2026-07-01",
-   "deficit_nominal": 9.35,
+   "deficit_nominal": 9.28,
    "deficit_primario": 0.67,
-   "juros": 8.68
+   "juros": 8.61
   },
   {
    "data": "2026-08-01",
-   "deficit_nominal": 9.48,
-   "deficit_primario": 0.62,
-   "juros": 8.86
+   "deficit_nominal": 9.42,
+   "deficit_primario": 0.61,
+   "juros": 8.81
   },
   {
    "data": "2026-09-01",
-   "deficit_nominal": 9.52,
+   "deficit_nominal": 9.46,
    "deficit_primario": 0.52,
-   "juros": 9.0
+   "juros": 8.94
   },
   {
    "data": "2026-10-01",
-   "deficit_nominal": 9.43,
+   "deficit_nominal": 9.38,
    "deficit_primario": 0.4,
-   "juros": 9.03
+   "juros": 8.98
   }
  ]
 }

@@ -11,14 +11,14 @@ const { grafico, titulo, sub, fonte, legenda, altura = 320 } = Astro.props;
 const temMetodo = Astro.slots.has('default');
 ---
 <figure class="grafico revela">
-  <h3>{titulo}</h3>
+  <h3 id={`titulo-${grafico}`}>{titulo}</h3>
   {sub && <p class="sub">{sub}</p>}
   {legenda && (
     <div class="legenda-cores">
       {legenda.map((l) => <span><i style={`background:${l.cor}`}></i>{l.nome}</span>)}
     </div>
   )}
-  <div class="area" data-grafico={grafico} style={`min-height:${altura}px`} role="img" aria-label={titulo}>
+  <div class="area" data-grafico={grafico} style={`min-height:${altura}px`} role="group" aria-labelledby={`titulo-${grafico}`}>
     <p class="carregando">desenhando o gráfico…</p>
   </div>
   <figcaption class="rodape">

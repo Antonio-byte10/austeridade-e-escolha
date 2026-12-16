@@ -31,7 +31,8 @@ export function simular(p: Parametros): Ponto[] {
   for (let t = 1; t <= anos; t++) {
     const g = (p.crescimento - (t === 1 ? mult * corte : 0)) / 100;
     const s = p.superavit + corte;
-    d = (d * (1 + r)) / (1 + g) - s;
+    // Uma projeção de dívida bruta termina em zero quando o saldo quita a dívida.
+    d = Math.max(0, (d * (1 + r)) / (1 + g) - s);
     out.push({ ano: t, divida: d });
   }
   return out;

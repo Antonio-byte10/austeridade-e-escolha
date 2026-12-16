@@ -19,8 +19,10 @@ from __future__ import annotations
 import csv
 import io
 import json
+import shutil
 import statistics
 import sys
+import tempfile
 import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -110,10 +112,10 @@ def sgs(codigo: int, inicio: str = "01/01/2000") -> list[tuple[date, float]]:
     return sorted(out)
 
 
-def fonte_sgs(codigo: int, nome: str) -> dict:
+def fonte_sgs(codigo: int, nome: str, url: str | None = None) -> dict:
     return {
         "nome": f"Banco Central do Brasil — SGS {codigo}: {nome}",
-        "url": f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json",
+        "url": url or f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json",
     }
 
 
@@ -270,9 +272,10 @@ def conj_inflacao():
     d, v = acumular_12m(ipca)
     _, vl = acumular_12m([(data, valor) for data, valor in livres if data <= d], fim=d)
     _, va = acumular_12m([(data, valor) for data, valor in adm if data <= d], fim=d)
-    dados.append(
-        {"ano": f"12m até {d:%m/%Y}", "ipca": r2(v), "livres": r2(vl), "administrados": r2(va)}
-    )
+    if d.month != 12:
+        dados.append(
+            {"ano": f"12m até {d:%m/%Y}", "ipca": r2(v), "livres": r2(vl), "administrados": r2(va)}
+        )
     salvar(
         "inflacao",
         dados,
@@ -389,12 +392,15 @@ def conj_desemprego():
     return dados[-1]
 
 
-def banco_mundial(indicador: str, pais: str = "BRA", inicio: int = 1995) -> dict[int, float]:
-    url = (
+def url_banco_mundial(indicador: str, pais: str, inicio: int) -> str:
+    return (
         f"https://api.worldbank.org/v2/country/{pais}/indicator/{indicador}"
         f"?format=json&per_page=200&date={inicio}:{date.today().year}"
     )
-    js = baixar_json(url)
+
+
+def banco_mundial(indicador: str, pais: str = "BRA", inicio: int = 1995) -> dict[int, float]:
+    js = baixar_json(url_banco_mundial(indicador, pais, inicio))
     return {int(l["date"]): l["value"] for l in js[1] or [] if l["value"] is not None}
 
 
@@ -407,7 +413,7 @@ def conj_investimento():
         [
             {
                 "nome": "Banco Mundial — NE.GDI.TOTL.ZS: formação bruta de capital (% do PIB)",
-                "url": "https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=BR",
+                "url": url_banco_mundial("NE.GDI.TOTL.ZS", "BRA", 2000),
             }
         ],
         "Investimento total da economia (público + privado), % do PIB.",
@@ -439,7 +445,7 @@ def conj_balancos():
             fonte_sgs(5727, "NFSP nominal, 12 meses (% PIB) — dezembro de cada ano"),
             {
                 "nome": "Banco Mundial — BN.CAB.XOKA.GD.ZS: saldo em transações correntes (% do PIB)",
-                "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=BR",
+                "url": url_banco_mundial("BN.CAB.XOKA.GD.ZS", "BRA", 2002),
             },
         ],
         "Balanços setoriais (% do PIB). Governo = −déficit nominal; resto do mundo = "
@@ -594,13 +600,16 @@ def conj_simulador(resumo_nfsp, dbgg, ultimo_pib, dlsp):
     ult = resumo_nfsp["ultimo"]
     referencia = date.fromisoformat(ult["data"])
     d_bruta = dict(dbgg)[referencia]
-    ipca12 = sgs(13522, "01/01/2025")[-1]
+    inicio_ipca = date(referencia.year - 1, referencia.month, 1)
+    serie_ipca = dict(sgs(13522, f"{inicio_ipca:%d/%m/%Y}"))
+    data_ipca = max(serie_ipca)
+    ipca_fiscal = serie_ipca[referencia]
     inicio_selic = date.today() - timedelta(days=30)
     selic = sgs(432, f"{inicio_selic:%d/%m/%Y}")[-1]
     # juro nominal implícito: o juro que, aplicado à dívida bruta, reproduz os
     # juros efetivamente pagos em 12 meses (consistente com o modelo do simulador)
     juro_implicito = ult["juros"] / d_bruta * 100
-    juro_real = ((1 + juro_implicito / 100) / (1 + ipca12[1] / 100) - 1) * 100
+    juro_real = ((1 + juro_implicito / 100) / (1 + ipca_fiscal / 100) - 1) * 100
     hoje = {
         "data_referencia": ult["data"],
         "divida_bruta": d_bruta,
@@ -608,7 +617,9 @@ def conj_simulador(resumo_nfsp, dbgg, ultimo_pib, dlsp):
         "juros_pib": ult["juros"],
         "deficit_primario": ult["deficit_primario"],
         "selic": selic[1],
-        "ipca_12m": ipca12[1],
+        "ipca_12m": serie_ipca[data_ipca],
+        "data_ipca": data_ipca.isoformat(),
+        "ipca_12m_referencia_fiscal": ipca_fiscal,
         "juro_nominal_implicito": r2(juro_implicito, 1),
         "juro_real_implicito": r2(juro_real, 1),
         "crescimento_pib": ultimo_pib["pib"],
@@ -622,18 +633,21 @@ def conj_simulador(resumo_nfsp, dbgg, ultimo_pib, dlsp):
             fonte_sgs(4513, "Dívida líquida do setor público (% PIB)"),
             fonte_sgs(5727, "NFSP nominal 12 meses (% PIB)"),
             fonte_sgs(5793, "NFSP primário 12 meses (% PIB)"),
-            fonte_sgs(432, "Meta Selic (% a.a.)"),
-            fonte_sgs(13522, "IPCA acumulado em 12 meses (%)"),
+            fonte_sgs(432, "Meta Selic (% a.a.)",
+                      "https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom"),
+            fonte_sgs(13522, "IPCA acumulado em 12 meses (%)",
+                      "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/12?formato=json"),
             {"nome": "IBGE — Contas Nacionais Trimestrais (tabela 5932)", "url": "https://sidra.ibge.gov.br/tabela/5932"},
         ],
         "Retrato mais recente. Juro implícito = juros nominais em 12 meses ÷ dívida bruta; "
-        "juro real = juro implícito descontado do IPCA em 12 meses. Aproximação didática.",
+        "juro real = juro implícito descontado do IPCA em 12 meses até o mesmo mês "
+        "dos dados fiscais. O painel também mostra o IPCA mais recente. Aproximação didática.",
     )
     return hoje
 
 
 # ---------------------------------------------------------------- principal
-def main() -> int:
+def coletar() -> int:
     falhas: list[str] = []
 
     def rodar(nome, f, *a):
@@ -666,6 +680,31 @@ def main() -> int:
     if falhas:
         print(f"\nAtualização incompleta. Falharam: {', '.join(falhas)}", file=sys.stderr)
         return 1
+    return 0
+
+
+def main() -> int:
+    global SAIDA
+    destino = SAIDA
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".coleta-", dir=destino.parent) as pasta:
+        temporaria = Path(pasta)
+        if destino.exists():
+            shutil.copytree(destino, temporaria, dirs_exist_ok=True)
+        SAIDA = temporaria
+        try:
+            resultado = coletar()
+        finally:
+            SAIDA = destino
+        if resultado != 0:
+            return resultado
+
+        destino.mkdir(exist_ok=True)
+        for arquivo in sorted(temporaria.iterdir()):
+            alvo = destino / arquivo.name
+            if arquivo.is_file() and (not alvo.exists() or arquivo.read_bytes() != alvo.read_bytes()):
+                arquivo.replace(alvo)
+
     print("\nTudo atualizado.")
     return 0
 

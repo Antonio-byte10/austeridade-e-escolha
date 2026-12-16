@@ -8,11 +8,18 @@ import Grafico from '../components/Grafico.astro';
 import Simulador from '../components/Simulador.astro';
 import { dataBR, num } from '../lib/dados';
 import dadosHoje from '../../public/data/hoje.json';
+import dadosDivida from '../../public/data/divida.json';
+import dadosBalancos from '../../public/data/balancos.json';
 import macroAnual from '../../public/data/macro_anual.json';
 import dadosMundo from '../../public/data/mundo.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const hoje = dadosHoje.dados;
+const referenciaIpca = 'data_ipca' in hoje ? dataBR(String(hoje.data_ipca)) : '';
+const deficit2020 = num(Math.abs(dadosBalancos.dados.find((linha) => linha.ano === 2020)!.governo));
+const divida2014 = dadosDivida.dados.find((linha) => linha.data === '2014-12-01')!.bruta;
+const divida2019 = dadosDivida.dados.find((linha) => linha.data === '2019-12-01')!.bruta;
+const variacaoDivida = num(divida2019 - divida2014);
 const { correlacoes } = macroAnual.dados;
 const mundo = dadosMundo.dados;
 const valorPrimario = num(Math.abs(hoje.deficit_primario), 2);
@@ -22,7 +29,7 @@ const rotuloPrimario = hoje.deficit_primario > 0 ? 'déficit primário'
 const quiz = [
   { id: 'q1', frase: 'O governo é como uma família: não pode gastar mais do que arrecada.', certo: 'mito', cap: '#mito-1', explica: 'Um governo que emite a própria moeda não “fica sem dinheiro”. O limite real são os recursos da economia (gente, máquinas, energia) e a inflação.' },
   { id: 'q2', frase: 'Gasto público é o que causa inflação no Brasil.', certo: 'mito', cap: '#mito-2', explica: 'Os picos de inflação vieram de preços administrados (energia, combustível) e do dólar. Em 2015 o gasto caiu e a inflação subiu.' },
-  { id: 'q3', frase: 'Entre 2015 e 2019 o Brasil cortou gastos e, com isso, a dívida caiu.', certo: 'mito', cap: '#mito-5', explica: 'A dívida bruta subiu de 56,3% para 74,4% do PIB. Veio a recessão mais longa da história.' },
+  { id: 'q3', frase: 'Entre 2015 e 2019 o Brasil cortou gastos e, com isso, a dívida caiu.', certo: 'mito', cap: '#mito-5', explica: `A dívida bruta subiu de ${num(divida2014)}% do PIB em dezembro de 2014 para ${num(divida2019)}% em dezembro de 2019.` },
   { id: 'q4', frase: 'Os juros entram na conta que explica a variação da dívida pública.', certo: 'verdade', cap: '#mito-6', explica: `Nos 12 meses até ${dataBR(hoje.data_referencia)}, os juros foram de ${num(hoje.juros_pib, 2)}% do PIB e o ${rotuloPrimario} foi de ${valorPrimario}%.` },
 ];
 
@@ -65,7 +72,7 @@ const capitulos = [
           <div style="--c:var(--azul)"><strong>{num(hoje.divida_bruta, 2)}%</strong><span>dívida bruta do governo (% do PIB)</span></div>
           <div style="--c:var(--vermelho)"><strong>{num(hoje.juros_pib, 2)}%</strong><span>do PIB pagos em <b>juros</b> em 12 meses</span></div>
           <div style="--c:var(--verde)"><strong>{valorPrimario}%</strong><span>do PIB de {rotuloPrimario} (saldo antes dos juros)</span></div>
-          <div style="--c:var(--roxo)"><strong>{num(hoje.selic, 2)}%</strong><span>Selic, com inflação de {num(hoje.ipca_12m, 2)}% em 12 meses</span></div>
+          <div style="--c:var(--roxo)"><strong>{num(hoje.selic, 2)}%</strong><span>Meta Selic · IPCA de {num(hoje.ipca_12m, 2)}% em 12 meses{referenciaIpca && ` até ${referenciaIpca}`}</span></div>
         </div>
       </div>
     </div>
@@ -86,7 +93,7 @@ const capitulos = [
             <button class="botao vazado" type="button" data-resp="verdade">Verdade</button>
             <button class="botao vazado" type="button" data-resp="mito">Mito</button>
           </div>
-          <div class="quiz-resposta" hidden>
+          <div class="quiz-resposta" tabindex="-1" hidden>
             <p><strong data-veredito></strong> {q.explica}</p>
             <a href={q.cap}>Ver os dados →</a>
           </div>
@@ -136,8 +143,8 @@ const capitulos = [
       <p>Governo = −(déficit nominal do setor público consolidado em dezembro, 12 meses). Resto do mundo = −(saldo em transações correntes). Setor privado = −(governo + resto do mundo). É uma identidade: não depende de teoria nenhuma.</p>
     </Grafico>
 
-    <Numero valor="13,3" sufixo="%">
-      Em 2020, o governo teve o maior déficit em décadas (<strong>13,3% do PIB</strong>). No mesmo
+    <Numero valor={deficit2020} sufixo="%">
+      Em 2020, o governo teve o maior déficit em décadas (<strong>{deficit2020}% do PIB</strong>). No mesmo
       ano, o setor privado teve o <strong>maior superávit</strong> da série. E o governo pagou todas
       as contas — com a Selic a 2%.
     </Numero>
@@ -305,7 +312,7 @@ const capitulos = [
           <p><strong>Primeiro, a premissa:</strong> “o gasto explodiu”. Não foi bem assim. Entre 2011 e 2014 a despesa até cresceu, mas o que mudou foi a <span class="marca">receita, que desabou</span> junto com a economia e com as desonerações.</p>
         </div>
         <div class="passo" data-foco="austeridade">
-          <p><strong>2015-2019: cortes e teto.</strong> A dívida, que deveria cair, fez o oposto: subiu de <strong>56,3%</strong> para <strong>74,4%</strong> do PIB. Dezoito pontos em cinco anos de ajuste.</p>
+          <p><strong>2015-2019: cortes e teto.</strong> A dívida subiu de <strong>{num(divida2014)}%</strong> do PIB em dezembro de 2014 para <strong>{num(divida2019)}%</strong> em dezembro de 2019.</p>
         </div>
         <div class="passo" data-foco="austeridade">
           <p><strong>Por quê?</strong> Porque cortar gasto derrubou o PIB — o denominador da conta. Foram <strong>33 meses de recessão</strong>, a mais longa da história, com queda de 8,2% do PIB. O PIB só voltou ao nível de 2014 em 2022.</p>
@@ -362,12 +369,12 @@ const capitulos = [
       />
     </div>
 
-    <Numero valor="+18" sufixo=" pontos">
+    <Numero valor={`+${variacaoDivida}`} sufixo=" pontos">
       foi quanto a dívida bruta <strong>subiu</strong> entre 2014 e 2019, os anos de cortes e de
       teto. A austeridade não resolveu o problema que ela dizia resolver.
     </Numero>
     <Responder
-      resposta="A austeridade prometeu confiança e crescimento. Entregou a recessão mais longa da história, desemprego recorde e uma dívida 18 pontos maior."
+      resposta={`A austeridade prometeu confiança e crescimento. Entre dezembro de 2014 e dezembro de 2019, a dívida bruta subiu ${variacaoDivida} pontos do PIB.`}
       pergunta="Por que o teto limitou os gastos sociais e não limitou o gasto com juros?"
       exigir="Que nenhuma regra fiscal congele por décadas o gasto com saúde, educação e investimento."
     />
@@ -439,7 +446,7 @@ const capitulos = [
     <Grafico
       grafico="mundo"
       titulo="Tamanho do gasto do governo × desenvolvimento humano"
-      sub="Cada ponto é um país (último ano disponível). O Brasil é o ponto amarelo e verde. Passe o mouse ou toque para ver o nome."
+      sub="Cada ponto é um país. Passe o mouse ou toque para ver o nome e os anos da despesa e do IDH. O Brasil é o ponto amarelo e verde."
       fonte="Banco Mundial (WDI, despesa do governo, % do PIB) e PNUD (IDH), via Our World in Data."
       altura={420}
     >
@@ -482,7 +489,7 @@ const capitulos = [
       </article>
       <article class="saida revela" style="--c:var(--azul)">
         <h3>3. Ajustar pela receita, de forma justa</h3>
-        <p>A Receita Federal estimou os gastos tributários de 2026 em 4,43% do PIB no projeto de orçamento. A reforma do Imposto de Renda aprovada em 2025 zerou o IR mensal sobre rendimentos tributáveis de até R$ 5 mil e introduziu tributação mínima para altas rendas, com efeitos a partir de 2026. <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/renuncia/gastos-tributarios-ploa/dgt-previsao-ploa-2026-base-conceitual.pdf#page=9">Estimativa da Receita Federal</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm">Lei nº 15.270/2025</a>.</p>
+        <p>A Receita Federal estimou os gastos tributários de 2026 em 4,43% do PIB no projeto de orçamento. A reforma do Imposto de Renda aprovada em 2025 zerou o IR mensal sobre rendimentos tributáveis de até R$ 5 mil e introduziu tributação mínima para altas rendas, com efeitos a partir de 2026. <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/renuncia/gastos-tributarios-ploa/dgt-previsao-ploa-2026-base-conceitual.pdf#page=9">Estimativa da Receita Federal</a> · <a href="https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html">Lei nº 15.270/2025</a>.</p>
       </article>
       <article class="saida revela" style="--c:var(--roxo)">
         <h3>4. Democracia no orçamento</h3>
@@ -538,6 +545,7 @@ const capitulos = [
         <a class="botao vazado" href={`${base}/metodologia/`}>Como calculamos</a>
         <button class="botao vazado" type="button" data-compartilhar>Compartilhar</button>
       </div>
+      <p role="status" data-status-compartilhar></p>
       <p class="referencias revela">
         <strong>Leituras de base:</strong> Wray, Pimentel, Furno e Ojeda, <em>Austeridade é uma escolha, não uma necessidade</em> (Nota nº 26, Transforma/Unicamp e Levy Institute, 2026);
         Furno e Rossi, <em>Economia para a transformação social</em> (Fundação Perseu Abramo, 2023);
@@ -552,12 +560,14 @@ const capitulos = [
 
 <script>
   import scrollama from 'scrollama';
-  import { desenhar } from '../lib/graficos';
+  import { desenhar, iniciarGraficos } from '../lib/graficos';
+  iniciarGraficos();
 
   // ---------- quiz ----------
   const respostas = new Map<string, boolean>();
   const placar = document.querySelector<HTMLElement>('[data-placar]')!;
-  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((card) => {
+  const cartoes = document.querySelectorAll<HTMLElement>('[data-quiz]');
+  cartoes.forEach((card) => {
     card.querySelectorAll<HTMLButtonElement>('[data-resp]').forEach((b) =>
       b.addEventListener('click', () => {
         const acertou = b.dataset.resp === card.dataset.certo;
@@ -568,8 +578,10 @@ const capitulos = [
         const r = card.querySelector<HTMLElement>('.quiz-resposta')!;
         r.hidden = false;
         r.querySelector('[data-veredito]')!.textContent = card.dataset.certo === 'mito' ? 'É mito.' : 'É verdade.';
+        r.focus({ preventScroll: true });
         const n = [...respostas.values()].filter(Boolean).length;
-        placar.innerHTML = `Você acertou <strong>${n} de ${respostas.size}</strong> no quiz do começo${respostas.size < 4 ? ' (ainda faltam algumas!)' : '.'} ${respostas.size === 4 && n < 4 ? 'Agora você tem os dados para responder diferente.' : ''}`;
+        const completo = respostas.size === cartoes.length;
+        placar.innerHTML = `Você acertou <strong>${n} de ${respostas.size}</strong> no quiz do começo${completo ? '.' : ' (ainda faltam algumas!)'} ${completo && n < cartoes.length ? 'Agora você tem os dados para responder diferente.' : ''}`;
       }),
     );
   });
@@ -584,7 +596,7 @@ const capitulos = [
       const foco = (element as HTMLElement).dataset.foco!;
       if (grafico.dataset.foco !== foco) {
         grafico.dataset.foco = foco;
-        desenhar(grafico, { foco });
+        desenhar(grafico);
       }
     });
     window.addEventListener('resize', () => s.resize());
@@ -593,8 +605,22 @@ const capitulos = [
   // ---------- compartilhar ----------
   document.querySelector('[data-compartilhar]')?.addEventListener('click', async () => {
     const dados = { title: 'Austeridade é Escolha', text: 'O governo não é uma casa. Seis mitos sobre as contas públicas, desmontados com dados oficiais.', url: location.href.split('#')[0] };
-    if (navigator.share) await navigator.share(dados).catch(() => {});
-    else await navigator.clipboard.writeText(`${dados.text} ${dados.url}`).catch(() => {});
+    const status = document.querySelector('[data-status-compartilhar]')!;
+    status.textContent = '';
+    if (navigator.share) {
+      try {
+        await navigator.share(dados);
+        return;
+      } catch (erro) {
+        if (erro instanceof DOMException && erro.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${dados.text} ${dados.url}`);
+      status.textContent = 'Link copiado.';
+    } catch {
+      status.textContent = 'Não foi possível copiar. Use o endereço da página para compartilhar.';
+    }
   });
 </script>
 

@@ -16,10 +16,15 @@ export function carregar<T = any>(nome: string): Promise<Pacote<T>> {
   if (!cache.has(nome)) {
     cache.set(
       nome,
-      fetch(`${base()}/data/${nome}.json`).then((r) => {
-        if (!r.ok) throw new Error(`não achei ${nome}.json`);
-        return r.json();
-      }),
+      fetch(`${base()}/data/${nome}.json`)
+        .then((r) => {
+          if (!r.ok) throw new Error(`Falha ao carregar ${nome}.json (HTTP ${r.status})`);
+          return r.json();
+        })
+        .catch((erro) => {
+          cache.delete(nome);
+          throw erro;
+        }),
     );
   }
   return cache.get(nome)! as Promise<Pacote<T>>;

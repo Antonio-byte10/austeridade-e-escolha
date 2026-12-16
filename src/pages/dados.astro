@@ -35,15 +35,15 @@ const arquivos = Object.keys(descricoes)
       <p class="cap-rotulo">Transparência</p>
       <h2>Baixe os <span class="pincel">dados</span></h2>
       <p class="texto">
-        Tudo o que aparece no site está aqui, com a fonte original. Os dados oficiais são baixados
-        automaticamente todo mês pelo script <code>scripts/atualizar_dados.py</code>; os que não
-        têm API foram transcritos à mão (veja <a href="https://github.com/Antonio-byte10/austeridade-e-escolha/blob/main/data/manual/FONTES.md">data/manual/FONTES.md</a>).
+        Os conjuntos usados no site estão disponíveis para download, com a fonte original.
+        Uma coleta mensal propõe atualizações para revisão antes de publicar. Os dados sem API
+        foram transcritos das <a href="https://github.com/Antonio-byte10/austeridade-e-escolha/blob/main/data/manual/FONTES.md">fontes originais</a>.
       </p>
       <div class="lista">
         {arquivos.map(({ n, desc, pacote, csv }) => (
           <article class="item">
             <h3>{desc}</h3>
-            <p class="meta">Coletado em {pacote.coletado_em.split('-').reverse().join('/')}</p>
+            <p class="meta">Versão dos dados de <time datetime={pacote.coletado_em}>{pacote.coletado_em.split('-').reverse().join('/')}</time></p>
             {pacote.notas && <p class="nota">{pacote.notas}</p>}
             <ul>
               {pacote.fontes.map((f: any) => (
@@ -51,8 +51,8 @@ const arquivos = Object.keys(descricoes)
               ))}
             </ul>
             <p class="links">
-              <a class="botao vazado" href={`${base}/data/${n}.json`}>JSON</a>
-              {csv && <a class="botao vazado" href={`${base}/data/${n}.csv`}>CSV</a>}
+              <a class="botao vazado" href={`${base}/data/${n}.json`} download aria-label={`Baixar JSON: ${desc}`}>JSON</a>
+              {csv && <a class="botao vazado" href={`${base}/data/${n}.csv`} download aria-label={`Baixar CSV: ${desc}`}>CSV</a>}
             </p>
           </article>
         ))}
